@@ -85,14 +85,9 @@ binary that we derived and wrote — they are the point of the project, and they
 **The line, in practice.** When you need to record what a function does, write what it DOES and cite
 where, instead of pasting what it says:
 
-```
-NO   DAT_02064ac0 = DAT_02064ac0 + DAT_02064ac8 * _DAT_02064ac4;
-YES  FUN_0022a770 (RVA 0x10A770) adds ac8*ac4 to the sim accumulator once per call, then drains
-     it one whole tick at a time -- so game speed runs the loop body N times per rendered frame.
-     Accumulator RVA 0x1F44AC0, multiplier 0x1F44AC4, base delta 0x1F44AC8.
-```
+`FUN_0022A770` (RVA `0x10A770`) adds scaled base delta to the simulation accumulator once per rendered-frame call and drains complete ticks individually. Game speed therefore changes simulated ticks per rendered frame, not the outer callback cadence. Accumulator/multiplier/base-delta RVAs are `0x1F44AC0`, `0x1F44AC4` and `0x1F44AC8`; see `Docs/PerFrameAudit.md`.
 
-Both carry the same fact. Only one of them is a transcript. **If a decompiler variable name
+This records native behavior without transcribing its implementation. **If a decompiler variable name
 (`uVar7`, `iVar4`, `lVar6`, `undefined8`, `longlong` casts, `param_1`) survives into a `Docs\` file,
 it is a paste and it should be rewritten.**
 
@@ -599,7 +594,7 @@ never built; do not reintroduce it, and do not "restore" an open key.
 - **Ghidra 12 API rules** (port from DQ7R, all FFXII-relevant):
   - Use `getSourceFile()` returning `ResourceFile` — wrap with `new File(...)`.
   - `getReferencesTo()` returns `ReferenceIterator`, NOT `Reference[]` — iterate with
-    `while (refs.hasNext())`.
+    the iterator until it has no further entries.
   - `Listing.getFunctionBefore()` removed — use `getFunctions(addr, false)`.
   - All search/decompile scripts call `currentProgram.setTemporary(true)` to prevent
     accidental saves.

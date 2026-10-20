@@ -157,7 +157,7 @@ that settles the question the audit could not. Builds clean, deployed. **NOT yet
 ### GAME SPEED CANNOT MOVE A FRAME COUNTER — the audit's open question, answered from the decompile
 
 `FUN_0022a770` (RVA `0x10A770`, what the mod hooks as `FIELD_FRAME`) **contains** the sim loop:
-`:250 acc += ac8*ac4` once per call, `:139 while (1.0 <= acc)`, `:185 acc -= 1.0`. The mod detours
+analysis line 250 adds base delta scaled by the multiplier to the accumulator once per call, analysis line 139 repeats simulation while at least one whole tick remains, `:185 acc -= 1.0`. The mod detours
 the OUTER function, so `HookedFieldFrame` and its five callees fire **once per call at every speed**
 — 2x/4x runs the *inner* loop more times. Recorded in `GameArchitecture.md`.
 
@@ -1831,7 +1831,7 @@ meant "no scene node".
 
 | | |
 |---|---|
-| `entity_scan.cpp` | `if (placed) e.fixed = true;` beside `e.pos = pos`, with the measurement that identified it |
+| `entity_scan.cpp` | a placed entity is marked fixed beside `e.pos = pos`, with the measurement that identified it |
 | `entity_scan.h` | the `fixed` field now documents TWO populations — no scene node (exits, map-jumps, item drops), and a scene node whose transform reads (0,0,0) forever (script placements) |
 | `entity_list.cpp` | `RefreshPositionsLocked`'s comment now says why a failed-read test cannot catch this case |
 
@@ -2091,7 +2091,7 @@ exists:
 - **The engine's field-sign `+0x70` table is not it.** 18 records on map 347, 12 on map 349, every one
   a `destIdx` 1-3 area/doorway sign. Nearest cactus to any record: **33-88 m**. The mod already dumps
   this on `'` and every line reads `TOO FAR, unclaimed`.
-- **The scene object carries no volume.** S165 checked the map-data record, the `*(obj+0x40)`
+- **The scene object carries no volume.** S165 checked the map-data record, the the value read at obj offset 0x40
   descriptor and all 64 node floats. The class-3 ellipse semi-axes read 0.01 (unused); the only live
   interaction fields are the cone `6.28` — a full circle, so facing is unconstrained — and the band
   `-1.00 / 0.50`.
@@ -2166,9 +2166,7 @@ that the game is not offering an interaction at a spot that is inside the sign's
 
 ### Why the mod never noticed — `entity_classify.cpp:233`
 
-```
-if (kind != KIND_ACTION_GIMMICK && kind != KIND_TALK_TARGET) return true;   // 5 and 1
-```
+`entity_classify.cpp:233` returned success immediately for kinds other than ACTION_GIMMICK (5) and TALK_TARGET (1), bypassing the additional checks for the kind-4 cactus interaction. This is the historical producer-side cause analyzed in this session.
 
 **A script-placed field sign is KIND 4.** `IsInteractionAvailable` therefore returns `true` on its
 second line without evaluating a single gate — not the enable bit, not the model-loaded bit, not the
@@ -2838,7 +2836,7 @@ Both `font00.dat` files were already in the tree (`PL_ff12_v1.3\…\font\us\`, a
 `FFXII-Decompile\extracted\…\font\us\`). Diffing them: 20 differing bytes, 10 records, records are
 0x24 bytes on base 0x28 and **each states its own ordinal at `+0x00`** — so the ordinals are read,
 not counted. `FUN_002ac2f0` derives the argument to `FUN_0017f8c0` as `codec byte − 0x20`, fixing
-the index space. `FUN_001b5fa0` is literally `return DAT_01f811f8;`.
+the index space. `FUN_001b5fa0` is literally the return of DAT_01F811F8.
 
 **The cross-check that should have caught this in S147**, and the session's main lesson (**L-82**):
 the ten repainted slots had been recovered TWICE by different routes — as a letter mapping in S130
@@ -3734,7 +3732,7 @@ suppressor was not exercised at all and remains unplayed.
 
 ### Defect 1 — the consume mask was an EDGE at a rate the game never sampled (MY REGRESSION)
 
-Start paused the game; Back opened the map. The router was doing its job — `consume |= rising` — but
+Start paused the game; Back opened the map. The router was doing its job — consume with bits from rising set — but
 `rising` is true for **one poll**, `GamepadSDL` polls every **~4 ms**, and the game reads its pad
 **once a frame, ~33 ms**. The mask was overwritten with 0 long before the game looked, so the button
 reached the game anyway. Only the right stick behaved, because `eatStick = onField` is a **level** and
@@ -3747,7 +3745,7 @@ along and says so in its own comment — *"Consumed for as long as they are HELD
 it was simply never generalised.
 
 **Fix, in `gamepad_sdl.cpp` rather than the router:** latch the claim until release.
-`g_heldConsume |= claimedNow; g_heldConsume &= buttons;` and publish the union. The router keeps its
+g_heldConsume accumulates newly claimed buttons and then retains only buttons still held and publish the union. The router keeps its
 single edge-shaped consume path; the mask is now correct at any read rate. Primed buttons cannot
 enter the latch because `buttons` is the post-priming state.
 
@@ -3761,7 +3759,7 @@ asked for and which already worked (`[PAD] B -> close mod menu` in the log).
 ### Defect 3 — cancelling with Back opened the map; make that deliberate
 
 It did that because the mask leaked (defect 1), i.e. the behaviour the player saw was **right by
-accident**. The user's ruling: make it on purpose. `consume |= rising & ~PadHook::kBack` — the second
+accident**. The user's ruling: make it on purpose. consume with bits from the bitwise intersection of rising and the bitwise inverse of PadHook::kBack set — the second
 Back ends the mode and passes through, so **Back, Back opens the map**, which is what gives the player
 back the control Back costs them everywhere else. It speaks nothing: the map screen is its own
 feedback, and "Cancelled" over a screen just deliberately opened would contradict what happened.
@@ -3794,10 +3792,7 @@ every report ended with a path that had not been exercised.
 
 `Patches\InputPassthroughPatches.cs`, its own header:
 
-```
-/// 1. Suppress all game input when mod is consuming (mod menu, dialogs, mod mode)
-/// 2. Inject SDL controller state for game passthrough when not suppressing
-```
+The documented input-bridge comment describes two responsibilities: suppress game input while the mod owns input (mod menu, dialogs or mod mode), and otherwise pass SDL controller state into the game. Reference: the input bridge implementation analyzed in this session; this description preserves intent without reproducing its source comment.
 
 and `GamepadManager.DisableUnityGamepad()` switches the engine's own gamepad devices **off**. The mod
 is the sole reader and the game is *fed*. Not "the mod reads too, and edits what the game saw".
@@ -4229,8 +4224,8 @@ QUEUED (`interrupt=false`) so it lands behind the row line rather than cutting i
    `s_origDispatch` — `HookedDescBattle`'s own comment already recorded that the focus `0x8000` drives
    `FUN_0027b880` and therefore the setter — so the volunteer has to happen after that call. A
    destructor runs after the return expression is evaluated, which covers the branch's several
-   `return s_origDispatch(...)` exits AND the fall-through at the end of the function. **Scoping the
-   guard to the `if (msg == MSG_FOCUS)` block would have fired it before `s_origDispatch` on the
+   the forwarding return through s_origDispatch exits AND the fall-through at the end of the function. **Scoping the
+   guard to the the MSG_FOCUS branch block would have fired it before `s_origDispatch` on the
    fall-through, the commonest path of all** — it is function-scoped on purpose.
 2. `OnMenuPainted`, for surfaces whose description is not in place by the time the dispatch returns.
 
@@ -4469,7 +4464,7 @@ when it picks a device class.
   order stops mattering** — we write the order the game decodes, so there is still no per-device table.
 * **Select has to be written twice.** After the loop, `field[0x444] = rgbButtons[13] >> 7` overwrites
   slot 8. Write only slot 8 and Select never arrives.
-* **The D-pad only travels by POV.** `*(u32*)(field+0x448) = 0` wipes slots 12–15 before the hat is
+* **The D-pad only travels by POV.** the unsigned 32-bit value read at field offset 0x448 set to 0 wipes slots 12–15 before the hat is
   decoded, and the hat is matched against eight exact values (`0`, `4500`, `9000`, `13500`, `18000`,
   `22500`, `27000`, `31500`); anything else is centred.
 * **FFXII has exactly one device-specific branch and the mod now mirrors it.** For product GUID
@@ -4619,7 +4614,7 @@ What it is now (`pad_router.cpp`, the `modMenuOpen` branch):
 Then the user corrected Start: *"start should do nothing in the mod menu, nor should any other button
 be passed to the game while mod menu is open. when mod menu is open, the mod should claim all buttons
 until it is closed."* So Start has no binding. The open menu now withholds **every held button, both
-sticks and both triggers, on every poll**: `consume |= buttons`, `eatStick`, and a new `eatRest`. Until
+sticks and both triggers, on every poll**: consume with bits from buttons set, `eatStick`, and a new `eatRest`. Until
 now only the right stick could be withheld. `gamepad_sdl.cpp` gains `g_eatRest`, derived from what the
 router zeroed exactly as `g_eatStick` is, and `GameButtons` applies it. Both encoders (XInput and
 DIJOYSTATE2) inherit it.

@@ -1,5 +1,7 @@
 # FFXII Menu Architecture
 
+Current implementation entry, 2026-10-20: [menu readers/adapters](menus/Reading.md) and [dialogue/buffers](menus/DialogueAndBuffers.md), indexed by [FeatureIndex.md](FeatureIndex.md). This document preserves early native-layout research. Its Phase 2 “not yet identified”/probe proposals below are historical; the shipped focus dispatch, private cursor and buffer producers are explained in the current topics. Read later corrections in GameArchitecture.md before using an old inference.
+
 This document captures the empirical menu architecture for `FFXII_TZA.exe` based on
 static decompile analysis (Ghidra, 33,105 functions, image base `0x120000`). It is
 narrower and more accurate than the older "Menu State Machine" section in
@@ -17,7 +19,7 @@ accessibility mod's menu hooks.
 - Cursor singletons documented as `<static_RVA> + <field_offset>` are **NOT** valid
   as a flat read. The static RVA is a POINTER variable in the data section; the
   field offset applies to the heap object after dereferencing the pointer.
-  Correct read: `*((u64*)(base + static_RVA)) + field_offset`.
+  Read the pointer stored at the module's static RVA first, then apply the field offset to that pointed-to object.
 
 ## Layer 1: Universal Render Pipeline (already mapped)
 
@@ -106,13 +108,7 @@ so `table[N]` lives at byte offset `N * 8`. The `DAT_0228ea68` symbol
 (byte +8) labeled "Slot 1, type-1 close path" confirms this — type 1 is at
 +8, NOT at +0:
 
-```c
-// Pseudo-C; in Frida this is base.add(0x216EA60 + 8 * N).readPointer()
-void* active_type1 = *(void**)(image_base + 0x216EA60 + 8 * 1);  // catch-all
-void* active_type2 = *(void**)(image_base + 0x216EA60 + 8 * 2);
-void* active_type4 = *(void**)(image_base + 0x216EA60 + 8 * 4);
-// Non-null slots = menu open
-```
+The menu-context slot array begins at image RVA `0x216EA60` with eight-byte pointer slots. Read the desired type's pointer before interpreting its fields; slots 1, 2 and 4 identify the catch-all and corresponding typed contexts. A nonnull slot indicates an open context. Reference: the context-array evidence and menu dispatch functions in this section.
 
 A frame-tick poll of these 3 slots tells us the menu context.
 
@@ -210,9 +206,9 @@ live in widget-tree architectures.
 
 Read three pointer slots at runtime:
 
-- `*(u64*)(base + 0x216EA60 + 8)` — currently-active type-1 menu (catch-all)
-- `*(u64*)(base + 0x216EA60 + 16)` — currently-active type-2 menu
-- `*(u64*)(base + 0x216EA60 + 32)` — currently-active type-4 menu
+- Pointer slot at module RVA 0x216EA68 — currently-active type-1 menu (catch-all).
+- Pointer slot at module RVA 0x216EA70 — currently-active type-2 menu.
+- Pointer slot at module RVA 0x216EA80 — currently-active type-4 menu.
 
 Non-null = that menu is open. The pointer is the menu object — `param_1` of
 `FUN_00241d40`. **All known fields are documented above** so reading the menu's
@@ -222,14 +218,14 @@ state once we have the pointer is straightforward.
 
 For an active menu's pointer `m`:
 
-- Cursor X: `(*(u16*)(m + 0x3b8)) + (*(u16*)(m + 0x3ba)) + (*(u32*)(base + 0x1E0C148))`
-- Cursor Y: `(*(s16*)(m + 0x9e)) + (*(s8*)(m + 0x3c2)) + (*(s32*)(base + 0x1E0C14C))`
-- Cursor visible: `*(u8*)(m + 0x3bc) != 0`
+- Cursor X adds the unsigned 16-bit fields at menu offsets 0x3B8 and 0x3BA to the unsigned 32-bit global at module RVA 0x1E0C148.
+- Cursor Y adds the signed 16-bit field at menu offset 0x9E and signed 8-bit field at 0x3C2 to the signed 32-bit global at module RVA 0x1E0C14C.
+- Cursor visible means the byte at menu offset 0x3BC is nonzero.
 
 ### Cursor focus INDEX (which item, not which pixel)
 
 **Not yet identified.** The index lives somewhere on the sub-widget at
-`*(u64*)(m + 0xc8)`. Phase 2 of the plan locates this by hooking `FUN_00241d40`
+the unsigned 64-bit value read at m offset 0xc8. Phase 2 of the plan locates this by hooking `FUN_00241d40`
 and inspecting the sub-widget's fields when the cursor renders.
 
 ### Title menu
@@ -258,7 +254,7 @@ screen.
    (RVA `0x216EA60`) at runtime on title screen. Cheapest test in the project:
    a 30-second probe. **Implemented** as
    `FFXII-Decompile/frida/probe_menu_registry.js`.
-2. **Focus index on the sub-widget**: which offset of `*(m + 0xc8)` holds the
+2. **Focus index on the sub-widget**: which offset of the value read at m offset 0xc8 holds the
    integer index of the currently-focused item? Hook `FUN_00241d40` and inspect
    the sub-widget at draw time.
 3. **DAT_0228ea38 and DAT_0228ea50 identities**: what specific widgets get

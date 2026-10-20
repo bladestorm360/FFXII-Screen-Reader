@@ -1,0 +1,42 @@
+{
+  "review_date": "2026-10-20",
+  "source_baseline": "bc97ba780b7af095b6f33ef425d697b76d6267b8",
+  "tracked_source_files": 257,
+  "production_build_inputs": 126,
+  "unmapped_sources": 0,
+  "changed_source_hashes": [],
+  "cmake_hash_unchanged": true,
+  "source_cmake_tests_diff_against_HEAD": [],
+  "existing_feature_rows": 42,
+  "open_design_rows": 10,
+  "feature_ids_unique_and_coverage_ids_valid": true,
+  "checked_documents": 19,
+  "local_links_checked": 226,
+  "missing_local_links": [],
+  "invalid_checked_anchors": [],
+  "typed_source_fences_in_checked_documents": [],
+  "git_diff_check": "pass",
+  "source_review": "Sol reviewed registrations, public feature contracts, relevant producer/consumer paths, settings/defaults and established native evidence; Luna inventory is a regex locator aid. All source file hashes/path accounting independently checked.",
+  "preexisting_cleanup_review": "Preserved separate October 20 snippet cleanup. Reviewed its provenance report, diff scope and representative locator/arithmetic/API prose replacements; corrected stale menu/codec framing and awkward pointer prose. This is not a complete equivalence proof for every historical replacement.",
+  "not_run": [
+    "build",
+    "deployment",
+    "game launch/control",
+    "live probes",
+    "real screen-reader/audio tests",
+    "tester logs/saves"
+  ],
+  "remaining_limits": [
+    "source comment corrections held by user no-source-edit instruction",
+    "full native/thread/pointer/physics and whole-pipeline performance audit pending",
+    "new baseline features and voiced/mounted fixes pending",
+    "asset provenance and source-free Git history not certified"
+  ],
+  "delegation": {
+    "model": "gpt-6-luna",
+    "task": "bounded source/header/hook-spelling and CMake inventory",
+    "outcome": "257 sources and 126 registrations indexed; no source/runtime changes",
+    "review": "Sol checked path/hash/build coverage, documented regex limitations, authored all feature interpretation",
+    "remaining": "comment/declaration extraction is heuristic, not API completeness or semantic validation"
+  }
+}

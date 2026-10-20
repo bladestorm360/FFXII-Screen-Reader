@@ -1,0 +1,3219 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-20",
+  "source_baseline": "bc97ba780b7af095b6f33ef425d697b76d6267b8",
+  "source_count": 257,
+  "mapping_granularity": "Each source file has one primary explanatory subsystem topic. Feature IDs are related topic scope, not a claim every file implements each ID. Runtime/GameSystems.md and prior native records supply additional evidence.",
+  "source_files": [
+    {
+      "source": "src/audio/audio_clips.cpp",
+      "topic": "Docs/navigation/AudioGuidance.md",
+      "related_feature_ids": [
+        "N08",
+        "N09",
+        "F06",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/audio/audio_clips.h",
+      "topic": "Docs/navigation/AudioGuidance.md",
+      "related_feature_ids": [
+        "N08",
+        "N09",
+        "F06",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/audio/audio_engine.cpp",
+      "topic": "Docs/navigation/AudioGuidance.md",
+      "related_feature_ids": [
+        "N08",
+        "N09",
+        "F06",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/audio/audio_engine.h",
+      "topic": "Docs/navigation/AudioGuidance.md",
+      "related_feature_ids": [
+        "N08",
+        "N09",
+        "F06",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/audio/beacon_assets.h",
+      "topic": "Docs/navigation/AudioGuidance.md",
+      "related_feature_ids": [
+        "N08",
+        "N09",
+        "F06",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/audio/beacon_assets.rc",
+      "topic": "Docs/navigation/AudioGuidance.md",
+      "related_feature_ids": [
+        "N08",
+        "N09",
+        "F06",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/battle_state.cpp",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/battle_state.h",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/battle_state_diag.cpp",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/battle_state_diag.h",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/battle_state_internal.h",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/battle_state_names.cpp",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/combat_events.cpp",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/combat_events.h",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/combat_format.cpp",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/combat_format.h",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/combat_log.cpp",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/combat_log.h",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/party_status.cpp",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/battle/party_status.h",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/codec_tokens.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/frame_probe.cpp",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/frame_probe.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/game_glyphs.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/game_glyphs_pl.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/game_text.cpp",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/game_text.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/game_text_ex.cpp",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/hooks.cpp",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/hooks.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/item_names.cpp",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/item_names.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/logger.cpp",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/logger.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/mem_read.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/message_macro.cpp",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/message_macro.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/phyre_types.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/stall_probe.cpp",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/stall_probe.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/tkmalloc_fix.cpp",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/core/tkmalloc_fix.h",
+      "topic": "Docs/runtime/CoreServices.md",
+      "related_feature_ids": [
+        "R01",
+        "R02",
+        "T01"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/gamepad_sdl.cpp",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/gamepad_sdl.h",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/input_tracker.cpp",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/input_tracker.h",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/pad_hook.cpp",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/pad_hook.h",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/pad_normal.cpp",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/pad_normal.h",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/pad_router.cpp",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/pad_router.h",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/pad_survey.cpp",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/input/pad_survey.h",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/audio_beacon.cpp",
+      "topic": "Docs/navigation/AudioGuidance.md",
+      "related_feature_ids": [
+        "N08",
+        "N09",
+        "F06",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/audio_beacon.h",
+      "topic": "Docs/navigation/AudioGuidance.md",
+      "related_feature_ids": [
+        "N08",
+        "N09",
+        "F06",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/auto_walk.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/auto_walk.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/bullet_query.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/bullet_query.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/door_binding.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/door_binding.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_classify.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_classify.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_commands.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_diag.cpp",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_diag.h",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_labels.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_labels.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_list.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_list.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_list_internal.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_postscan.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_scan.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/entity_scan.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/exit_diag.cpp",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/exit_diag.h",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/exit_event_bind.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/exit_scan.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/exit_scan.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/interact_target.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/interact_target.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/item_scan.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/item_scan.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_exits.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_exits.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_names.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_names.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_query.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_query.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_route_rules.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_route_rules.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_rva.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_script.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_script.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_script_census.cpp",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_script_census.h",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_script_diag.cpp",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_script_internal.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_script_routines.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_script_routines.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_seams.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/map_seams.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_blocked.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_blocked.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_commands.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_commands.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_common.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_common.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_footprint.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_footprint.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_hooks.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_hooks.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_mesh.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_mesh.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_probe.cpp",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_probe.h",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_reach.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_reach.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_rva.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_trace.cpp",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_trace.h",
+      "topic": "Docs/runtime/DiagnosticsAndRelease.md",
+      "related_feature_ids": [
+        "R02",
+        "F07"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/nav_types.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/navigation.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/navigation.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_corridor.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_corridor.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_danger.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_danger.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_directions.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_directions.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_funnel.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_funnel.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_march.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_march.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_planner.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_planner.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_repair.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_repair.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_search.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_search.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_surface_goal.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_surface_goal.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_validate.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/path_validate.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/player_state.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/player_state.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/reach_gate.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/reach_gate.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/route_keep.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/route_keep.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/route_query.cpp",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/route_query.h",
+      "topic": "Docs/navigation/RoutingAndMovement.md",
+      "related_feature_ids": [
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "F01",
+        "F02"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_diag.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_diag.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_fill.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_fill.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_gauge.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_gauge.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_meter.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_meter.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_script.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_script.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_table.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/shout_table.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/sigil_colours.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/sigil_colours.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/sneak_assist.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/sneak_assist.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/sochen_doors.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/sochen_doors.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/sochen_guide.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/sochen_guide.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/soundscape.cpp",
+      "topic": "Docs/navigation/AudioGuidance.md",
+      "related_feature_ids": [
+        "N08",
+        "N09",
+        "F06",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/soundscape.h",
+      "topic": "Docs/navigation/AudioGuidance.md",
+      "related_feature_ids": [
+        "N08",
+        "N09",
+        "F06",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/statue_diag.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/statue_diag.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/statue_guide.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/statue_guide.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/statue_table.cpp",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/statue_table.h",
+      "topic": "Docs/navigation/PuzzlesAndAssists.md",
+      "related_feature_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/treasure_state.cpp",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/navigation/treasure_state.h",
+      "topic": "Docs/navigation/EntitiesAndMaps.md",
+      "related_feature_ids": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/proxy/dinput8.def",
+      "topic": "Docs/runtime/Architecture.md",
+      "related_feature_ids": [
+        "R01",
+        "F04"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/proxy/dinput8_proxy.cpp",
+      "topic": "Docs/runtime/Architecture.md",
+      "related_feature_ids": [
+        "R01",
+        "F04"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/proxy/dinput8_proxy.h",
+      "topic": "Docs/runtime/Architecture.md",
+      "related_feature_ids": [
+        "R01",
+        "F04"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/proxy/dllmain.cpp",
+      "topic": "Docs/runtime/Architecture.md",
+      "related_feature_ids": [
+        "R01",
+        "F04"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/speech/phrase_format.cpp",
+      "topic": "Docs/speech/SpeechAndLocalization.md",
+      "related_feature_ids": [
+        "T02",
+        "T03",
+        "F03",
+        "F05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/speech/phrase_format.h",
+      "topic": "Docs/speech/SpeechAndLocalization.md",
+      "related_feature_ids": [
+        "T02",
+        "T03",
+        "F03",
+        "F05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/speech/phrasebook.cpp",
+      "topic": "Docs/speech/SpeechAndLocalization.md",
+      "related_feature_ids": [
+        "T02",
+        "T03",
+        "F03",
+        "F05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/speech/phrasebook.h",
+      "topic": "Docs/speech/SpeechAndLocalization.md",
+      "related_feature_ids": [
+        "T02",
+        "T03",
+        "F03",
+        "F05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/speech/speech.cpp",
+      "topic": "Docs/speech/SpeechAndLocalization.md",
+      "related_feature_ids": [
+        "T02",
+        "T03",
+        "F03",
+        "F05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/speech/speech.h",
+      "topic": "Docs/speech/SpeechAndLocalization.md",
+      "related_feature_ids": [
+        "T02",
+        "T03",
+        "F03",
+        "F05"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/ability_entry.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/ability_summary_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/ability_summary_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/airship_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/airship_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/battle_target_reader.cpp",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/battle_target_reader.h",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/char_select_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/char_select_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/choice_block.h",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/choice_reader.cpp",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/choice_reader.h",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/config_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/config_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/dialogue_reader.cpp",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/dialogue_reader.h",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/equip_compare.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/equip_compare.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/equip_detail.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/equip_detail.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/equip_target_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/equip_target_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/gambit_picker_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/gambit_picker_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/gambit_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/gambit_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/gil_reader.cpp",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/gil_reader.h",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/ingame_menu_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/ingame_menu_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/inventory_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/inventory_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/license_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/license_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/menu_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/menu_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/menu_state.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/menu_state.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/message_reader.cpp",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/message_reader.h",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/mod_menu.cpp",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/mod_menu.h",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/popup_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/popup_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/primer_reader.cpp",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/primer_reader.h",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/reward_panel_reader.cpp",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/reward_panel_reader.h",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/save_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/save_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/shop_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/shop_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/status_reader.cpp",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/status_reader.h",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/target_group_reader.cpp",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/target_group_reader.h",
+      "topic": "Docs/battle/CombatAndStatus.md",
+      "related_feature_ids": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/text_capture.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/text_capture.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/text_prompt.cpp",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/text_prompt.h",
+      "topic": "Docs/input/ControlsAndSettings.md",
+      "related_feature_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "F09",
+        "F10"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/title_reader.cpp",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/title_reader.h",
+      "topic": "Docs/menus/Reading.md",
+      "related_feature_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M11",
+        "M12",
+        "M16"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/virtual_buffer.cpp",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    },
+    {
+      "source": "src/ui/virtual_buffer.h",
+      "topic": "Docs/menus/DialogueAndBuffers.md",
+      "related_feature_ids": [
+        "M09",
+        "M10",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "F03",
+        "F08"
+      ],
+      "review": "Sol source/registration/header and authoritative-record reconciliation; static documentation only"
+    }
+  ],
+  "unmapped_sources": [],
+  "changed_source_hashes_since_inventory": []
+}

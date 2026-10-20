@@ -338,7 +338,7 @@ tester's rule: ACTION path returns `(obj+0x0E & 0xF) == 5`, TALK path requires `
 by `FUN_0025bad0` (kind 1 talk-only, 4 both, 5 action-only, 7 talk-only, else rejected). So
 **`sceneObj+0x0E & 0xF` is the object KIND: 5 = ACTION gimmick (gate/door/switch/chest), 1 = person.**
 
-**STRUCK:** `ClassifyByNameKey`'s `if (flags & FLAG_TALK) return NPC` *as the first test*. The engine
+**STRUCK:** `ClassifyByNameKey`'s the rejected shortcut that classifies any TALK-flagged object as NPC *as the first test*. The engine
 branches on TALK and ACTION *independently on the same object* and never equates talk-target with
 person. A gate with a confirm prompt is a talk target, so every one was filed under NPC — `Object=0`
 in East End (37 NPCs, zero interactables) and Muthru Bazaar (26/0).
@@ -416,7 +416,7 @@ South = behind, West = left. The literal-ego wording is retained unused and rena
 
 **`PlayerState::ReadCameraForwardStable`** (live camera → last good → leader facing) replaces the raw
 getter everywhere, and **always** yields a reference: a distance with no direction is useless to walk
-on, so there is no direction-less path. The old code declared `float facingRad = 0.0f`, ignored
+on, so there is no direction-less path. The old code declared facingRad set to 0.0f, ignored
 `ReadCameraForward`'s bool, and `CompassFaceDeg(0) == 180` — every direction spoken **reversed**.
 
 ### 4b. Phantom "NPC 1 … NPC 37" — unplaced reserve slots at the world origin
@@ -1383,8 +1383,7 @@ selector vocalizes, and a new `g` key speaks gil.
 the container highlight/refresh handler **`FUN_0056e5d0` (0x44E5D0)** covers all three (it also sets the
 tooltip → why `o` already worked on Sell). Speaks "‹name›, ‹price› gil, ‹owned› in inventory": name codec
 @ row+0x00, id @ +0x08, owned/INVENTORY (u16) @ +0x0E, price (u32 &0x7FFFFFFF) @ +0x10, stride 0x20, row
-array @ panel+0xC8; idx from the scroll grid @ container+0xD8 (`(s8)+0xED + ((s16)+0xF4 + (s16)+0xF2) *
-(u8)+0xEC + (s8)+0xEE`). Change-guard on (container, itemId) — the sanctioned no-dedup exception naming
+The flattened index combines the signed-byte scroll fields at `0xED`/`0xEE` with signed 16-bit row fields at `0xF4`/`0xF2` and unsigned-byte column count at `0xEC`. Reference: the shop-list cursor formula recovered in `GameArchitecture.md`.
 FUN_0056e5d0 (per-focus redraw fires ~2×); resets on container change so re-entry re-announces.
 
 **STRUCK (offline inference):** "Sell reuses the Buy 0x8000 read path." It does NOT — the sideways Sell
@@ -1398,8 +1397,8 @@ bit1 = quantity mode; qty (u16) @ +0xDC, max @ +0xDE, gil snapshot @ +0xE0, sele
 change-guard on (qty, step) naming FUN_0056d370; resets on leaving qty mode.
 
 **`g` gil key (`src/ui/gil_reader.{h,cpp}` + input wiring).** "‹N› gil" anywhere a save is loaded, silent
-on the title screen. Mirrors getter `FUN_00253690` = `*(u32*)(DAT_02092758+8)` as a pure memory read
-(base = *(RVA 0x1F72758); gil = *(u32)(base+8)) — no game call, safe off the game thread like `U`.
+on the title screen. Mirrors getter `FUN_00253690` = the unsigned 32-bit value read at the sum of DAT_02092758 and 8 as a pure memory read
+Dereference global RVA `0x1F72758`, then read unsigned 32-bit gil from offset 8 — no game call; the reader remains off the game thread like `U`.
 DIK_G=0x22 → WM_GIL → `GilReader::Announce`. `g` free in game + mod bindings.
 
 **RVA correction:** shop controller `DAT_02ca9790` = RVA **0x2B89790**, container `DAT_02ca9798` =
@@ -1446,7 +1445,7 @@ with some equipped and some spare. (`FUN_0057dad0:26-32` sets it from `master+0x
 ### Category switching
 
 `FUN_00564e10:24` masks the pad with **`0xCA0` = L1|R1|LEFT|RIGHT** — LEFT is hard-aliased to L1 and
-RIGHT to R1 (measured live: `held=0x20(RIGHT)`, `held=0x80(LEFT)`). Two REAL reasons it goes silent,
+RIGHT to R1 (measured live: held mask 0x20 denotes RIGHT, held mask 0x80 denotes LEFT). Two REAL reasons it goes silent,
 both the game's own behaviour, not a mod gap:
 1. **`FUN_00564e10:22-23` returns early when tab count < 2.** This exactly explains the tester's
    report — ITEMS 1 tab (silent), MAGICKS·TECHNICKS 2 (active), WEAPONS 2 / ARMOR 3 (active),
@@ -1464,7 +1463,7 @@ two reasons: `FUN_00564010:56-70` populates the tab table and `+0x180` *before* 
 original's `FUN_002d47c0:15-20` re-fires `FUN_00247510(child, 0x8000, idx)` *during* the call — so
 announcing first gives **category, then item**. (On exit the order inverts; the probe log proves it.)
 
-Name = `FUN_002f9860(*(u32*)(*(win+0xE8) + srcIdx*8 + 8))`, `srcIdx = *(s8*)(win+0xF6+tabIdx*8)`
+Name = the result of FUN_002f9860 with arguments the unsigned 32-bit value read at the sum of the sum of the value read at win offset 0xE8 and the product of srcIdx and 8 and 8, srcIdx set to the signed 8-bit value read at the sum of the sum of win and 0xF6 and the product of tabIdx and 8
 clamped at 0. **Two independent read paths agreed 14/14** in the probe. The reader prefers
 `TextCapture::StringById` (already cached from the game's own resolver) and only calls the getter
 the first time an id appears.
@@ -1511,8 +1510,8 @@ either — copied from `FUN_00280de0`.
 
 **Real chain found offline (≥0.98):** Status = pause command `0x4b4` → `FUN_00281ed0` →
 **`FUN_002c2320` (RVA `0x1A2320`)**, the container **shared with Equipment** (`0x4b6`) and
-distinguished by `*(int*)(ctrl+0x160)` / `ctrl+0x168` bit0. Selected character `menuCtx+0xDE0`;
-member block `*(menuCtx+0xAC8 + member*8)`; nine attributes at `panel+0xC8+row*4` off `menuCtx+0x138`.
+distinguished by the signed 32-bit value read at ctrl offset 0x160 / `ctrl+0x168` bit0. Selected character `menuCtx+0xDE0`;
+member block the value read at the sum of the sum of menuCtx and 0xAC8 and the product of member and 8; nine attributes at `panel+0xC8+row*4` off `menuCtx+0x138`.
 Details + category map in `GameArchitecture.md` § "Status screen".
 
 **Two findings that shrink the work:** (1) the five vitals offsets marked PROVISIONAL in
@@ -1746,7 +1745,7 @@ Four layers, all elevation-blind, each confirmed from our own source:
 
 1. `MapQuery::GroundAt` is a **game** function taking `(x, z)` only. It cannot be asked "the floor
    nearest MY height."
-2. `ScanTopFloorAt` (`map_query.cpp:190`) — `if (!found || y > bestY)`. It already iterated **every**
+2. `ScanTopFloorAt` (`map_query.cpp:190`) — the test for no prior result or a higher candidate Y. It already iterated **every**
    floor poly in the cell and **discarded all but the highest**. In a stacked column it therefore
    described the surface *above the player's head*.
 3. `NavGrid` is a **2D** grid (`WorldToCell(wx, wz, col, row)`), one `floorY` per cell — so a target
@@ -1939,18 +1938,12 @@ with the reach bracketed only as `0.51 < r < 1.70` and two of the four extents w
 
 `FUN_003da730` is an **ellipse radius along a direction** and `FUN_003a1d30` is `sqrtf(fabs(x))`:
 
-```
-w = cos(-yaw)*dz - sin(-yaw)*dx ;  u = sin(-yaw)*dz + cos(-yaw)*dx
-r^2 = (u*u + w*w) / ( u*u/(A*A) + w*w/(B*B) )          // 0 when the points coincide
-```
+The Session 74 reach helper rotates the horizontal delta by the shape's negative yaw, then computes its squared ellipse radius in that direction using both shape axes; coincident points yield zero. Reference: the ellipse/reach functions documented in `GameArchitecture.md` and the caller analysis in this session.
 
 `FUN_0025bad0` calls `FUN_003da5a0(out, playerXform+0x50, playerXform, targetXform+0x70, targetPosAdj)`
 and rejects unless the return is `< 0`; that return is `dist2D - reach` with
 
-```
-reach = ellipse(playerShape -> target) + playerXform[+0x5C]
-      + ellipse(targetShape -> player) + targetXform[+0x7C]
-```
+Native reach adds each participant's directional ellipse radius and its relevant transform padding: player `0x5C` and target `0x7C`. Reference: the reach helper/caller evidence in `GameArchitecture.md`, Session 74.
 
 Each `*_SHAPE` is `{semiAxisA, semiAxisB, yaw, extraRadius}`. **All four terms are plain memory reads.**
 
@@ -2224,7 +2217,7 @@ A subagent reported class 1's interaction point as `node[+0x10/+0x14/+0x18]` (an
 position). **Reading `FUN_002646c0` — the engine's own interaction-point getter — directly refutes
 that:**
 
-for class 1 (the top 3 bits of the byte at `obj+3`) it takes the float block at `*(obj+0xB8)` and
+for class 1 (the top 3 bits of the byte at `obj+3`) it takes the float block at the value read at obj offset 0xB8 and
 copies elements `[0][1][2]` straight out as the position — **the plain position, no offset applied**.
 
 Those elements are a `float*` index, i.e. bytes `0x00/0x04/0x08`. `+0x10`/`+0x18` is where `FUN_0025be50`
@@ -2249,7 +2242,7 @@ next log says whether this is a real change or a no-op instead of us assuming.
 Its rule: **the interaction point is authored game data, not geometry the mod computes.**
 `RefreshEntityPosition` overwrites `entry.pos` with the interaction volume's cached world position and
 everything downstream consumes that one field — which is the "both keys retarget" design chosen here.
-Also worth having, not yet ported: `if (e.hasBoxComponent) { e.reachable = true; return true; }` —
+Also worth having, not yet ported: the box-component shortcut that marks the entity reachable and returns success —
 an entity with an authored interaction point is reachable **by definition**, do not ask the walkmap.
 
 Build clean, zero warnings, deployed. **NOT play-confirmed.**
@@ -2598,7 +2591,7 @@ merchant band (the candidates straddle the gimmick band); the NPC->shop binding 
 map script. **A learned NPC->shop binding was deliberately NOT built** — it is the Session 62 mistake
 by definition.
 
-The shop's own NAME is readable, and the chain is now decompiled: `shopId = *(u8*)(DAT_02ca9790+0xC0)`
+The shop's own NAME is readable, and the chain is now decompiled: shopId set to the unsigned 8-bit value read at DAT_02ca9790 offset 0xC0
 -> master table `DAT_02ebf158` -> npcdic id (**odd** slot, `FUN_003eabe0`). **No C++ was written** —
 FRIDA-FIRST applies to a new behavioral feature. `probe_shop_name.js` authored instead.
 
@@ -2625,7 +2618,7 @@ Picked up the Session 79 hand-off: classify NPCs from the interact component or 
 
 The mode index **is** the bit index, and `sceneObj+0xC8` is a parallel `u16[18]` of per-mode event
 indices. Read from `FUN_00269a90` / `FUN_00269ba0` / `FUN_00269ad0` (`(flags >> mode) & 1`),
-`FUN_0026b4a0` (arm: `|= 1 << mode`), `FUN_0025d5e0` (disarm), and `FUN_002652d0` (the getter, bound
+`FUN_0026b4a0` (arm: setting the bit selected by mode), `FUN_0025d5e0` (disarm), and `FUN_002652d0` (the getter, bound
 `mode <= 0x11`, with a map-record fallback when the inline slot is `0xFFFF`).
 
 The mod's two shipped constants fall out as *derivations*: mode 2 = ACTION = `0x004` = `+0xCC`;
@@ -2763,10 +2756,7 @@ be READ. That is the step both previous scripts skipped.
 `dump_native_raw.java` dumped the bytes and the structure was immediate: Athena natives can **block**, so
 each has up to three implementations 32 bytes apart —
 
-```
-BASE = abs 0x1EED720 (RVA 0x1ECD720), stride 32, name = dbg[k + 5140]
-simple[k] = BASE+32k      init[k] = BASE+32k-24      poll[k] = BASE+32k-16
-```
+The native-call table's SIMPLE slot zero is absolute `0x1EED720` (RVA `0x1ECD720`), with 32-byte stride. For each native, INIT is 24 bytes before SIMPLE and POLL 16 bytes before SIMPLE. Names are in `dbg_symbols_mapctrl.csv`, offset 5140 from the native ordinal. Reference: the native dispatcher analysis in this session.
 
 **The `-24`/`-16` is the whole story.** A native's init and poll sit in the physical row *below* its
 simple slot, so one row holds `simple[k]` next to `init[k+1]` and `poll[k+1]`. Both earlier scripts
@@ -3091,7 +3081,7 @@ Nomad Village is the only one where that point is in the air. That, and nothing 
 
 ### One route caused all three reported defects
 
-`present = (kind == 1 || kind == 5) && HasModel(obj)` — Session 79. Struck. Full account in
+present set to the conjunction of the alternative of the equality test between kind and 1 and the equality test between kind and 5 and the result of HasModel with arguments obj — Session 79. Struck. Full account in
 `debug.md`. Shadows beside real NPCs; the three stacked bodies above; and **enemies in the NPC
 category**, because a field enemy is a character with a loaded model, `BuildLocked` runs before
 `ScanCombatants`, and `ScanCombatants` skips anything `AlreadyListed` — so the widening took the
@@ -3105,7 +3095,7 @@ also now has an extra NPC shadow that never gets named, even after talking to he
 
 ### Shipped
 
-- **`entity_scan.cpp`** — five inclusion routes replaced with `if (!named && !interactive) continue;`.
+- **`entity_scan.cpp`** — five inclusion routes replaced with skip objects that are neither named nor interactive.
   `present`, `gimmick`, `InGimmickBand`, `droppedBefore` and `HasModel` all deleted.
 - **`entity_postscan.cpp` / `entity_scan.h`** — `DropUnplacedCharacters` deleted with `kFloatingDrop`
   and `kNpcReachTol`. `DropShadowRegistrations` and `kStackedDist` kept; `NavReach` kept (exits use it).
@@ -3216,10 +3206,7 @@ positions scramble which name lands on which doorway. All three symptoms are one
 
 `MapQuery::CachedMapJumpSurfaces` latched on it:
 
-```cpp
-if (s_map != mapId) { s_map = mapId; s_haveMap = false; s_surf.clear(); }
-if (!s_haveMap && HasWorld()) { ReadMapJumpSurfaces(s_surf); s_haveMap = true; }
-```
+The historical `MapQuery::CachedMapJumpSurfaces` implementation cleared its cached surfaces on map-ID change, then filled and permanently latched them for that ID as soon as `HasWorld` succeeded. `HasWorld` proves liveness rather than matching map identity, so this could cache the previous world's data. Reference: `ReadMapJumpSurfaces` and the correction described below.
 
 `HasWorld()` proves *a* walkmap is resident, never that it is *this map's*. The map id flips BEFORE
 the engine swaps the walkmap, so the first scan of a new map swept the PREVIOUS map's polygons and
@@ -3251,7 +3238,7 @@ tempting third option and would have been a new unproven model.
   line instead of one "dropped" per controller; the per-controller line is kept for the real case
   (seams known, this group not among them), which is what makes a missing exit visible.
 - **`exit_scan.cpp` `PublishClaims`** — made idempotent. Two independent defects, **both hit by
-  exactly the A→B→A round trip the tester walks**: (1) `if (mapId == g_claimMapA) return;` latched on
+  exactly the A→B→A round trip the tester walks**: (1) the early return for mapId matching g_claimMapA latched on
   the FIRST call, so a map whose script was not readable yet published zero rows and could never
   republish — the oracle then said "the mod claimed NOTHING for that group" for the whole visit;
   (2) re-entering the map held in `g_claimMapB` skipped BOTH the prune and the `B = A` update, so old
@@ -3367,7 +3354,7 @@ touches no classification file. S84 struck the `present` (KIND+model) route and 
 `named` route open, so the fix held on four enemy-free maps and failed on the first map with enemies.
 
 Chain: `ResolveObjectName` decodes `sceneObj+0xf8` when `nameIdx < 0`, so a field enemy is *named*;
-`if (!named && !interactive)` therefore never fires; `ClassifyByNameKey` returns NPC for anything
+the neither-named-nor-interactive condition therefore never fires; `ClassifyByNameKey` returns NPC for anything
 `isCharacter`; and `ScanCombatants` — the only pass that knows friend from foe — then skips it as
 `AlreadyListed`. **NPC=4, Enemy=0** with a Hyena, two Urstrix and Penelo in the list.
 
@@ -3477,8 +3464,7 @@ needed in the end** — the one open question (id -> name) was answered by the d
 
 **`FUN_002778c0` (RVA `0x1578C0`)** is the controller: sole creator of the command panel
 `FUN_0027ad70`, and the only thing reading the pad directly. Cases `0xa`/`0xb` turn pad RIGHT
-(`0x20`) into `+1` and LEFT (`0x80`) into `-1`, **gated on `FUN_0035d4e0() -> *(int*)&DAT_022c8478 >
-1`** — the game's own "2 or more party members" test, which is exactly how the tester described the
+(`0x20`) into +1 and LEFT (`0x80`) into -1, gated on `FUN_0035D4E0` and `DAT_022C8478` reporting more than one party member — the game's own “two or more party members” test, matching the tester's description of the
 feature. It stashes the direction at `ctrl+0x2DB6` and sends itself message **`0x23`**, whose handler
 resolves the new character via `FUN_0027c280(currentId, dir)` and writes it to `parent+0x2FE0`
 (`parent` = `ctrl+0xD0`; the controller's own msg `0x2d` hands that field back).
@@ -3486,11 +3472,7 @@ resolves the new character via `FUN_0027c280(currentId, dir)` and writes it to `
 **`parent+0x2FE0` IS A SCENE HANDLE — conf 0.99, from the game's own comparison.** `FUN_0035bc50`
 builds the party record table (`&DAT_022c8080`, stride `0xC0`, count `DAT_022c8064`) and does:
 
-```c
-DAT_022c806c = thunk_FUN_003590d0();              // the LEADER SCENE HANDLE accessor
-if (*(int *)(record + 0x04) == DAT_022c806c)      // -> this slot is the leader
-    DAT_022c8074 = DAT_022c8064;
-```
+The party-table builder obtains the leader scene handle through `thunk_FUN_003590D0` and stores it in `DAT_022C806C`. A record whose handle at offset `0x04` matches that value supplies the leader slot recorded in `DAT_022C8074`. Reference: party table `DAT_022C8080`, record stride `0xC0` and count `DAT_022C8064`.
 
 `FUN_0027c280` returns exactly that `record+0x04`. So the id is the same kind of value as
 `DAT_022c7fe0`, and `BattleState::ActorForHandle` -> `NameForActor` resolves it with pure memory
@@ -3883,7 +3865,7 @@ structurally incapable of paging a conversation without a cursor in it. **Slot 0
 
 ### The fix: read the cursor, do not catch the event
 
-`FUN_002a8c50` (RVA **`0x188C50`**) starts its walk at `textBase + *(u16*)(widget+0x8A)` (`:77`) and
+`FUN_002a8c50` (RVA **`0x188C50`**) starts its walk at the sum of textBase and the unsigned 16-bit value read at widget offset 0x8A (`:77`) and
 **`:199-200` is the instruction that advances `+0x8A` past a `0x03` page break** (guarded by
 `+0x54 == 3 && mode == 0`). It is the cursor's writer, so hooking it is the event. It is
 device-agnostic by construction: the release on a type-0 widget masks the engine's own unified button
@@ -4063,10 +4045,7 @@ claims a beacon/voice disagreement is "structurally impossible" because both com
 the *facing* input is not sharing the *angle*. `BearingToPan` took that shared facing and then
 re-derived the bearing itself:
 
-```
-beacon:     atan2(dx,  dz) - facingRad
-NavCommon:  atan2(dx, -dz) - CompassFaceDeg(facingRad)      // == 180 - yaw, not -yaw
-```
+The beacon uses a target bearing from X/Z deltas relative to facing yaw. `NavCommon` expresses the same bearing in its flipped-Z compass frame through `CompassFaceDeg`; its half-turn/sign conversion must match the source frame. Reference: the beacon and `NavCommon` bearing consumers reviewed in this session.
 
 Those are not two spellings of one expression — the second is the **exact negation** of the first
 (reflecting Z flips the angle's sign, and `180 - yaw` flips it back the other way). Negation leaves
@@ -4270,7 +4249,7 @@ the original report. `FUN_0022f9b0` (RVA `0x10F9B0`) is the function: the charac
 may not overlap any triangle edge whose neighbour is absent **or fails `FUN_00230a40` for the movement
 class** — `:85-88` demotes the second case to the first, which is why walls, cliffs, water, fences and
 unwalkable ground all come out of ONE branch. On violation it pushes back to exact tangency along the edge
-normal and sets `moveCtx+0x60 |= 0x10`. The push removes only the normal component, and
+normal and sets the sum of moveCtx and 0x60 with bits from 0x10 set. The push removes only the normal component, and
 `FUN_002327d0:233-238` zeroes that normal's Y when ground-locked, so head-on cancels and oblique slides.
 
 **Cliffs need no height test**, because `FUN_00380c40:24-28` pins the actor's Y to the poly plane — a cliff
@@ -4300,7 +4279,7 @@ shipping a path the mod had disproved with no change to the speech.
 Now a failed validation **bans the offending portal and searches again** (capped by WORK, not retries), so
 the detour is found by A* rather than approximated. And routes no longer dead-end: `Plan::Frontier` routes
 to the reachable point closest to the goal, from a `bestNear` the A* loop had tracked since S74 and then
-thrown away at `return Plan::NoPath`. It is a separate enum value so every consumer's switch is forced to
+thrown away at the return of Plan::NoPath. It is a separate enum value so every consumer's switch is forced to
 handle it — because the failure recorded at that exact line was a near-goal fallback SPOKEN AS A NORMAL
 ROUTE, which walked the tester to a spot 3 m from an exit 7.8 m overhead. It speaks the legs, then
 "Blocked", then how far short; both words already existed.
@@ -4314,7 +4293,7 @@ and every taut corner sat ON the boundary the footprint may not overlap. Details
 
 *"Ridorana pathfinding fails completely."* On map 1101, `failMask=0x0C[areaId,areaColl]` on all ~3,530
 field frames of the visit while the other six conditions passed. `FUN_003ea820` (RVA `0x2CA820`) writes
-`DAT_02b5e0b8 = -1; DAT_02b5e0c0 = 0` when the area's streamed resource is absent, and nothing retries —
+DAT_02B5E0B8 is reset to -1 and DAT_02B5E0C0 to zero when the area's streamed resource is absent, and nothing retries —
 so `0x0C` is TERMINAL, not "not loaded yet", and no retry window could clear it. Navigation never read
 that resource; the pair was a heuristic and `areaColl` was a misnomer. Both bits are now log-only.
 
@@ -5146,11 +5125,11 @@ expanded) is nearest, and re-run the ordinary search at that point. Recursion is
 The tester's constraint was absolute: *"no plan can change how pathfinding that works in other areas
 works in those areas. We want an increase in functionality, not a decrease."*
 
-- The block sits **below** the `return Plan::Route` a validated route takes. If today's search
+- The block sits **below** the successful Plan::Route return that a validated route takes. If today's search
   validates, execution never reaches it.
 - Every touched signature is additive with a default: `Entity::seamGroup = 0`,
-  `GetCurrentTarget(..., int* = nullptr)`, `Request(..., int seamGroup = 0)`,
-  `Run(..., const std::vector<PolyId>* = nullptr)`. `p` and the `'` probe take the old path
+  GetCurrentTarget with its optional integer-output pointer defaulting to null, Request with the optional seamGroup integer defaulting to zero,
+  Run with the optional read-only polygon-vector pointer defaulting to null. `p` and the `'` probe take the old path
   unchanged.
 - `CachedMapJumpSurfaces` returning **false means NOT SWEPT, not empty** — the set stays empty and
   the search behaves exactly as today. Never a fallback from a blind read.
@@ -5505,7 +5484,7 @@ the flood state adding bit 23 at runtime, which effective-flag reads already tra
 2. `FUN_003db140(walkObj)` -> `FUN_00380c40(walkObj+0x30)` — **moveCtx = walkObj+0x30**, so
    `moveCtx+0x50` (the class every floor-test caller reads) IS `walkObj+0x80`. `FUN_00380b80`
    merely pre-inits it to 0xffff.
-3. `FUN_002327d0:267` -> `FUN_00230a40(poly, *(moveCtx+0x50))` = class 0 for the leader.
+3. `FUN_002327d0:267` -> the result of FUN_00230a40 with arguments poly, the value read at moveCtx offset 0x50 = class 0 for the leader.
 4. `FUN_00230a40` (read whole): after the type test, **class 0 requires bit 23 CLEAR**; classes
    1/2/3/5 test bits 25/26/27/24; class 4 tests nothing extra.
 5. Poly 224 (0x17A00000, bit 23 set) -> refused -> edge demoted to a wall -> the leader stops at

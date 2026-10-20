@@ -71,16 +71,7 @@ time the player rounds a pillar"*. The intent survives only at exactly 60 fps.
 **The fix is mechanical and identical in all three:** replace the frame counter with a `GetTickCount64()`
 deadline, which is what the comments already say they mean.
 
-```cpp
-// before
-constexpr int kStrayFrames = 45;          // ~0.75 s at 60 fps
-if (++g_strayCount >= kStrayFrames && ...)
-
-// after
-constexpr uint64_t kStrayMs = 750;        // says what it means, at any frame rate
-if (g_straySinceMs == 0) g_straySinceMs = now;
-if (now - g_straySinceMs >= kStrayMs && ...)
-```
+The Session 152 fix replaces the 45-frame stray-state deadline (formerly about 0.75 seconds at 60 fps) with a 750-ms elapsed-time deadline. It records the first stray timestamp and tests elapsed monotonic time, preserving duration across frame rates. Reference: the stray-state logic and affected-file inventory in this audit.
 
 The planner's is the same edit against its `g_framesLeft` countdown: stamp a deadline when the
 request is armed, and test the clock instead of decrementing. ~~Both already have `now` in
@@ -131,7 +122,7 @@ twenty logs, every one a boot stall.** A dedicated instrument was needed and now
 
 Two constants compare *a single frame's* movement against a fixed number of metres:
 
-* `audio_beacon.cpp:70` `kMotionTeleportM = 5.0f` — `if (d < kMotionTeleportM) g_motionAccum += d;`
+* `audio_beacon.cpp:70` `kMotionTeleportM = 5.0f` — motion accumulation only for distances below kMotionTeleportM
 * `auto_walk.cpp:49` `kWalkDeltaCapM = 5.0f`
 
 Both exist to reject a teleport/warp from a movement accumulator. The *shape* is wrong — a per-frame
@@ -207,12 +198,7 @@ Ranked by preference, because "make it event-driven" is not always available:
 `FUN_0022a770` — the function the mod hooks as `FIELD_FRAME` (`nav_rva.h:702`, RVA `0x10A770`) —
 **contains** the simulation loop:
 
-```
-0022a770_FUN_0022a770.c:105-109   ac4 = (gate == 0) ? 1.0 : speedTable[speedIndex]
-0022a770_FUN_0022a770.c:250       acc += ac8 * ac4        // once per call
-0022a770_FUN_0022a770.c:139       while (1.0 <= acc) {    // the sim loop
-0022a770_FUN_0022a770.c:185           acc -= 1.0
-```
+`FUN_0022A770` (RVA `0x10A770`; analysis file `0022a770_FUN_0022a770.c`, lines 105–109, 139, 185 and 250) adds base delta scaled by the current speed multiplier to the simulation accumulator once per call, then drains complete ticks one at a time. The outer field callback still follows rendered-frame cadence. See `GameArchitecture.md` frame-pacing evidence.
 
 The mod detours the **outer** function, so `HookedFieldFrame` and all five callees fire **once per
 call at 1x, 2x and 4x alike**. Speed runs the *inner* loop more times. Speed index is
@@ -336,7 +322,7 @@ way they fit together is:
 
 > **THE DEFECT IS NOT ON THE FIELD TICK. It is on a hook reached from INSIDE the sim loop.**
 
-`FUN_0022a770:139-184` runs a dozen subsystem updates per iteration of `while (1.0 <= acc)`, and the
+`FUN_0022a770:139-184` runs a dozen subsystem updates per iteration of the loop runs while the accumulator contains at least one whole tick, and the
 loop iterates `ac4` times per rendered frame. Anything called from in there fires **2x or 4x per
 rendered frame** when the player raises speed, while the render rate is unchanged.
 

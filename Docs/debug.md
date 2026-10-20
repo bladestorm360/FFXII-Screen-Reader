@@ -513,7 +513,7 @@ trying to route through water."* Correct, and the log says so in four places.
 - `blocked: recorded (32.1,2.0,51.3)`, then `(44.4,1.4,47.5)`, then `(91.9,1.8,40.5)` — the player
   walking into the falls and reporting it, three times.
 
-**Root cause, one line:** `path_search.cpp:244`, `const bool closedAware = ModMenu::UnreachableFilterOn();`.
+**Root cause, one line:** `path_search.cpp:244`, closedAware captures ModMenu::UnreachableFilterOn.
 The row is Off by default (`MODMENU initialized: unreachable_filter=0` in this very log), so
 `kClosedFloorPenalty` is never added and a script-closed poly costs the same flat 2000 as any bit-23
 ledge. A waterfall lying across the short way is therefore cheap to cross, and A* crosses it. This is
@@ -642,7 +642,7 @@ Palace door puzzles". **The user's "two Pilgrim's Doors with separate puzzles" i
 puzzle;** the second puzzle is the Ascetic's.
 
 **Shipped (S180), unplayed:** `SochenDoors` + row `Solve door puzzles` (key `sochen_puzzles`, default Off,
-visible while a `rui_` script is live). On: once per map visit, `byte |= 0x03`, after checking the live
+visible while a `rui_` script is live). On: once per map visit, byte with bits from 0x03 set, after checking the live
 module's class-0 base equals RVA `0x2044480` and any declaration of `+0x918` is exactly `0x00000918`.
 Nothing is cleared; the doors still open through the game's own dialogue (which sets `0x40`/`0x80`).
 
@@ -901,7 +901,7 @@ rendered frame at 1x, 2x and 4x alike (`FUN_0022a770` CONTAINS the sim loop; the
 function). So **nothing hanging off the field tick can produce a speed-only symptom** — and yet the
 symptom is reported as speed-only. Both can be true only one way:
 
-> **The defect is on a hook reached from INSIDE the sim loop**, where `while (1.0 <= acc)` iterates
+> **The defect is on a hook reached from INSIDE the sim loop**, where the loop runs while the accumulator contains at least one whole tick iterates
 > `ac4` times per rendered frame. `FUN_0022a770:139-184` runs a dozen subsystem updates in there,
 > including `FUN_00314020` — the mod's OWN former drain point, still named at `nav_hooks.cpp:137`.
 
@@ -950,8 +950,7 @@ recorded at a confirmed non-60 fps rate or above 1x speed.
    function's name and in its header comment.
 2. **The blocking measurement was not needed at all.** The question it was meant to settle — does
    game speed run the field tick more often, or give each tick a bigger delta? — is answered
-   outright in the decompile: **neither.** `FUN_0022a770` CONTAINS the sim loop (`:250` `acc +=
-   ac8*ac4`, `:139` `while (1.0 <= acc)`), and the mod hooks the outer function, so 2x/4x runs the
+   outright in the decompile: **neither.** `FUN_0022A770` contains the simulation loop: analysis line 250 accumulates scaled base delta, and line 139 repeats while a whole tick remains. The mod hooks the outer function, so 2x/4x runs the
    loop *inside one hooked call* more times. Speed cannot move a frame counter. A session spent
    three months treating a decompile-answerable question as a play-session-blocked one.
 
@@ -1070,12 +1069,7 @@ routine never read halving loop last routine guess map 313 6 of 31 census confla
 Map 313's container census reported `scanned 31 routine(s) -- spans read=25, empty=0, unreadable=6`.
 **Those six were never read.** `map_script.cpp` (and the census, which copies it):
 
-```cpp
-size_t span = spanWanted;                 // = min(end - start, CODE_SPAN_MAX)
-code.assign(span, 0);
-while (span >= 0x40 && !BlobBytes(blob, start, code.data(), span)) { span /= 2; code.assign(span,0); }
-if (span < 0x40) { /* dropped as SPAN UNREADABLE */ }
-```
+The historical `map_script.cpp` span-reading loop initialized the requested buffer, attempted reads only while the span was at least `0x40`, halved failing spans and rejected anything below that threshold. Thus routines initially shorter than `0x40` were discarded without even one read. Reference: `BlobBytes`, `CODE_SPAN_MAX` and the census copy of this path; the fix/status is recorded around this finding.
 
 If `spanWanted < 0x40` the `while` body **never executes** — no read is attempted — and the routine is
 then dropped by the `span < 0x40` test as "unreadable". **The 0x40 floor was written for the LAST
@@ -1488,7 +1482,7 @@ announces tracked the player (27->26 steps, 4->2 steps). So only the navmesh/col
 
 **Cause -- the mod was waiting for something that was never coming.** The area loader `FUN_003ea820`
 (RVA `0x2CA820`) looks up the area's streamed resource and, when the lookup returns `< 1`, frees the
-previous blob and writes exactly `DAT_02b5e0b8 = -1; DAT_02b5e0c0 = 0` -- **then nothing retries for the
+previous blob and writes exactly DAT_02B5E0B8 is reset to -1 and DAT_02B5E0C0 to zero -- **then nothing retries for the
 rest of the visit.** `0x0C` is the engine's TERMINAL "this area has no such resource", not "not loaded
 yet", so no retry window of any length could ever clear it.
 
@@ -1930,7 +1924,7 @@ subscription, cannot fire twice, and cannot desync from what is on screen.
 party slots enemies in NPC category DropUnplacedCharacters kFloatingDrop kNpcReachTol Session 79
 widening nameless interactable icon**
 
-**Struck: `present = (kind == 1 || kind == 5) && HasModel(obj)` in `entity_scan.cpp`.** Added in
+**Struck: present set to the conjunction of the alternative of the equality test between kind and 1 and the equality test between kind and 5 and the result of HasModel with arguments obj in `entity_scan.cpp`.** Added in
 Session 79 to surface characters the scan rejected. It caused three separate reported defects:
 
 1. **Shadow NPCs.** Unnamed `kind=5` characters standing 0.6–1.3 m from a named NPC entered the list
@@ -1959,7 +1953,7 @@ the only ones 6 m in the air. The identical three on the other maps stand on the
 reachable set, and the same code looked at them and kept them. **The code was never map-specific; its
 EFFECT was — which is what a threshold read off one map's dump will always be.**
 
-**Replaced by one test:** `if (!named && !interactive) continue;` — the game names it, or the engine
+**Replaced by one test:** skip objects that are neither named nor interactive — the game names it, or the engine
 offers an interaction on it. Basis, from the tester: *"there is no such thing as an interactive but
 nameless object. Every object in the game has a little icon that says something like 'action: nomad'
 … no objects are interactable that don't have one of these."* Verified against all 130 dumped objects
@@ -2333,13 +2327,13 @@ Two live bugs with the same shape — **a silent fallback that made a failure lo
 
 - **`MapScript::SnapshotBlob`'s fixed `BLOB_MAX = 0x18000` window.** The reader copied 96 KB of the
   map-control blob and bounds-checked the header offsets *against the copy*, so any map whose routine
-  table sat past 96 KB made `ReadExitDests` `return false` **before its first log line**. Every door
+  table sat past 96 KB made `ReadExitDests` the return of false **before its first log line**. Every door
   then logged as `-> no controller (arrival point)` and `Exit=0` — on every Rabanastre map. The tell
   was an ABSENCE: no `==== field-script exits ====` header at all, while `EnumerateMapJumps` happily
   reported 14 doors from the same blob. Fixed by reading the live blob directly (SEH-guarded, sanity
   ceiling instead of a window) **and by logging a reason on every bail**. See `GameArchitecture.md`.
 - **The camera-relative direction frame's 180° flip.** CERTAIN (read off the code, not inferred):
-  every call site wrote `float facingRad = 0.0f; PlayerState::ReadCameraForward(facingRad);` and
+  every call site wrote facingRad starts at zero and is filled by PlayerState::ReadCameraForward and
   **ignored the bool return**; the getter leaves `outRad` untouched when the camera row is not
   refreshed that frame, and `CompassFaceDeg(0) == 180`, so those frames spoke **every direction
   reversed**. Fixed by `PlayerState::ReadCameraForwardStable` (live value, else last good) whose bool
@@ -2630,18 +2624,18 @@ rebuild on them. The eight that would have shipped a bug:
 3. ~~Filter status ticks on `attacker == 0`~~ — **filter `actionId == 0xFFFF`**; `FUN_00310db0`
    makes two *real* calls with a null attacker.
 4. ~~`DAT_0209a1f0[3]` is the party leader~~ — it is 4 × `sceneObj*` in roster order. Leader is
-   `*(u8*)(W + 0x5AA4)` → BtlChr → pool scan (`FUN_00327150`). **Probe P-E cancelled.** Also note
-   the shipped `*(u8*)(bc+5) == 0` test matches *every* roster member, not the leader.
+   the unsigned 8-bit value read at W offset 0x5AA4 → BtlChr → pool scan (`FUN_00327150`). **Probe P-E cancelled.** Also note
+   the shipped the equality test between the unsigned 8-bit value read at the sum of bc and 5 and 0 test matches *every* roster member, not the leader.
 5. ~~Ability name is the id at `row+0x00`~~ — that is a **description** id; `Attack` and every
    `Reserve` row share `4000`. The name is **`row+0x34`** → the `word.bin` pool.
 6. ~~The engine files Neutrals under Foes, so a Neutral is a legal attack target~~ — **backwards.**
    The emit gate is `(g & ~2) == 0`: foes = group **0 only**, and Neutrals reach neither list.
-7. ~~Aggression: `f = *(u32*)(actor+0x6A0)`, radius `+0x6A4`~~ — **`+0x6A0` is a POINTER.** Same
-   missing-deref class as the `4`/`5`/`6` bug. Use `*(u32*)(*(u64*)(actor+0x6A0))`, radius at
+7. ~~Aggression: f set to the unsigned 32-bit value read at actor offset 0x6A0, radius `+0x6A4`~~ — **`+0x6A0` is a POINTER.** Same
+   missing-deref class as the `4`/`5`/`6` bug. Use the unsigned 32-bit value read at the unsigned 64-bit value read at actor offset 0x6A0, radius at
    `aiData+0x04`. Still only 0.97 structurally, so it does **not** ship.
 8. ~~"In battle" = any party actor with `+0xEA4 != 0`~~ — that mask is "who has an action aimed at
    me", **not gated on hostility**, so an out-of-combat Cure trips it. Use
-   `*(u32*)(actor+4) & 0x100000` (`FUN_002fead0`).
+   the bitwise intersection of the unsigned 32-bit value read at the sum of actor and 4 and 0x100000 (`FUN_002fead0`).
 
 Plus three lifecycle mislabels: `FUN_00313b30` fires ~2× **per action**, not per battle;
 `FUN_0035c7b0` never receives `0x17` from any caller (use **`FUN_0035c8a0`**); and `FUN_00312280`
@@ -2693,7 +2687,7 @@ obtained item field chest e5f0 FUN_003c02b0 FUN_002baf80 world map screen page+0
 mini_face_c texture bundle 0.90 0.98 below bar** — `notes/message_text_readpoints_spec.md` §A and
 §B(field) are **REFUTED** (Session 45). §B claimed field-chest "obtained X" reuses the `FUN_0057c480`
 surface at **0.90 — below the project's 0.98 bar, and it was wrong**: that proc's case 1 does
-`*(longlong*)(DAT_0209ac30 + 0x328) = surface`, i.e. it registers into the MENU manager; it is the
+the 64-bit value read at DAT_0209ac30 offset 0x328 set to surface, i.e. it registers into the MENU manager; it is the
 menu system-message window ("cannot equip", "sold") and never fired once in a 17-minute play log.
 §A put dialogue on `FUN_002baf80` + `FUN_003c02b0`; those are the **world MAP screen** (`page+0x138`
 = map id, `out+8` = map name, `DAT_02b457e0+0xe8` = map DB, assets `ArtData/menu/localmap/`). §A's
@@ -2708,7 +2702,7 @@ Pfn_ExitCount no parameters count=0 every map +0x70 field sign dead never measur
 data. `Pfn_ExitCount` was typed `int(__fastcall*)()` and called as `fn()`, but `FUN_00264ac0` takes a
 GROUP index: Ghidra decompiles it as `(void)` only because it never *writes* `ecx` — it passes its
 own incoming `ecx` straight through to `FUN_00264ae0(group)`, which uses it as a real array index
-(`if (param_1 < *(int*)groupTable) return groupTable[param_1+1] + blob;`). Calling with no argument
+(resolve a groupTable entry relative to blob only when param_1 is below the table count). Calling with no argument
 left register junk in `rcx`, the bounds check failed, and `count` was 0 on **every** map regardless
 of the data. LESSON: when Ghidra shows a call-through with no args and the callee indexes `param_1`,
 that is a **passthrough signature**, not a no-arg function — check the game's own caller (here
@@ -2719,7 +2713,7 @@ contradicted by live log destCount=2 offline extraction premise failed** — `pa
 "`+0x70` and `+0x8c` are zero in all 550 `.mpk`" is **not credible**. The live mod log shows
 `destBase` non-null with `destCount=2`, i.e. `mapData+0x8c` IS populated at runtime — so the parser
 is reading the wrong blob. Session 44's own note concedes the map-control blob "is a cluster child,
-not `mpk[+0x10]`", which is exactly what the parser uses (`mld = mpk[u32(mpk,0x10):]`). LESSON: an
+not `mpk[+0x10]`", which is exactly what the parser uses (the MLD begins at the MPK offset stored as a 32-bit value at 0x10). LESSON: an
 offline parse that disagrees with a runtime read is wrong until proven otherwise — the runtime is
 ground truth.
 
@@ -2769,8 +2763,8 @@ never runs. FIX: drain from `FUN_0022a770` (0x10A770), the no-arg per-field-fram
 
 **KEYWORDS: scene object position 0xB8 FUN_00265020 class nibble guard gate zero** — Reading a scene
 object's world position by replicating engine getter `FUN_00265020` INCLUDING its class-nibble guard
-`(*(u8)(sceneObj+3)>>5) ∈ {1,3}` returns (0,0,0) for a gate whose class byte isn't 1/3 → the object
-is dropped for "no position". FIX: read the raw chain `*(sceneObj+0xB8)+0/4/8`, guard only on the
+scene category 1 or 3 from the upper three bits of byte 3 returns (0,0,0) for a gate whose class byte isn't 1/3 → the object
+is dropped for "no position". FIX: read the raw chain the node reached at sceneObj offset 0xB8, with X/Y/Z at offsets 0/4/8, guard only on the
 transform node != 0 (valid for all world-present categories 1–7).
 
 **KEYWORDS: name resolver FUN_0035d380 party roster model index object** (Session 24) — Resolving a
@@ -2779,7 +2773,7 @@ party/roster resolver fed a model index. FIX: read the name key at `sceneObj+0x1
 
 **KEYWORDS: pathfinder walkability Bullet world FUN_006a1a70 FUN_006a0310 ctx capture prologue never
 fires no region** (Session 33) — Building route walkability on the **Bullet** raycast world
-(`FUN_006a1a70`, world at `*(ctx+0x60)`) fails in the **Nalbina prologue**: it builds NO Bullet
+(`FUN_006a1a70`, world at the value read at ctx offset 0x60) fails in the **Nalbina prologue**: it builds NO Bullet
 region-world. `FUN_006a0310` is the sole world constructor and runs only inside the master physics
 tick `FUN_00698c80`'s per-region loop, SKIPPED when region count==0. FOUR ctx-capture hooks (builder
 `FUN_006a0310`, step `FUN_0069f070`, raycast `FUN_006a1a70`, char-ground `FUN_006a5c00`) all install
@@ -3144,7 +3138,7 @@ SendInput no WriteProcessMemory DirectInput const buffer** (Session 44) SOLUTION
 player speed jumped mid-session and asked whether the mod alters game controls. **It does not — the
 mod is strictly READ-ONLY on input and game memory, verified by audit:** (1) the DirectInput hook
 `HookedGetDeviceState` (`src/proxy/dinput8_proxy.cpp`) calls the real `GetDeviceState` and passes the
-buffer to the tracker as a `const unsigned char*` — it never writes the buffer; `InputTracker::
+buffer to the tracker as a a pointer to constant unsigned bytes — it never writes the buffer; `InputTracker::
 FeedDInputKeyboard` only edge-detects/reads. (2) Repo-wide there is **no** `SendInput` / `keybd_event`
 / `mouse_event` / `PostMessage(WM_KEY…)`, **no** `WriteProcessMemory`, and **no** memory-write helper —
 the mod has no path to write game memory. The only `VirtualProtect` is the one-time vtable patch that
@@ -3204,9 +3198,9 @@ position-delta calibration: W leg `camFwdNeg==moveVec` (168.9°), D leg right=fo
 SOLUTION: Enumerate the scene-object HANDLE TABLE `DAT_02098e10` (RVA 0x1F78E10) — the master
 registry the game's own interaction scanner `FUN_0025b820` (0x13B820) walks, holding EVERY live
 field object (NPCs + static gimmicks) from map load. 5 containers × 0x288: active `+0x10&1`; entry
-array `*(base+c*0x288+0x08)`; count `*(int)entries`; object i `*(entries+0x08+i*8)`. Filter
+array the value read at the sum of the sum of base and the product of c and 0x288 and 0x08; count the signed 32-bit value read at entries; object i the value read at the sum of the sum of entries and 0x08 and the product of i and 8. Filter
 interactive by `sceneObj+0x1C` flags (`0x400`=talk/NPC, `0x4`=action/gate-door-switch) + npcdic
-band. Position `*(sceneObj+0xB8)+0/4/8`. This is the correct source for a proactive object list.
+band. Position the node reached at sceneObj offset 0xB8, with X/Y/Z at offsets 0/4/8. This is the correct source for a proactive object list.
 
 **KEYWORDS: pathfinder SQEX field walkmap ground wall FUN_003208c0 FUN_00230b60 mask 4 walk class
 getgroundy prologue** (Session 33) SOLUTION: Field walkability = the game's own **SQEX floor/wall
@@ -3228,7 +3222,7 @@ tick (walking state `DAT_02064ad3==2`, returns u64). Drain unconditionally at en
 or bypass can hold it silent (unlike FUN_00314020). Match the u64 return.
 
 **KEYWORDS: scene object world position sceneObj 0xB8 transform node universal** SOLUTION: Any scene
-object's world XYZ = `node = *(sceneObj+0xB8); x=node+0, y=node+4, z=node+8` (floats). Works for
+object's world XYZ = the node pointer at sceneObj offset 0xB8 and its X/Y/Z fields at offsets 0/4/8 (floats). Works for
 NPCs and static gimmicks alike (categories 1–7). Guard only on `node != 0`; do NOT apply
 FUN_00265020's class-nibble gate.
 
@@ -3248,7 +3242,7 @@ the count reflects live actors. This was the last non-live path in the scanner (
 **KEYWORDS: enemies scanner BtlWork pool DAT_0208e688 def+5 foe polarity Category::Enemy** SOLUTION:
 Enemies are NOT in the scene-object handle table's interactive set (no talk/action flag) — list them
 from the BtlWork combatant pool `DAT_0208e688` (32×0xf50, count `DAT_0208e6a0`): per slot def=`+0x698`
-(null=empty), active `+0x00 & 0x10`, ENEMY = `*(u8)(def+5)==0` (0.85 — verify via the `'` pool dump;
+(null=empty), active `+0x00 & 0x10`, ENEMY = the equality test between the unsigned 8-bit value read at the sum of def and 5 and 0 (0.85 — verify via the `'` pool dump;
 flip `NavRva::ENEMY_DEF_KIND` if party shows as enemy), name codec* = `+0x18`, position via
 `sceneObj=+0x10`→node+0xB8. `ScanEnemiesLocked` appends them as `Category::Enemy` (Session 26, pending
 in-game polarity confirmation).
@@ -3414,7 +3408,7 @@ column headers. A label cluster on a screen is not evidence of *which* screen �
 chain (`FUN_00244f50(size, proc, args)` call sites) before believing a function's identity.
 
 **Replaced by:** `FUN_002c2320` (RVA `0x1A2320`), the shared Status/Equipment container, gated on
-`*(int*)(ctrl+0x160) == 0x4b4`. Full chain, offsets, and the game-supplied attribute label ids in
+the equality test between the signed 32-bit value read at ctrl offset 0x160 and 0x4b4. Full chain, offsets, and the game-supplied attribute label ids in
 `GameArchitecture.md` § "Status screen". Confirmation probe: `frida\probe_status_data.js`.
 
 ### License-board confirm pop-ups do not read their prompt BODY text (open, S67)
@@ -3482,11 +3476,10 @@ Three tester regressions, root-caused (Bug 3 from the live log; Bugs 1-2 from tw
 - **`p` routed once then "No target" (FIXED).** The `[TARGET] GetLockedTarget` log showed `tickMs` FROZEN
   between target changes → the target nameplate render (`FUN_002bfd20`) is event-driven, not per-frame, so
   any cache-age window ages out. Fix: `GetLockedTarget` now gates on the LIVE `DAT_0209be80` state
-  (`gate=PtrAt(P,0x10F78)`, `liveHandle=*(u32)(P+0x9FD8)`) at press time (input-thread, SEH-guarded) and
+  (gate set to the result of PtrAt with arguments P, 0x10F78, liveHandle set to the unsigned 32-bit value read at P offset 0x9FD8) at press time (input-thread, SEH-guarded) and
   re-resolves a fresh pos from the cached `bc`. Removed the age window. Confirm: press `p` repeatedly on a
   held target → keeps routing.
-- **Exits still 0 (FIXED).** `EnumerateExits` missed a dereference: use slot 0, `mapData=*(u64*)(container
-  Base+0)`, `tag=*(u16)(mapData)>2`, `tableOff=*(u32)(mapData+0x54)`, `exitBase=mapData+tableOff+reloc`.
+- **Exits still 0 (FIXED).** `EnumerateExits` missed a dereference: use container slot 0, dereference its mapData pointer, require a 16-bit format tag above 2, and read the jump-table offset at mapData `0x54`. The exit base adds mapData, that offset and relocation. Reference: `FUN_00264B90` and the slot-0 evidence in `GameArchitecture.md`.
   Prior code used `containerBase` directly → garbage → 0. Auto per-area `[NAV-DIAG] exit-table slot0` dump
   now fires on area load (no `'` needed). Confirm: dump shows `mapData≠0 tag>2` + sane count.
 - **Only enemies navigable (FIXED).** Scanner now also lists **named** objects (gates/doors/field-signs/
@@ -3497,7 +3490,7 @@ Three tester regressions, root-caused (Bug 3 from the live log; Bugs 1-2 from tw
 Two Session-38 runtime bugs, root-caused from the live log + already-documented RE:
 - **`p` "No target" even with a target selected (FIXED).** The target reader announced the target
   (`[TARGET] "Imperial Swordsman..."`) but the `p`-cache write is gated on `havePos`, and
-  `havePos = ReadSceneObjectPos(target sceneObj)` returned false — the battle target's `sceneObj+0xB8`
+  havePos reports whether ReadSceneObjectPos obtained the target scene object's position returned false — the battle target's `sceneObj+0xB8`
   transform node is null during attack-menu selection (works for combatants in real-time combat, so
   state-dependent). Fix: `NameForBtlChr` falls back to `actor+0xE0/E4/E8` (documented field-actor pos,
   `GameArchitecture.md:728`) when the scene node fails/reads (0,0,0); freshness 300→1000 ms; baked
@@ -3614,7 +3607,7 @@ FRAME, not once per damage event.** `combat_system.md` §9.1.3b presents it as "
 fully-resolved outcome", which is true of its *content* but badly wrong about its *rate*.
 
 Chain, confirmed: the frame loop (`FUN_0026ce60` → `FUN_00265a20`) registers **`FUN_00233f70` as a
-per-object update callback** (`*(code **)(obj + 0x38) = FUN_00233f70`). That callback runs a
+per-object update callback** (the pointer code value read at obj offset 0x38 set to FUN_00233f70). That callback runs a
 battery of per-actor updates including **`FUN_00310db0`**, which does:
 
 zeroes a 0x148-byte stack record, fills it via `FUN_00385df0(bc, rec)`, and then calls the applier
@@ -3722,7 +3715,7 @@ FUN_005655f0 onEnter onLeave one-item-list silent-on-entry probe dedup-key-colli
   needs is readable there. (The probe log shows `[row]` before `[cat]` on every event: that was the
   onLeave artifact, not game behaviour.)
 
-- **Two `Speech::Output(…, interrupt=true)` in one frame collapse to one utterance.** Announcing the
+- **Two Speech::Output with interruption enabled in one frame collapse to one utterance.** Announcing the
   category and then letting the item announce normally would cut the category off mid-word. The item
   is QUEUED behind it (`interrupt=false`) for exactly one announcement. **This is not a dedup** — it
   suppresses nothing and both lines are spoken; it only orders them.
@@ -4088,7 +4081,7 @@ player's own height.
 | Layer | Evidence |
 |---|---|
 | `MapQuery::GroundAt` | a **game** fn taking `(x, z)` only — cannot be asked for the floor nearest *my* height |
-| `ScanTopFloorAt` (`map_query.cpp:190`) | `if (!found \|\| y > bestY)` — visited **every** floor poly, kept only the **highest** |
+| `ScanTopFloorAt` (`map_query.cpp:190`) | the test for no prior result or a higher candidate Y — visited **every** floor poly, kept only the **highest** |
 | `NavGrid` (`nav_grid.h:20`) | 2D grid, one `floorY` per cell → an overhead target lands in the player's own cell (`nearDist=0.0m`) |
 | `nav_common.cpp` | the reach short-circuit returned a bare `L"right next to you"` **above** the `ElevationSuffix` line |
 
@@ -4173,7 +4166,7 @@ and is the durable fix.
 **Symptom.** Routing to Montblanc gave "1 steps" from the ground floor and failed outright from the
 upper floor, where Krjn (y=6.00) is reachable but Montblanc (y=6.93) is not.
 
-**Cause.** `path_search.cpp` snapped the goal **only** `if (!NavGrid::WalkableAt(tc, tr, ty))`.
+**Cause.** `path_search.cpp` snapped the goal **only** a failed NavGrid::WalkableAt test for the target cell and height.
 Montblanc's dais IS walkable (floor 6.93), so no snap ran and A* was asked to **stand on the dais** —
 a 6.93 step from the ground floor, 0.93 from the upper one, both past `kStepDiscont` (0.35). From the
 ground floor the 1.5 m fine cell additionally collapsed player and target into one cell
@@ -4295,19 +4288,13 @@ replicable, and the whole reach is a memory-only read.
 
 `FUN_003da730` is an **ellipse radius along a direction**; `FUN_003a1d30` is `sqrtf(fabs(x))`:
 
-```
-w = cos(-yaw)*dz - sin(-yaw)*dx ;  u = sin(-yaw)*dz + cos(-yaw)*dx
-r^2 = (u*u + w*w) / ( u*u/(A*A) + w*w/(B*B) )        // 0 when the two points coincide
-```
+The Session 74 native helper rotates the horizontal delta into the shape's yaw frame and evaluates its squared directional ellipse radius; coincident points return zero. Reference: the reach helper/caller analysis in `GameArchitecture.md`.
 
 `FUN_0025bad0:83` calls
 `FUN_003da5a0(out, playerXform+0x50, playerXform, targetXform+0x70, targetPosAdj)` and rejects the
 candidate unless the return is `< 0`. That return is `dist2D - reach`, with
 
-```
-reach = ellipse(playerShape -> target) + playerXform[+0x5C]
-      + ellipse(targetShape -> player) + targetXform[+0x7C]
-```
+Native reach adds both participants' directional ellipse radii and transform padding at player `0x5C` and target `0x7C`. Reference: the Session 74 helper and caller evidence.
 
 Each shape is a 4-float record `{semiAxisA, semiAxisB, yaw, extraRadius}` — player at `xform+0x50`,
 target at `xform+0x70`. **These are different node offsets; do not collapse them.**
@@ -4317,9 +4304,7 @@ second term is `param_1[3]` — the distance `FUN_003da5a0:36` writes into its o
 already reads that global as `InteractTarget::Chosen::score`. Therefore, for whichever candidate the
 engine chose:
 
-```
-reach = 2*dist2D - score          <-- the engine's OWN answer, no replication involved
-```
+Double the measured horizontal distance and subtract the native score to obtain the engine's reach. This relation avoids replicating its shape code. Reference: the Session 74 score producer/caller analysis.
 
 `InteractTarget::ReadReachFor` returns the replica and this measured value together, and `NAV-PROBE`
 prints them side by side marked **CONFIRMED** or **MISMATCH**. Offline confidence in the replica is
@@ -4604,7 +4589,7 @@ position (0.98). The `+0x10` field is UNIDENTIFIED — do not build on it.**
 - **The interaction point is authored game data, not geometry the mod computes.**
   `RefreshEntityPosition` overwrites `entry.pos` with the interaction volume's cached world position,
   and everything downstream consumes that one field. That is the "one destination, both keys" design.
-- **Not yet ported, worth having:** `if (e.hasBoxComponent) { e.reachable = true; return true; }` —
+- **Not yet ported, worth having:** the box-component shortcut that marks the entity reachable and returns success —
   an entity with an authored interaction point is reachable **by definition**; do not ask the walkmap.
 - **Does not port:** DQ7R's box is *where the player stands*. FFXII has no such point — its
   equivalent is a computed region (`dist2D(P,anchor) < reach && band`), which is strictly more
@@ -4867,7 +4852,7 @@ No per-NPC merchant marker exists:
 **A learned NPC->shop binding was deliberately NOT built.** It would work and it is the Session 62
 mistake by definition.
 
-The shop's own NAME is readable: `shopId = *(u8*)(DAT_02ca9790+0xC0)` -> master table `DAT_02ebf158`
+The shop's own NAME is readable: shopId set to the unsigned 8-bit value read at DAT_02ca9790 offset 0xC0 -> master table `DAT_02ebf158`
 -> npcdic id via the **ODD** slot. **No C++ written** — FRIDA-FIRST governs a new behavioral feature;
 `probe_shop_name.js` confirms it first.
 
@@ -5169,10 +5154,7 @@ asserting nothing.
 `dump_native_raw.java` read the bytes; the layout was immediate. Full detail in `GameArchitecture.md`
 ("SOLVED — the Athena script-native table"). The short version:
 
-```
-BASE = abs 0x1EED720 (RVA 0x1ECD720), stride 32, name = dbg[k + 5140]
-simple[k] = BASE+32k      init[k] = BASE+32k-24      poll[k] = BASE+32k-16
-```
+The native table starts its SIMPLE slots at absolute `0x1EED720` (RVA `0x1ECD720`) with 32-byte stride. INIT and POLL are 24 and 16 bytes before each SIMPLE slot, respectively; debug names use ordinal offset 5140. Reference: `dbg_symbols_mapctrl.csv` and native dispatcher analysis in `GameArchitecture.md`.
 
 **Root cause of both earlier failures: the `-24`/`-16`.** A native's init and poll live in the physical
 row *below* its simple slot, so one 32-byte row holds `simple[k]` beside `init[k+1]` and `poll[k+1]`.
@@ -5349,10 +5331,7 @@ Garamsythe but not map-specific — it applies to **every** transition after the
 
 ### THE LESSON — `HasWorld()` is a LIVENESS signal, not an IDENTITY signal
 
-```cpp
-if (s_map != mapId) { s_map = mapId; s_haveMap = false; s_surf.clear(); }
-if (!s_haveMap && HasWorld()) { ReadMapJumpSurfaces(s_surf); s_haveMap = true; }   // WRONG
-```
+The defective `MapQuery::CachedMapJumpSurfaces` path cleared its cache when map ID changed, then filled and latched it as soon as `HasWorld` was true. That signal proved liveness without proving that the newly requested map owned the world data. Reference: `ReadMapJumpSurfaces` and the identity correction described below.
 
 `HasWorld()` proves **a** walkmap is resident. It does not prove it is **this map's**. The map id
 flips BEFORE the engine swaps the walkmap, so this swept the PREVIOUS map's polygons on the first
@@ -5402,7 +5381,7 @@ other half.** `NavTrace` no longer latches the seams.
 ### Two more defects fixed in passing, both real
 
 - **`PublishClaims` was latched, not idempotent**, and an **A→B→A round trip hit both bugs** — which
-  is precisely what walking between two waterway maps is. (1) `if (mapId == g_claimMapA) return;`
+  is precisely what walking between two waterway maps is. (1) the early return for mapId matching g_claimMapA
   fired on the FIRST call, so a map whose field script was not readable yet published zero rows and
   could never republish; the oracle then said "the mod claimed NOTHING for that group" for the rest
   of the visit. (2) Re-entering the map still held in `g_claimMapB` skipped BOTH the prune and the
@@ -5770,7 +5749,7 @@ by one diagnostic). `PathSearch::Run` consults it **only** where it would otherw
 the suppressed frontier, picks the member whose closest point to a PROVEN-REACHABLE position is
 nearest, and re-runs the ordinary search there. Depth-1 recursion; the re-run passes no seam set.
 
-**Strictly additive, checkably.** The block sits below the `return Plan::Route` a validated route
+**Strictly additive, checkably.** The block sits below the successful Plan::Route return that a validated route
 takes, so a working route never reaches it. Every touched signature is additive with a default, so
 `p` and the `'` probe are untouched. `CachedMapJumpSurfaces` returning false = NOT SWEPT leaves the
 set empty and the behaviour identical.
@@ -6157,7 +6136,7 @@ Root cause chain, each step measured:
    inside-mask goes from empty to occupied it calls `FUN_003dbb60(object, 4, routineIdx, 0)` and, if
    that returns 1, takes the field into a scripted scene.
 3. `routineIdx` is resolvable: `FUN_003dbcf0` rejects the record when
-   `**(u32**)(object+0x48) <= routineIdx`, bounding it against the object's script container's routine
+   the event table count is at most routineIdx, bounding it against the object's script container's routine
    count — the same table `MapScript` reads.
 
 Fix: `sneak_assist.cpp` hooks `FUN_003dbb60` and, **on danger-table maps only**, declines a fire whose
@@ -6223,10 +6202,9 @@ FiredRoutineName verdict cache removed NoteFireOnce object key dedup deleted evi
 
 ### TRIED & FAILED — resolving a fire's routine through the blob routine table by index
 
-S117's `RoutineNameAt(routineIdx)` assumed `FUN_003dbcf0`'s bound (`**(u32**)(object+0x48) <= idx`)
+S117's `RoutineNameAt(routineIdx)` assumed `FUN_003dbcf0`'s bound (the event table count is at most idx)
 was against the blob's routine count. It is against the object's OWN event table: `[count:u32]`
-[8-byte records] at `object+0x48`, entries = NAME-POOL offsets (`FUN_00263e40(blob,x) = blob + x +
-*(u32*)(blob+0x4C)`), blob per object via `FUN_00263ff0(obj[0x15])`. Result on the play test: every
+[8-byte records] at `object+0x48`, entries are NAME-POOL offsets. `FUN_00263E40` adds each offset to the object's blob and the blob name-pool offset at `0x4C`; `FUN_00263FF0` selects the blob from object byte `0x15`. Result on the play test: every
 fired name resolved to an early global routine (`setup`, the resident director), the capture rect's
 routine never matched `捕獲`, the fail-open path passed it through, and the player was caught.
 
@@ -6412,15 +6390,7 @@ The wrapped-to row now announces nothing at all. That is strictly better (a blin
 a lie about where the cursor is) but it is NOT the intended behaviour: the row that finally settles
 on screen should be spoken.
 
-```cpp
-// menu_reader.cpp, OnFocus, gated on PrimerReader::OwnsSurface
-if (!fromPaint && PrimerReader::OwnsSurface(owner)) {
-    std::lock_guard<std::mutex> lk(g_mutex);
-    g_pendingOwner = owner;
-    g_pendingIndex = index;
-    return;                       // <-- deferred; OnMenuPainted is expected to replay it
-}
-```
+In `menu_reader.cpp`, `OnFocus` defers non-paint focus owned by `PrimerReader::OwnsSurface`: under its mutex it records pending owner/index and returns. `OnMenuPainted` is expected to replay that focus after text settles. Reference: the pending-focus fields and the wrap-around failure analysis in this section; the documented status remains historical.
 
 ### FIX THE DIAGNOSTIC FIRST — this path drops a focus with NO LOG LINE
 
@@ -6441,7 +6411,7 @@ invisible for exactly the same reason. **A path that drops something must say so
 ### Leading hypothesis, to be confirmed not assumed
 
 `OnMenuPainted` only replays when the painted owner matches the stashed one
-(`if (owner == pend && idx >= 0)`), and it CLEARS the stash on its way in. If the wrap triggers a
+(the pending-owner match with a nonnegative index), and it CLEARS the stash on its way in. If the wrap triggers a
 paint whose owner key differs -- or triggers no further paint for that owner -- the stash is never
 consumed and nothing ever speaks. The retry budget (`g_retryOwner` / `kMaxPaintRetries`) does not
 help here: it only re-stashes when the text came back EMPTY, and in the settle case the deferral
@@ -6861,14 +6831,13 @@ same six-escape run exactly where the number belongs, and entry 7 has none:
     0F 28 81 A4 | 0F 29 80 95 | 0F 2E 80 91 | 0F 29 80 80 | 0F 28 81 98 | 0F 3C C1 FD
 
 **THE DECODER FRAMES THEM CORRECTLY AND EMITS NOTHING.** `game_text.cpp`'s `EscapeParamCount` gives
-all six 2 parameters (`0x29` takes its `k = at(1) & 7 == 0` branch), so the run is consumed cleanly.
+all six 2 parameters (`0x29` takes its the branch where the low three bits of the byte at position 1 are zero branch), so the run is consumed cleanly.
 **This is not a framing bug** — the substitution is simply not implemented.
 
 **WHERE THE VALUE LIVES** (traced this session): `setmesmacro` is native `0x1A8` → impl
 `FUN_0034CF20` → `FUN_002E1B70(slot, index, valA, valB)`, which clamps `slot` to `[0,7]` and writes
 
-    *(u32*)(DAT_0215F540 + (slot*0x20 + index)*8) = valA
-    *(u32*)(DAT_0215F544 + (slot*0x20 + index)*8) = valB
+`FUN_002E1B70` stores valA and valB in adjacent 32-bit fields starting at `DAT_0215F540` and `DAT_0215F544`. The address selects one of eight slots, then one of 32 eight-byte entries within that slot. This is the observed macro-table writer; the absolute/RVA mapping follows below.
 
 so the macro table is at abs `0x0215F540` = **RVA `0x203F540`**, 8 slots × 32 entries, 8 bytes each.
 `updatemesmacro` is native `0x1A9`.
@@ -6925,7 +6894,7 @@ regression in something already understood.
 |---|---|
 | Status menu does not update on R1 | **FIXED.** One missing event: `FUN_002c2c50` (RVA `0x1A2C50`). The cycle was never observed because it happens inside category `0xa`, which the reader filters out as per-frame — correctly. |
 | Instance letters not spoken in the targeting menu | **FIXED.** `battle_target_reader.cpp` had a SECOND enemy-naming path that decoded `actor+0x18` inline while `;` and `p` used `BattleState::DisplayNameForActor`. Only the latter ever grew the letter. One path now. |
-| Libra support for viewing enemies | **BUILT** on `o` (and volunteered by autodetail). The flag Session 32 could not find is `*(u32*)(P + 0x10F68) & 2`. Weaknesses **are** included — `BtlChr+0x40`, suppressed for Libra-proof marks and bosses. A first pass wrongly reported them unobtainable; see below. |
+| Libra support for viewing enemies | **BUILT** on `o` (and volunteered by autodetail). The flag Session 32 could not find is the bitwise intersection of the unsigned 32-bit value read at P offset 0x10F68 and 2. Weaknesses **are** included — `BtlChr+0x40`, suppressed for Libra-proof marks and bosses. A first pass wrongly reported them unobtainable; see below. |
 | Autodetail | **BUILT** on `F7` + the `F8` menu, default Off, exactly to the spec in `Controls.md`. |
 | Polish diacritics automatic | **BUILT** — detected from the loaded font atlas. See below; this does NOT on its own close the tester's diacritics defect. |
 | Hunt rewards not read | ~~Surface **found** (it was the function we already hooked)~~ **STRUCK S178** — it was never that function; the panel is `FUN_003f4330` (`questresultwindow`). **SOLVED S178, play-confirmed 2026-09-15.** |
@@ -7831,7 +7800,7 @@ every one of them, on every map, silently until Session 165 added the `unspawned
 the Interactables list, nothing to route to, and the user cannot walk over and check by hand.
 
 **Session 165 ruled out, each against a control that would have shown the answer had it been there:**
-the object's map-data record, the descriptor at `*(obj+0x40)`, all 64 floats of its transform node,
+the object's map-data record, the descriptor at the value read at obj offset 0x40, all 64 floats of its transform node,
 and literal `(x,y,z)` triples in the map files. The position is in none of them, and its reading —
 "that rules out proximity streaming and points at a **state gate**" — was right.
 
@@ -7877,10 +7846,7 @@ reason.
 
 The placement runs only if the map's `常駐監督` routine lets it. On both cactus maps, identically:
 
-```
-if (v0 >= 1540 && (0x00350000 | getquestscenarioflag(0x35)) == 0x00350028)
-    REQEW each cactus's ＦＳ配置 entry
-```
+The cactus maps' `常駐監督` routine requests each cactus's `ＦＳ配置` entry only when `v0` is at least 1540 and the scenario flag selected by `getquestscenarioflag` for `0x35`, combined with the `0x00350000` prefix, matches `0x00350028`. This is a placement gate in the script, not a property visible on the resulting object. Reference: the two map-script analyses named in this section.
 
 and the winner's `talk` ends with `setquestscenarioflag(0x35, 0x32)` plus a `REQ` of the other
 cactus's `ＦＳ終了`, which removes both signs. **The mod does not read that gate.** Since the object
@@ -8041,7 +8007,7 @@ so:
 - **The engine's field-sign `+0x70` table is NOT it.** 18 records on map 347, 12 on map 349, all
   `destIdx` 1-3 area/doorway signs; the nearest cactus to any of them is **33-88 m** away. The mod
   already dumps this table on `'` and every record reads `TOO FAR, unclaimed`.
-- **The scene object carries no volume.** S165 checked its map-data record, the `*(obj+0x40)`
+- **The scene object carries no volume.** S165 checked its map-data record, the the value read at obj offset 0x40
   descriptor and all 64 floats of the transform node. The node's class-3 ellipse semi-axes read 0.01
   — i.e. unused — and its only live interaction fields are the cone (`6.28`, a full circle, so facing
   is unconstrained) and the band (`-1.00 / 0.50`).

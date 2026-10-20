@@ -75,17 +75,7 @@ comfortable; 4G is the floor.
 
 ## 5. Key GhidraScript API Methods for Saving
 
-```java
-saveProgram(currentProgram);
-
-// Lower-level alternative:
-end(true);
-currentProgram.getDomainFile().save(monitor);
-start();
-
-// Prevent saving (search/decompile scripts MUST do this):
-currentProgram.setTemporary(true);
-```
+`GhidraScript.saveProgram` persists intentional program changes. The lower-level sequence closes the transaction, saves the domain file with the monitor and begins a new transaction. Search/decompile-only scripts mark the program temporary through `setTemporary` to prevent saving. Reference: the Ghidra script APIs and the project-preservation procedure in this guide.
 
 **`saveProgram()` can be called from pre/post scripts but NOT during auto-analysis.**
 
@@ -113,26 +103,15 @@ analysis. Do not repeat.
   `new File(getSourceFile().getAbsolutePath())`.
 - `Listing.getFunctionBefore()` removed. Use `getFunctions(addr, false)`.
 - `ReferenceManager.getReferencesTo()` returns `ReferenceIterator`, NOT `Reference[]`.
-  Iterate with `while (refs.hasNext())`.
+  Traverse the iterator until it has no further entries.
 - All search/decompile scripts MUST call `currentProgram.setTemporary(true)` at the
   start to prevent accidental saves.
 - `toAddr(long)` for address conversion from vtable reads — NEVER `imageBase.getNewAddress()`.
 - All loops include `monitor.isCancelled()` checks.
 
-### Standard import block (Ghidra 12 — copy verbatim into new scripts)
+### Import requirements (Ghidra 12)
 
-```java
-import ghidra.app.script.GhidraScript;
-import ghidra.program.model.address.*;
-import ghidra.program.model.data.*;
-import ghidra.program.model.listing.*;
-import ghidra.program.model.mem.*;
-import ghidra.program.model.symbol.*;
-import ghidra.util.task.TaskMonitor;
-import generic.jar.ResourceFile;
-import java.io.*;
-import java.util.*;
-```
+For Ghidra 12 scripts, use the relevant `GhidraScript`, program address/data/listing/memory/symbol packages, `TaskMonitor`, `generic.jar.ResourceFile` and Java I/O/collection types as required by the actual script. Follow the installed Ghidra API and existing registered scripts rather than copying a fixed import block. Reference: the compatibility notes in this section.
 
 Missing imports cause `ClassNotFoundException` and the script is silently skipped
 (zero output). Always match imports to APIs used.

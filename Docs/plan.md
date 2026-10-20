@@ -1,5 +1,7 @@
 # FFXII-Screen-Reader — Feature Plan
 
+Current feature designs and the required live implementation statuses are in [FeatureIndex.md](FeatureIndex.md), with [mod architecture](runtime/Architecture.md), [game-system map](runtime/GameSystems.md) and [source/comment coverage](coverage/README.md). The phase checkboxes below retain historical planning context; the current maintenance order below remains authoritative. The 2026-10-20 pass updated documentation only, with the refactor and fixes still pending.
+
 Status: `[ ]` pending | `[~]` in progress | `[x]` complete | `[!]` blocked
 
 ## Current maintenance requests — 2026-10-15

@@ -57,8 +57,7 @@ links can never come from different passes; and the consumer replacing the `(voi
 1. `seamPolys` is `nullptr` for every request that is not a walk-onto transition
    (`path_planner.cpp` only fills it when `seamGroup != 0`), so the set is empty, `surfaceTouch`
    stays `kNoPoly`, and the whole block is unreachable.
-2. The block sits **below** the `if (best.reachedGoal && bestReport.ok && !truncated) return
-   Plan::Route`, so a route that validates never reaches it.
+2. The block sits below the successful `Plan::Route` return, taken only when the goal is reached, validation succeeds and the route is not truncated. A route that validates never reaches this block. Reference: the planner success branch in this session.
 3. Observing the set costs one hash probe per pop and changes no A\* decision.
 
 Only two outcomes are reachable: a validated `Route` where there is a suppressed Frontier / "No path"
@@ -272,8 +271,8 @@ are five:
 | fact | evidence |
 |---|---|
 | 5 containers, stride `0x288`, base `DAT_02098e10` (= `NavRva::HANDLE_TABLE_BASE`) | `FUN_00266d10` memsets `0x288` bytes five times from that base |
-| each stamped with its own index at `+0x28` | same loop: `*(int*)(p+0x18) = i` on `&DAT_02098e20` |
-| `FUN_00263ff0(i)` → the i-th container | `return &DAT_02098e10 + i*0x51` (0x51 qwords = 0x288) |
+| each stamped with its own index at `+0x28` | same loop: the signed 32-bit value read at p offset 0x18 set to i on `&DAT_02098e20` |
+| `FUN_00263ff0(i)` → the i-th container | the table entry based at DAT_02098E10 with 0x51 stride (0x51 qwords = 0x288) |
 | `FUN_0026c8c0(i, blob, entry)` INSTALLS a blob into container i | writes `(&DAT_02098e10)[i*0x51] = blob` and sets the current-context global `DAT_02099d70` |
 | every container's blob shares the header layout the exit reader parses | `FUN_00264b90(idx, c)` reads `container[c]->blob + 0x54` for ANY `c` |
 | field objects carry their container index | `obj+0x15` indexes the same array (`FUN_00263880`, `FUN_002675c0`, `FUN_00263050`) |
@@ -467,11 +466,7 @@ is a regression, not a win. Then walk it for the `CROSSING ORACLE … MATCH`.
 313 reported `spans read=25, empty=0, unreadable=6`. Those six were never read. In `map_script.cpp`
 (and the census, which copies it):
 
-```cpp
-size_t span = spanWanted;                 // = min(end - start, CODE_SPAN_MAX)
-while (span >= 0x40 && !BlobBytes(blob, start, code.data(), span)) { span /= 2; ... }
-if (span < 0x40) { /* dropped as SPAN UNREADABLE */ }
-```
+The old `map_script.cpp` reader attempted `BlobBytes` only for spans of at least `0x40`, halving failed reads and rejecting smaller spans. An initially short routine was therefore never read. Reference: `CODE_SPAN_MAX`, `BlobBytes` and the census copy; the session below records the correction and verification.
 
 When `spanWanted < 0x40` the loop body **never runs** — no read is attempted — and the routine is then
 dropped by the `< 0x40` test as "unreadable". **The 0x40 floor was written for the LAST routine
@@ -842,7 +837,7 @@ Besides `distance` (`0x290` ×8) the script uses exactly two trigger natives —
 (**`0x26D`** ×4, `FUN_0033fa40`) and the waiting one (**`0x525`** ×21, `FUN_003407c0`/`FUN_00340bc0`)
 — and **both funnel into ONE function, `FUN_002677f0(object, mode)` (RVA `0x1477F0`)**: leader via
 `FUN_003590d0`/`FUN_003588b0`, party-slot bit `1 << leader[0x12]`, tested against a mask at
-`*(object+0xB8) + 0x60 | 0x100 | 0x228` — **"is the leader inside THIS object's volume?"** The map's
+the fields at offsets 0x60, 0x100 and 0x228 in the node reached through object offset 0xB8 — **"is the leader inside THIS object's volume?"** The map's
 `recttocircle` ×3 makes those volumes circles around actors. **No `distance3d` / `checkdistance3d` /
 `waitdistance3d` anywhere in the file**, so `0x290` + this function are the entire detection surface.
 
@@ -1429,7 +1424,7 @@ of either kind agreed. What it left open was what the catch actually IS. It is t
 trigger-volume update:
 
 > **`FUN_0025c830(container, object)`** zeroes the object's inside-mask, walks the FOUR party actors
-> at `DAT_0209a1f0` against the volume, ORs each slot bit into `*(u32*)(*(object+0xB8) + 0x60)` — **the
+> at `DAT_0209a1f0` against the volume, ORs each slot bit into the unsigned 32-bit value read at the sum of the value read at object offset 0xB8 and 0x60 — **the
 > same mask `FUN_002677f0` reads** — and then, on the frame the mask goes from empty to occupied,
 > calls **`FUN_003dbb60(object, 4, routineIdx, 0)`: START THIS OBJECT'S ROUTINE.** That ENTER branch is
 > the one that goes on to `FUN_002e1cd0(0,0xd)` / `FUN_00268530(2)` and hands the field to a scripted
@@ -1439,7 +1434,7 @@ trigger-volume update:
 569's volumes are the `捕獲レクト兵士01..07` ("capture rect soldier") actors — rect actors carry no
 npcdic name, so the entity scan cannot see them and `IsGuardObject` could never match them. The
 routine, by contrast, names itself. `FUN_003dbcf0` rejects a record whose index is `>=`
-`**(u32**)(object+0x48)` — it bounds the fired index against the object's script container's ROUTINE
+the count at the event table reached through object offset 0x48 — it bounds the fired index against the object's script container's ROUTINE
 COUNT, which is what establishes that the index addresses the same table `MapScript` already reads. So
 `MapScript::RoutineNameAt(idx)` resolves it, and the mod declines any fire whose routine the map's own
 author named `捕獲` ("capture").
@@ -1577,16 +1572,10 @@ third. That is not what routine-table indices look like; it is what **object-loc
 
 ### The corrected model — each step a verbatim decompile read
 
-S117 claimed `FUN_003dbcf0`'s bound `**(u32**)(object+0x48) <= idx` proved the index addressed the
+S117 claimed `FUN_003dbcf0`'s bound the event table count is at most idx proved the index addressed the
 blob's routine table. **Wrong table.** `object+0x48` is the object's OWN EVENT TABLE:
 
-```
-tbl   = *(u64*)(object + 0x48)         [count:u32][8-byte records]
-entry = *(u32*)(tbl + 4 + idx*8)       a NAME-POOL OFFSET, not a routine index:
-                                       FUN_00263e40(blob, x) = blob + x + *(u32*)(blob + 0x4C)
-                                       and +0x4C is HDR_NAME_POOL
-blob  = *(u64*)(HANDLE_TABLE_BASE + obj[0x15]*0x288)     FUN_00263ff0 -- the object's own container
-```
+An object's event table pointer at `0x48` leads to a count and eight-byte records. Each record's first word after the four-byte header is a name-pool offset, not a routine index. `FUN_00263E40` resolves it relative to the blob's `HDR_NAME_POOL` offset `0x4C`. `FUN_00263FF0` selects the object's own container through handle-table index byte `0x15` and stride `0x288`. Reference: the event-name and container-resolver analysis in this session.
 
 The dispatch (`FUN_003db7a0`) compares the fired index against the object's active-slot table at
 `+0xA0` at the same index — object-local throughout. So S117's resolver looked index 2 up in the
@@ -2225,7 +2214,7 @@ action record, so a flame-sword hit reports none. Better silent than wrong.
 
 `FUN_0035c660` → `FUN_00241c90` → `FUN_002465f0(win, 0x3D0, FUN_00241d40, ...)` — **the same class
 `PopupReader` already reads at `+0x1B0`.** The creation packet's `+0x2C` lands at `win+0x3C4`, and
-`FUN_00241d40:88` shows the branch: `if ((*(byte*)(win+0x3c4) & 1) == 0) { ... *(win+200) = <list> }`.
+`FUN_00241d40:88` shows the branch: the branch that replaces the list at window offset 200 when flag bit 1 at 0x3C4 is clear.
 
 **Bit 0 SET means the window builds NO list**, so `win+0xC8` stays 0, no `0x8000` focus is ever
 emitted, `OnFocus` never runs and `BodyText` is never consulted. That is the whole reason Game Over
@@ -3050,16 +3039,9 @@ r13        0x0000ffff
 
 `0x365668` is in a gap Ghidra never made a function for, so it was read as bytes out of the dump:
 
-```
-0x365660  cmp  edx, 8
-0x365663  jge  0x365668
-0x365665  xor  eax, eax ; ret
-0x365668  mov  dword [rcx], 'ex00'   <-- FAULT
-0x36566e  test r8d, r8d
-0x365673  mov  word [rcx+4], '+' ; mov eax, 8 ; mov word [rcx+6], 0 ; ret
-```
+The dump disassembly at absolute `0x365660`–`0x365673` checks buffer size against eight, returns zero when too small and otherwise writes the `ex00` text prefix at the caller's buffer, adding the optional plus sign and terminator. The access violation occurs at `0x365668`, the first four-byte buffer write. Reference: the crash dump and instruction analysis named in this session; this was a gap not recognized as a function by Ghidra.
 
-A bounds-checked 8-byte writer: `if (size >= 8) { write 8; return 8; }`. So `rcx` is an output
+A bounds-checked 8-byte writer: the size-at-least-eight path that writes eight bytes and returns eight. So `rcx` is an output
 buffer and `edx` is its size — and both are garbage.
 
 ### Who supplied the garbage
@@ -3097,12 +3079,7 @@ with only **four** visible arguments. The two locals are never read again, which
 
 Disassembled, those "locals" are the argument slots:
 
-```
-mov  dword [rsp+0x28], 8      ; arg6 = buffer size  -> matches `cmp edx,8`
-mov  [rsp+0x20], rcx          ; arg5 = buffer ptr
-mov  r9d, 0x10                ; arg4
-call FUN_002cc780             ; ret 0x2CABB6 = the stack value exactly
-```
+The call-site disassembly passes buffer size 8 as argument 6, the buffer pointer as argument 5 and `0x10` as argument 4 before calling `FUN_002CC780`. Its return address `0x2CABB6` matches the stack evidence. These are argument slots rather than the apparent locals. Reference: the dump/call-site analysis in this session.
 
 and the callee reads arg5 back as `[rsp+0x70]` after its prologue (`R-0x48+0x70 = R+0x28`, the arg-5
 home). On x64 only args 1-4 are in registers. A four-argument detour reserves only the 32-byte shadow
@@ -3256,7 +3233,7 @@ implicitly built for the `us` atlas; this table does not change that, it makes t
 complete. Locale detection is the clean future path and does not exist yet.
 
 Also recorded, not built: the 2-byte extended banks (`0x10`-`0x1F` lead) are still consumed and
-dropped. The arithmetic is now known — `bank[i] = 224 * (i + 1)` for `i = lead & 0xF`, from
+dropped. The arithmetic is now known — entry i of bank set to the product of 224 and the sum of i and 1 for `i = lead & 0xF`, from
 `DAT_00916570` / `DAT_009165b0` — but in the `us` atlas slots 224+ are kana and kanji, which cannot
 appear in Western text, and the two bank tables disagree from index 8 on a runtime flag we do not
 read. See `GameArchitecture.md`.
@@ -3442,7 +3419,7 @@ Tester's follow-up to S131, three asks, all three answerable.
 
 **1. GATE TO THE SEQUENCE, NOT THE MAP.** S131 gated on "a byu script module is resident", which is
 true on those streets whether or not the puzzle is live. The script answers the tighter question
-itself: `setgaugeshowstatus(1)` reaches `FUN_00408360`, which sets **bit 2 of `*(u32*)(gauge+0xD8)`**
+itself: `setgaugeshowstatus(1)` reaches `FUN_00408360`, which sets **bit 2 of the unsigned 32-bit value read at gauge offset 0xD8**
 and clears bit 3; `setgaugeshowstatus(0)` reaches `FUN_00408190` and does the reverse. So bit 2 IS
 "the gauge is on screen", written by the sequence's own setup and cleared by its own teardown.
 `ShoutMeter::PuzzleActive()` = a table module is live AND that bit is set, and it now gates the two
@@ -3579,8 +3556,7 @@ speech dedup: it compares nothing against what was last said, and two identical 
 announce. A shout nobody heeds also lands here, and silence is right there too — the game says "No
 one heeds your words" itself.
 
-**THE INSTRUMENT WAS GATED OFF BY ONE CONDITION.** `CaptureBurst` began `if (... || !mod.valid)
-return;`, and the module never resolved — so a log containing a textbook penalty burst contained
+**THE INSTRUMENT WAS GATED OFF BY ONE CONDITION.** `CaptureBurst` returned early when its module was invalid, among its other guards, and the module never resolved. A log containing a textbook penalty burst therefore contained
 **zero** SHOUT-MEASURE lines. The module only ever supplied a LABEL there; the measurement is the
 distances. It now runs whether or not a module resolved, and only on bursts that actually changed
 something (a decay tick measures nothing).
@@ -3995,7 +3971,7 @@ requirements the user added mid-session and one more after that.
    `NameForBtlChr` decoded `actor+0x18` inline (no letter) — and the latter is what the highlight
    announce runs on. `;` said "Steeling B" while the target cursor said "Steeling". One path now.
    The machinery was correct the whole time; it was never called.
-3. **Libra, on `o`.** `LibraActive()` = `*(u32*)(P + 0x10F68) & 2`. `HpClause()` is now the single HP
+3. **Libra, on `o`.** `LibraActive()` = the bitwise intersection of the unsigned 32-bit value read at P offset 0x10F68 and 2. `HpClause()` is now the single HP
    choke point (ally OR Libra ⇒ numbers), and `SpeakTargetDetail()` adds Level, MP (behind the game's
    own MP-gauge guard) and statuses. `o` tries it first and falls through to the description bar, the
    same first-refusal shape `;` uses. With no enemy targeted it is silent and `o` is unchanged.
@@ -4134,11 +4110,7 @@ The screenshot settled the display question the user asked: the Esper's HP is dr
 It is in **no roster slot at all**, which is why `4`-`7` could never reach it. From the summon-commit
 `FUN_00306760` (action class `DAT_022c215c == 1` = the thirteen Espers), conf 0.98:
 
-```c
-*(u32*)(W + 0x5B04) |= 1;                    // summon-mode bit
-*(u8 *)(W + 0x5AD4) = actionRec[0x26];       // the ESPER's BtlChr index
-*(float*)(W+0x5AD8) = *(float*)(W+0x5ADC) = FUN_002fa0e0(summonerBc, esperIdx);   // gauge cur/max
-```
+`FUN_00306760`, for action class 1 (Espers), sets summon-mode bit 1 at world offset `0x5B04`, stores the Esper BtlChr index from action-record offset `0x26` at world `0x5AD4`, and initializes both gauge values at `0x5AD8`/`0x5ADC` through `FUN_002FA0E0`. Reference: `DAT_022C215C` and the writer analysis in this session.
 
 What pins `0x5AD4` as a BtlChr index is the line below it: the same byte goes to `FUN_00320a40`,
 whose whole body is the BtlChr-array arithmetic the mod already uses. **Read the mode bit first** —
@@ -4747,7 +4719,7 @@ stashed, and replayed by `HookedFocusSet` — that replay is what makes the firs
 submenu speak. **But that `0x8000` only exists when the game MOVES the cursor onto the currently
 equipped item.** Confirm into a slot with NOTHING equipped and the cursor is already at row 0: no
 cursor movement, no focus message, nothing stashed, and the list opens silent. Control falls to the
-`else if (newWin)` census branch, which by design speaks nothing.
+the alternate newWin branch census branch, which by design speaks nothing.
 
 The WEAPON slot worked in the very same log **only because Murasame was equipped** — which is what
 made this look category-specific for most of the session. It is not. It would hit any slot the

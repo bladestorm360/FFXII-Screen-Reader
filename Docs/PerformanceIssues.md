@@ -1,5 +1,13 @@
 # File-size audit & centralization ledger
 
+## Documentation and current measurement — 2026-10-20
+
+The [complete feature register](FeatureIndex.md), [mod architecture](runtime/Architecture.md) and [game-system map](runtime/GameSystems.md) now explain the implemented feature scopes and their native/shared-service relationships. [Coverage and source-comment work](coverage/README.md) maps all 257 source files and retains explicit limits. This was a documentation pass, not the requested full threading/physics correctness audit or a refactor.
+
+Current measured files above the newer roughly 1,000-line general budget are entity_scan.cpp (1,083) and path_search.cpp (1,327). Retain the stricter historical local preferences and cohesive exceptions below as dated debt; do not treat old counts or compliance claims as current measurements. Logical seams and source ownership should drive any later split. No source files were changed.
+
+Priority-3 work must check synchronous Tolk/logging/locks in native callbacks; game-thread route/validation cost; native-pointer/cache identity and generations; worker/prompt/controller ownership, overload/cancellation and loader-lock unload. Existing startup/dispatch/decoder/BattleState/NavCommon/output boundaries provide useful centralization. Preserve stable features and change only what evidence justifies. Whole-pipeline baseline/callback/usable/audible/age/tail evidence remains required; source documentation does not establish safety.
+
 ## Current audit request — 2026-10-15
 
 The user sets this [open-issues priority order](plan.md#current-maintenance-requests--2026-10-15):
@@ -145,12 +153,7 @@ The three state modules are now symmetric: **`PlayerState`** (field) · **`Battl
 Grepping duplicate constant **names** finds the easy half. The valuable pass was grepping duplicate
 **values** — the same RVA under different names, which no name-based check catches:
 
-```sh
-grep -rhn "constexpr uint32_t [A-Z_0-9]* *= *0x[0-9A-Fa-f]\{5,\}" --include=*.cpp --include=*.h . -o \
-  | sed 's/.*constexpr uint32_t //' \
-  | awk -F'= *' '{gsub(/ /,"",$1); v=tolower($2); gsub(/;.*/,"",v); print v, $1}' \
-  | sort | awk '{if($1==prev) print "DUP",$1,":",prevname,"/",$2; prev=$1; prevname=$2}'
-```
+To audit duplicated constant values, find the named 32-bit hexadecimal RVA constants in C++ headers/sources, normalize whitespace and hexadecimal case, sort by numeric value and report values used by multiple names. This catches aliases that a name-only search misses. Reference: the `constexpr uint32_t` declarations and the three names for RVA `0x2D9F190` listed below; this is an offline source-review procedure.
 
 That turned up `0x2D9F190` under **three** names (`RVA_BTLWORK`, `PARTY_MGR_PTR`,
 `FIELD_STATE_BLOCK`) — and that global is the one whose pointer-vs-struct confusion made the 4/5/6

@@ -367,7 +367,7 @@ C++ scaffolding (deployed in this session as part of `dinput8.dll`):
 - `src/core/hooks.h/cpp` — MinHook wrapper. `Hooks::Init/Shutdown/Install(rva, detour, original_out)/InstallTyped/Uninstall/ResolveRva`. RVA-keyed map; image base resolved via `GetModuleHandle(nullptr)`; every install logs RVA + absolute address as a sanity check for the `abs = RVA + 0x120000` convention.
 - `src/ui/menu_observer.h/cpp` — Registry slot read at `image_base + 0x216EA60 + {8, 16, 32}` (corrected RVA per `MenuArchitecture.md` Layer 2). Hooks `FUN_00241d40` (RVA `0x121D40`) by default. `RegisterController(rva, label)` lets us add the title controller later without restructure (4 slot static array, template-generated detour thunks because MinHook needs distinct C function addresses). Edge-trigger focus-change callback on (X,Y) change for the same menu_obj. SEH-safe field reads (`__try/__except`) because game can asynchronously destroy menu objects.
 - `src/ui/text_capture.h/cpp` — Hooks `FUN_0017fa10` (RVA `0x5FA10`) as the initial wrapper. Defensive: reads args 0–3 with `_ReturnAddress()` for caller RVA, attempts UTF-16 LE decode then ASCII fallback, captures into 256-event ring buffer keyed by (timestamp, frame_id, caller_rva, decoded_text). Mostly-printable heuristic (≥80%) prevents capturing garbage pointers. `DumpRingToLog(reason)` for diagnostic when MenuReader fails to resolve.
-- `src/ui/menu_reader.h/cpp` — Subscribes to `MenuObserver::SetFocusChangeCallback`. On change: queries `TextCapture::RecentEvents` for events since the prior focus change (or 200 ms back for first focus on a new menu_obj), logs all candidates, speaks the LATEST via `Speech::Output(text, /*interrupt=*/true)`. Picker is temporal-heuristic — wrong for menus where z-order ≠ visual order, but produces observable behavior to iterate from. Refinement (caller-RVA filtering, position matching) lands after Stream A G-A3/G-A4. No option-name strings in the file. On miss: logs `focus-text resolve failed` with full ring dump; stays silent.
+- `src/ui/menu_reader.h/cpp` — Subscribes to `MenuObserver::SetFocusChangeCallback`. On change: queries `TextCapture::RecentEvents` for events since the prior focus change (or 200 ms back for first focus on a new menu_obj), logs all candidates, speaks the LATEST via Speech::Output with interruption enabled. Picker is temporal-heuristic — wrong for menus where z-order ≠ visual order, but produces observable behavior to iterate from. Refinement (caller-RVA filtering, position matching) lands after Stream A G-A3/G-A4. No option-name strings in the file. On miss: logs `focus-text resolve failed` with full ring dump; stays silent.
 - `src/proxy/dllmain.cpp` — Wires the pipeline into Stage B deferred init: `Hooks::Init → MenuObserver::Init → TextCapture::Init → MenuReader::Init`. Shutdown reverses.
 - `CMakeLists.txt` — added the 4 new source files.
 
@@ -518,7 +518,7 @@ agents over our Ghidra decompile of the **PC** exe (`decompile_all.txt`, provena
   **`FUN_002b3050`** (RVA 0x18B050, param_2 = codec byte*, PRE-call). `FUN_002af340` = its measure pass.
   `FUN_002b0280` turned out to be the **combat damage-number** decoder (out of scope), NOT dialogue.
 - **Universal focus signal = `FUN_00247510` msg 0x8000** (index=param_3), shared by TITLE + in-game menus.
-  Item index computable from sub-widget `w=*(menu_obj+0xc8)`: `(i16[w+0xf4]+i16[w+0xf2])*u8[w+0xec]+i8[w+0xee]
+  Item index computable from sub-widget w set to the value read at menu_obj offset 0xc8: `(i16[w+0xf4]+i16[w+0xf2])*u8[w+0xec]+i8[w+0xee]
   +i8[w+0xed]`, count `u16[w+0xe8]`. 2-choice pop-ups (quit-confirm) emit 0x8100/0x8101/0x8102.
 - **Menu registry = `DAT_0208ea60` @ RVA 0x1F6EA60** (0x216EA60 was stale). Factory `FUN_00241c90`→
   `FUN_002465f0`→handler `FUN_00241d40`. **Title confirm pop-up = native registry menu** (`FUN_00394380`)
@@ -614,7 +614,7 @@ menu (in-game/pause options), so its offsets + the `0x8000`-toggle-to-row assump
 competing **agent-3 model — 0x150 item widget `FUN_002a86a0`, row-kind `item+0x148` (0xb=value), value
 index/count at `owner+0x3c0/+0x3c1`, value formatted at draw via `FUN_002f9860(0x4690)+FUN_002b4090`** — is
 now the leading candidate for THIS menu and should be traced to ground next. Key offline task: identify the
-**outer cell callback** at `*(2B551C00-subwidget + 0x120)` and follow IT to the real row class + where the
+**outer cell callback** at the pointer at subwidget 0x2B551C00 offset 0x120 and follow IT to the real row class + where the
 value + value-change live; confirm which `FUN_00247510` message (if any) a left/right value change emits, or
 whether it routes elsewhere (no `0x8000` was observed on toggle).
 
@@ -627,9 +627,9 @@ day at user request. Plan file: `~/.claude/plans/status-check-the-session-eventu
 **KEYWORDS:** config values WORKING, new-game/config controller = **FUN_0023fbe0 (0x11FBE0)** NOT FUN_0023ce10,
 offline-0.98-was-wrong-probe-corrected-it, row array `ctrl+0xE8` stride 0x18, focus index = 0x8000 val,
 value-row classes by FUN_0023ed80 type switch: enum FUN_0023e770(1/2/8)/FUN_0023d6b0(3), slider FUN_0023ebe0(6);
-highlighted-option label at `child+0x18` (children `*(row+0x60)`, base `row+0xd0`, sel bit `child+8&1`);
-E770 sel index `row+0xd0`, cells inline `row+0xd8+i*8`, label `*(*(*(cell+0x60)+8)+0x18)`; slider gauge
-`*(*(row+0x60))+0x18` val / `+0x1c` max -> number (% if range>100); Graphics ctrl **FUN_0023bd40 (0x11BD40)**
+highlighted-option label at `child+0x18` (children the value read at row offset 0x60, base `row+0xd0`, sel bit `child+8&1`);
+E770 sel index `row+0xd0`, cells inline `row+0xd8+i*8`, label the value read at the sum of the value read at the sum of the value read at cell offset 0x60 and 8 and 0x18; slider gauge
+the sum of the value read at the value read at row offset 0x60 and 0x18 val / `+0x1c` max -> number (% if range>100); Graphics ctrl **FUN_0023bd40 (0x11BD40)**
 rows `+0x4E0`, value rows FUN_0023b330(slider)/FUN_0023b6f0(enum, fmt buf `row+0xCC`); Controls ctrl
 **FUN_0023ce10 (0x11CE10)** rows `+0xD8`, key-binding rows FUN_0023c5c0 (0x11C5C0) — VALUES DEFERRED;
 on-change: main FUN_00240750 (0x120750), Graphics FUN_0017db90 (0x5DB90); tooltip FUN_00291d80 (0x171D80);
@@ -781,16 +781,16 @@ confirmation-only. **Four surfaces, not one.**
 **A. Dialogue = message window e5f0 `DAT_0209e5f0` (0x1F7E5F0, ptr global)** — CERTIFIED primary (all
 openers FUN_0028e660/630/690 → builder FUN_002b9d30 (0x199D30); owns `mini_face_c` portrait); e5c0
 `DAT_0209e5c0` = redundant mode-3 twin (NOT hooked); b47760 `DAT_02b47760` = chrome; NONE is a backlog
-(refutes old text_pipeline_menu_dialogue_spec §5). page = `DAT_0209e5f0 + 0x1B0 + ((*(u16*)(root+0x179d2)>>2)&1)*0xBC10`;
-page proc **FUN_002baf80 (0x19AF80)**; msgId `*(short*)(page+0x138)`. **Body text (0.98):** NO memory-only
-string (body = glyph-node list `page+0xBBC0`); OBSERVE resolver **FUN_003c02b0 (0x2A02B0)** → `*(out+8)`=codec
-body ptr, `*(out+2)&0xff`=speaker attr (no game call). **Speaker name (0.98, memory-only):** nameplate
-**DAT_02b62d78 (0x2962D78, ptr global)** → `*( *( *(DAT_02b62d78+0x60) ) + 0x18 )` = rendered caption
+(refutes old text_pipeline_menu_dialogue_spec §5). page = the table at DAT_0209E5F0 offset 0x1B0, selecting one of two 0xBC10-byte banks from bit 2 of the 16-bit root field at 0x179D2;
+page proc **FUN_002baf80 (0x19AF80)**; msgId the signed 16-bit value read at page offset 0x138. **Body text (0.98):** NO memory-only
+string (body = glyph-node list `page+0xBBC0`); OBSERVE resolver **FUN_003c02b0 (0x2A02B0)** → the value read at the sum of out and 8=codec
+body ptr, the bitwise intersection of the value read at the sum of out and 2 and 0xff=speaker attr (no game call). **Speaker name (0.98, memory-only):** nameplate
+**DAT_02b62d78 (0x2962D78, ptr global)** → the value read at the sum of the value read at the value read at DAT_02b62d78 offset 0x60 and 0x18 = rendered caption
 (draw chain sealed to FUN_002dd680:40→FUN_002b0280).
 **B. Item/treasure/battle-system/yes-no confirm = ONE memory-only buffer:** `DAT_0209ac30 (0x1F7AC30, ptr
 global → &DAT_0209ac60)`; `surface = *(*(DAT_0209ac30)+0x328)`; `text = surface+0x1B0` (0x400-byte codec
 buffer, written once by FUN_00254f30). Trigger: hook **FUN_0057c480 (0x45C480)** msg==1 (read `param_1+0x1B0`);
-classify via cmd `*(*(DAT_0209ac30)+0xdf8)` (0x4b3–0x4bc loot/steal/reward). Producers FUN_002ce370 (item/
+classify via cmd the value read at the sum of the value read at DAT_0209ac30 and 0xdf8 (0x4b3–0x4bc loot/steal/reward). Producers FUN_002ce370 (item/
 loot/battle-system) / FUN_002cdf20 (confirms) / FUN_00566680 funnel here. Field-chest "obtained X" reuses it (0.90).
 **DISCARD (<0.98 / baked assets):** FMV movie subtitles = movie-embedded glyph runs, NOT codec, not RAM-readable
 (0.88) — the in-game "Subtitles" toggle gates THIS (`DAT_0209be80+0x10f68` bit0xc → FUN_00550510 → overlay
@@ -840,7 +840,7 @@ new-game playthrough; probe_message_text.js kept as optional aid only). New modu
 NOT debounce): **FUN_003c02b0 (0x2A02B0)** observe → cache body ptr `out+8` + attr `out+2` by msgId; **FUN_002baf80
 (0x19AF80)** page proc → on `page+0x138` msgId edge (per-page map) speak cached body prefixed with speaker;
 **FUN_0057c480 (0x45C480)** panel → case1 read `surface+0x1B0`. **Speaker** = nameplate **DAT_02b62d78 (0x2962D78,
-ptr global)** `*(*(*(np+0x60))+0x18)`, gated on visibility `(*(u32*)(np+0x40) & 0x405)==5` so a stale name is never
+ptr global)** the value read at the sum of the value read at the value read at np offset 0x60 and 0x18, gated on visibility the equality test between the bitwise intersection of the unsigned 32-bit value read at np offset 0x40 and 0x405 and 5 so a stale name is never
 spoken (best-effort; tune the flag if play-test shows missing/wrong speakers). **Panel classify gate (directive 2/3):**
 `surface[0x636]`=choice count, `surface[0x630]&0x8`=passive flag → count==0 && passive = INFO (item/treasure/battle-
 system) AUTO-SPOKEN; count!=0 = yes/no confirm (FUN_002cdf20) / multi-choice (FUN_00566680) = **preserved read-point,
@@ -929,8 +929,8 @@ runtime-only world ptr are pinned in-game before any behavior builds on them.
 the pathfinder plan table listed `0x2089340` un-converted. Handle-table base `DAT_02098e10` → RVA `0x1F78E10`.
 **Leader resolve replicated INLINE (memory-only)** from `FUN_003588b0`+`FUN_00263ff0` (no game-fn call): handle
 is a **uint** (sel=`>>0x10&0xf`<5, slot=`&0xFFFF`, gen=`>>0x14&0x7FF`); table=base+sel*0x288; entries@+0x08,
-active@+0x10&1, cap@+0x20; obj=`*(entries+0x08+slot*8)`; gen check `*(u16)(obj+0x16)`; component=`*(sceneObj+0x30)`
-valid `*comp&8`. Game consumer = `FUN_00317e60` — ⚠️ it does `*comp|=0x100000000` (a WRITE) which we do NOT copy.
+active@+0x10&1, cap@+0x20; obj=the value read at the sum of the sum of entries and 0x08 and the product of slot and 8; gen check the unsigned 16-bit value read at obj offset 0x16; component=the value read at sceneObj offset 0x30
+valid `*comp&8`. Game consumer = `FUN_00317e60` — ⚠️ it does the value read at comp with bits from 0x100000000 set (a WRITE) which we do NOT copy.
 **ctx capture:** hook `FUN_006a0310` caches RCX (physics ctx) → `BulletQuery`; `FUN_006a1a70(ctx,from,to,out8,0xF)`
 reads world at `ctx+0x60`, guarded before every call. Infra: `mem_read.h` +`SafeReadF32`/`SafeReadU64`;
 `input_tracker` +`NavKeyCallback`(vk,shift) + edge-detected `\ [ ] ` ` (VK_OEM_5/4/6/3) + Shift via GetAsyncKeyState
@@ -970,13 +970,12 @@ prior uncommitted doc sections remain untouched.
 **KEYWORDS:** PATHFINDER Phase-4 FULL C++ (decompile-exhausted first per user, THEN port, runtime=confirm only).
 `src/navigation/` complete: `nav_common` (cardinal 8-pt compass on X/Z + egocentric-optional + steps/elevation),
 `player_state` (pos `sceneObj+0xB8`, yaw matrix-fwd `comp+0x100`), `entity_list`/`entity_scan` (walks actor pool
-`DAT_0208e688` stride 0xF50 count `DAT_0208e6a0`; per-actor pos +0xE0/E4/E8, yaw +0x160, def=*(+0x698),
-kind=*(def+5), id=*(u16)(def+4)), `nav_commands`, `nav_hooks` (ctx capture on `FUN_006a0310`), `bullet_query`
+`DAT_0208E688` has actor stride `0xF50` and count `DAT_0208E6A0`. Actors hold position at `0xE0`/`0xE4`/`0xE8`, yaw at `0x160` and a definition pointer at `0x698`; that definition holds kind at byte 5 and unsigned 16-bit ID at 4. Other modules are `nav_commands`, `nav_hooks` (context capture on `FUN_006A0310`) and `bullet_query`
 (`FUN_006a1a70` + `HorizontalClear`), `path_directions`, `nav_rva.h`, `nav_types.h`. Hotkeys: `\`=describe
 (name+cardinal bearing+distance +obstacle hint), Shift+`\`=facing, `[`/`]`=cycle nearest-first, Shift+`[`/`]`=category,
 `` ` ``=rescan+area, Shift+`` ` ``=diagnostic.
 **MASTER DATA (offline, all maps, no per-map dumps — DQ7R model, per user):** object NAME = the game's own
-localized text via `ctx=FUN_0035d380(1, defId)` (RVA 0x23D380) -> name codec* at `ctx+0x08` (NPC) / `ctx+0x10`
+localized text via ctx set to the result of FUN_0035d380 with arguments 1, defId (RVA 0x23D380) -> name codec* at `ctx+0x08` (NPC) / `ctx+0x10`
 (gimmick) -> `GameText::Decode`. Classifier = npcdic def id (def 469=Save Crystal, 466=Gate Crystal, 435-465=31
 area gate crystals, 434=Treasure). Area name = `FUN_003778b0()` (RVA 0x2578B0, current-area, no arg) -> decode.
 `FUN_002f9860` (0x1D9860) is the bank resolver used internally. Empty sentinel `DAT_01ceb638` (RVA 0x1BCB638).
@@ -1047,7 +1046,7 @@ and the obstacle hint all function (`rescan: 2 field objects`; spoken "N steps <
 2. **Object NAMES all resolve to "Object" (resolver failing) -> so classification also fails.**
    `ResolveObjectName` (`FUN_0035d380(1, defId)` -> ctx+0x08 (NPC) / ctx+0x10 (gimmick) -> `GameText::Decode`)
    returns empty, so `entity_list` falls back to the `CategoryWord` "Object", and `ClassifyByName` (keyword on
-   the resolved name) can't categorize. Likely the **MEDIUM-confidence hop**: `*(u16)(actor.def+0x4)` may not be
+   the resolved name) can't categorize. Likely the **MEDIUM-confidence hop**: the unsigned 16-bit value read at the sum of actor.def and 0x4 may not be
    the objid `FUN_0035d380` expects (category-nibbled objid vs raw npcdic index — flagged by the name-recipe RE
    agent), or the ctx+0x08/0x10 field / type param is off. **Fix: on a field map WITH the 2 objects present,
    press `'` (entity diag) to log their def ids + kinds, then match to npcdic / re-trace `FUN_0035d380` to
@@ -1065,11 +1064,11 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 
 **KEYWORDS:** PATHFINDER Phase-4. Fixed both Session-23 bugs + added Layer-3 routing. Built+deployed; NOT committed (one runtime confirmation pass pending). Straight-to-C++ (standing pathfinder exception).
 
-**1. COMPASS N/S FLIP — FIXED.** FFXII world north = **-Z**. `nav_common::BearingDeg` -> `atan2(dx, -dz)`; `player_state::ReadPlayerYaw` -> `atan2(fx, -fz)`; entity_list obstacle-probe made consistent (`base=atan2(dx,-dz)`, `p.z - cos(a)*probe`). E/W (dx) untouched — confirm live, negate dx only if E/W also inverted.
+**1. COMPASS N/S FLIP — FIXED.** FFXII world north = **-Z**. `nav_common::BearingDeg` -> `atan2(dx, -dz)`; `player_state::ReadPlayerYaw` -> `atan2(fx, -fz)`; entity_list obstacle-probe made consistent (base set to the result of atan2 with arguments dx, the negative of dz, `p.z - cos(a)*probe`). E/W (dx) untouched — confirm live, negate dx only if E/W also inverted.
 
-**2. NAME RESOLVER — FIXED via master data (the user's directive: "data loads from files, extract the maps").** The old `FUN_0035d380(1, def+4)` was the PARTY/ROSTER resolver fed a MODEL index (`(kind<<8)|instance`) -> range-check fail -> memset -> empty -> "Object" every time. CORRECT path = the game's own `FUN_00263990(sceneObj)` (RVA 0x143990), `sceneObj=*(actor+0x10)`: name key at **`sceneObj+0x102`** (s16), `>=0` -> global **npcdic** (`DAT_02b5e0d8` RVA 0x2A3E0D8, loaded boot cat 9/0x1f; lookup `FUN_003eac10` 0x2CAC10: `id&0xffffbfff`, `slot=id*2`, codec* = `*(s32)(base+0xc+slot*4)`); `<0` -> per-map string at `*(sceneObj+0xf8)`. Replicated MEMORY-ONLY (no game call), decode via `GameText::Decode`. Removed the FUN_0035d380 block from nav_rva.h. **OFFLINE-VALIDATED** new `tools/parse_npcdic.py` (real codec, not the stale survey_data.py 0x1F-space one): npcdic **469=Save Crystal, 466=Gate Crystal, 434=Treasure, 468=Urn** (the plan's ids were right all along); `tools/parse_planmapname.py`: 1328=Rabanastre. Runtime reads the game's OWN loaded npcdic, per-locale — nothing shipped (SE IP). Diagnostic `'` now logs `nameIdx`/`nameStr`.
+**2. NAME RESOLVER — FIXED via master data (the user's directive: "data loads from files, extract the maps").** The old `FUN_0035d380(1, def+4)` was the PARTY/ROSTER resolver fed a MODEL index (`(kind<<8)|instance`) -> range-check fail -> memset -> empty -> "Object" every time. CORRECT path = the game's own `FUN_00263990(sceneObj)` (RVA 0x143990), sceneObj set to the value read at actor offset 0x10: name key at **`sceneObj+0x102`** (s16), `>=0` -> global **npcdic** (`DAT_02b5e0d8` RVA 0x2A3E0D8, loaded boot cat 9/0x1f; lookup `FUN_003eac10` 0x2CAC10: `id&0xffffbfff`, `slot=id*2`, codec* = the signed 32-bit value read at the sum of the sum of base and 0xc and the product of slot and 4); `<0` -> per-map string at the value read at sceneObj offset 0xf8. Replicated MEMORY-ONLY (no game call), decode via `GameText::Decode`. Removed the FUN_0035d380 block from nav_rva.h. **OFFLINE-VALIDATED** new `tools/parse_npcdic.py` (real codec, not the stale survey_data.py 0x1F-space one): npcdic **469=Save Crystal, 466=Gate Crystal, 434=Treasure, 468=Urn** (the plan's ids were right all along); `tools/parse_planmapname.py`: 1328=Rabanastre. Runtime reads the game's OWN loaded npcdic, per-locale — nothing shipped (SE IP). Diagnostic `'` now logs `nameIdx`/`nameStr`.
 
-**3. LAYER 3 = game-thread A* turn-by-turn (user chose option B: "be very careful hooking the game thread; DQ7R crashes on partially loaded/destroyed maps").** New `src/navigation/path_planner.{h,cpp}`: lazy-sampled walkability A* (cell 1m, ray budget 2000, range 40m via bullet_query), runs ON the game thread. Key **`/`** (VK_OEM_2/DIK 0x35) = turn-by-turn legs OR **"No path"/"Too far to route"/"Route unavailable"** — NO crow-flies fallback (that's `\`). **CRASH-SAFETY (ported from DQ7R sessions 361-378 post-mortems):** (a) drain hooked at **`FUN_00314020`** (RVA 0x1F4020, per-frame field step, mode 0, at ENTRY before its teardown driver FUN_0025bfb0); (b) world-invalidate + **monotonic map-epoch bump** hooked at **`FUN_002695a0`** (RVA 0x1495A0, field teardown START); (c) hard gate `PlayerState::IsFieldNavSafe()` = 0x10-live + area collision `DAT_02b5e0c0`(0x2A3E0C0) + area id `DAT_02b5e0b8`(0x2A3E0B8)!=-1 + live `*(ctx+0x60)` + leader `DAT_0209a1f0`(0x1F7A1F0) — because the 0x10 bit is stale-valid on teardown / premature on load. Epoch drops any request captured before a transition; hook return types matched EXACTLY (bool/void — a wrong return clobbers RAX). Running on the game thread means our reads and the game's teardown are the same thread (serialized, can't interleave) — the key advantage over DQ7R's async scanner.
+**3. LAYER 3 = game-thread A* turn-by-turn (user chose option B: "be very careful hooking the game thread; DQ7R crashes on partially loaded/destroyed maps").** New `src/navigation/path_planner.{h,cpp}`: lazy-sampled walkability A* (cell 1m, ray budget 2000, range 40m via bullet_query), runs ON the game thread. Key **`/`** (VK_OEM_2/DIK 0x35) = turn-by-turn legs OR **"No path"/"Too far to route"/"Route unavailable"** — NO crow-flies fallback (that's `\`). **CRASH-SAFETY (ported from DQ7R sessions 361-378 post-mortems):** (a) drain hooked at **`FUN_00314020`** (RVA 0x1F4020, per-frame field step, mode 0, at ENTRY before its teardown driver FUN_0025bfb0); (b) world-invalidate + **monotonic map-epoch bump** hooked at **`FUN_002695a0`** (RVA 0x1495A0, field teardown START); (c) hard gate `PlayerState::IsFieldNavSafe()` = 0x10-live + area collision `DAT_02b5e0c0`(0x2A3E0C0) + area id `DAT_02b5e0b8`(0x2A3E0B8)!=-1 + live the value read at ctx offset 0x60 + leader `DAT_0209a1f0`(0x1F7A1F0) — because the 0x10 bit is stale-valid on teardown / premature on load. Epoch drops any request captured before a transition; hook return types matched EXACTLY (bool/void — a wrong return clobbers RAX). Running on the game thread means our reads and the game's teardown are the same thread (serialized, can't interleave) — the key advantage over DQ7R's async scanner.
 
 **Files:** `src/navigation/{nav_common.cpp, player_state.{h,cpp}, nav_rva.h, entity_list.{h,cpp}, nav_hooks.cpp, nav_commands.cpp, navigation.cpp}` + new `path_planner.{h,cpp}`; `src/input/input_tracker.cpp` (DIK_SLASH); `CMakeLists.txt`; `Docs/{Controls.md, GameArchitecture.md}`; `..\FFXII-Decompile\tools\{parse_npcdic.py, parse_planmapname.py}` (+ `notes/npcdic_names.csv`, `notes/planmapname_areas.csv`). Built + deployed clean.
 
@@ -1085,7 +1084,7 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 
 **Bug 1 (NPCs→Object) — FIXED.** `def+0x05` is **0=static / 1=animated**, NOT an NPC flag (field NPCs are kind 1) — the old `(kind==0)?NPC:Object` was inverted. Replaced by npcdic id-band + interaction-flag classification. NPCs now → Person.
 
-**Bug 2 (gate absent) — root cause + fix; TWO tester corrections killed my first two theories** ("activates on approach" was wrong — the gate is present from LOAD; only the Action Icon is proximity-driven). The 32-slot BtlWork actor pool `DAT_0208e688` is CHARACTERS ONLY → never held the gate (why the old scan found just 2 NPCs). RE of the game's own per-frame interaction scanner `FUN_0025b820` (RVA 0x13B820) → **enumerate the scene-object HANDLE TABLE `DAT_02098e10` (RVA 0x1F78E10), 5 containers ×0x288** (active `+0x10&1`; entries `*(base+c*0x288+0x08)`; count `*entries`; obj i `*(entries+0x08+i*8)`), which holds EVERY field object (NPCs + gimmicks) from load (allocator `FUN_002679f0`/loader `FUN_0026ce60`). Positions via **`node=*(sceneObj+0xB8); XYZ=node+0/4/8`** — CRITICAL: dropped `FUN_00265020`'s class-nibble guard `(*(u8)(sceneObj+3)>>5)∈{1,3}`, which zeroes gates whose class isn't 1/3 (would've been a 3rd miss — the 2nd dig caught it). Interactivity filter = `sceneObj+0x1C` flags: `0x400`=talk(NPC), `0x4`=action(gate/door/switch) + any npcdic-band name. `entity_list` fully rewritten to walk the handle table (identity = scene object ptr); rescans FRESH on every cycle/describe; `LogDiagnostic` now dumps all named/interactive objects per container (cat byte / flags / nameIdx / name / pos).
+**Bug 2 (gate absent) — root cause + fix; TWO tester corrections killed my first two theories** ("activates on approach" was wrong — the gate is present from LOAD; only the Action Icon is proximity-driven). The 32-slot BtlWork actor pool `DAT_0208e688` is CHARACTERS ONLY → never held the gate (why the old scan found just 2 NPCs). RE of the game's own per-frame interaction scanner `FUN_0025b820` (RVA 0x13B820) → **enumerate the scene-object HANDLE TABLE `DAT_02098e10` (RVA 0x1F78E10), 5 containers ×0x288** (active `+0x10&1`; entries the value read at the sum of the sum of base and the product of c and 0x288 and 0x08; count `*entries`; obj i the value read at the sum of the sum of entries and 0x08 and the product of i and 8), which holds EVERY field object (NPCs + gimmicks) from load (allocator `FUN_002679f0`/loader `FUN_0026ce60`). Positions via **the node pointer at sceneObj offset 0xB8 with X/Y/Z fields at 0/4/8** — CRITICAL: dropped `FUN_00265020`'s class-nibble guard scene category 1 or 3 from the upper three bits of byte 3, which zeroes gates whose class isn't 1/3 (would've been a 3rd miss — the 2nd dig caught it). Interactivity filter = `sceneObj+0x1C` flags: `0x400`=talk(NPC), `0x4`=action(gate/door/switch) + any npcdic-band name. `entity_list` fully rewritten to walk the handle table (identity = scene object ptr); rescans FRESH on every cycle/describe; `LogDiagnostic` now dumps all named/interactive objects per container (cat byte / flags / nameIdx / name / pos).
 
 **Files:** `src/navigation/{nav_rva.h, nav_hooks.cpp, entity_list.{h,cpp}, player_state.{h,cpp}}`. Built + deployed clean. RE from two decompile digs of the game's interaction scanner (`FUN_0025b820`→`FUN_0025bad0`/`FUN_0025be50`, winner in `DAT_0209a2b4/b8`) + the scene-object registry (`FUN_002679f0`/`FUN_00266ad0`).
 
@@ -1093,18 +1092,18 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 - **WORKS:** handle-table enumeration — the tester found the iron GATE by cycling the objects category (log shows `rescan 1→2→3 field objects` as the gate step is reached; the gate is the 3rd object). NPC classification works (NPCs land in the Person category). Compass, names, and the gate all confirmed.
 - **STILL BROKEN / SURFACED:** (a) switching INTO a category vocalizes a STALE count ("Objects, 0") — `ChangeCategoryLocked` counts `g_entities` WITHOUT a fresh `RescanLocked()`; only cycle/describe rescan. (b) `/` turn-by-turn is STILL silent. The field-frame hook IS installed (log: `field-frame hook installed`, RVA 0x10A770), so the failure is downstream (hook-fire / `IsFieldNavSafe` / `PlanRoute`→NoPath) — but `path_planner.cpp` has ZERO logging, so it's currently undiagnosable.
 - **NEW REQUESTS (this session, not yet built):** rename spoken categories Object→"Interactables" and Person→"NPC"; add an ENEMIES category; read enemy target-info (name/level/HP, Libra-gated); and describe route legs by CARDINAL decomposition — a 15-north/3-east leg must read "North 15, East 3", never "Northeast".
-- **HANDOFF:** these 6 follow-ups (category rescan, renames, enemies, enemy-info, direction rule, route diagnostics) were handed to a SECOND, accidentally-started Claude instance (same context) to avoid double work. THIS instance wrote NO further code — only read-only RE. Enemy discriminator (confirmed, for the enemies category): a field enemy is a class-3 scene object with a CharUnit at `*(sceneObj+0xC0)`, battle id ≠ -1, an active battle stat block (`DAT_022c6f28 + id*0x740`, `+0x284` ≠ 0), and NOT party (`sceneObj+0x12` == 0xFF); the enemy name comes from the battle/kernel unit record, not the field npcdic key.
+- **HANDOFF:** these 6 follow-ups (category rescan, renames, enemies, enemy-info, direction rule, route diagnostics) were handed to a SECOND, accidentally-started Claude instance (same context) to avoid double work. THIS instance wrote NO further code — only read-only RE. Enemy discriminator (confirmed, for the enemies category): a field enemy is a class-3 scene object with a CharUnit at the value read at sceneObj offset 0xC0, battle id ≠ -1, an active battle stat block (`DAT_022c6f28 + id*0x740`, `+0x284` ≠ 0), and NOT party (`sceneObj+0x12` == 0xFF); the enemy name comes from the battle/kernel unit record, not the field npcdic key.
 - **DEFERRED (unchanged):** find-a-gate-from-across-the-map needs pre-instantiated positions (only cached in the transform node once loaded); button-glyph 0x0f mapping; egocentric mode.
 
 ## Session 26 — 2026-07-09 — [menu-reader + PATHFINDER] Session-25 follow-ups + in-game menus SHIPPED straight-to-C++ (built+deployed, uncommitted, PENDING in-game validation)
 
 **KEYWORDS:** This instance = the "second instance" Session 25 handed the 6 follow-ups to. Built + deployed 5 workstreams straight-to-C++ (user granted an ALL-workstreams no-probe exception this round: no save point → each Frida pass would cost a full tutorial run; revert to probe-first once a save exists). NOTHING committed; NOTHING yet validated in-game. Plan file `~/.claude/plans/we-have-a-supposed-humble-waterfall.md`.
 
-**Root cause of the "universal menu reader" silence past title/config (evidence-backed):** `FUN_00247510` msg `0x8000` is a shared TRANSPORT, not a shared contract. Title/config send `owner=*(subwidget+0xC8)` + `val`=small index + rows painted by `FUN_002d28e0`; the in-game menus violate BOTH assumptions, so `FocusedItemText` misses → silent. They are THREE separate families.
+**Root cause of the "universal menu reader" silence past title/config (evidence-backed):** `FUN_00247510` msg `0x8000` is a shared TRANSPORT, not a shared contract. Title/config send owner set to the value read at subwidget offset 0xC8 + `val`=small index + rows painted by `FUN_002d28e0`; the in-game menus violate BOTH assumptions, so `FocusedItemText` misses → silent. They are THREE separate families.
 
 **A — IN-GAME MENU READING (menu-track; new `src/ui/ingame_menu_reader.{h,cpp}`; `menu_reader.cpp` delegates unhandled 0x8000 owners; `CMakeLists.txt`).** Two families, one universal reader each (covers ALL their submenus — decompile-confirmed single window class per family):
 - **FIELD menu = window class `FUN_002a6190` (RVA 0x186190)** (NOT `FUN_002a1fb0`, which is only the cursor sprite). All field submenus (Items/Equip/Magicks/Technicks/Gambits/License/Status/Party/Maps/Config/Save) are ONE class (factory `FUN_002a2c00` 0x182C00). On 0x8000 `owner`=the window; the game's handler resolves the focus into row-buffer DATA index at **`window+0x124`** during `s_origDispatch`, so we speak the row AFTER calling the original. Row text = a `0x03`-separated codec buffer at **`window+0xF8`** (= container[+0xD0]+0x28); replicated `FUN_002b2930` (row 0 = buffer start; row N = bytes after the N-th `0x03`; row ends at next `0x03`/`0x00`); decode w/ GameText.
-- **BATTLE command menu = window class `FUN_0055cd40` (RVA 0x43CD40)** (singleton `*(DAT_0209ac30+0x320)`). All battle submenus share it. On 0x8000 `val` is a POINTER to the focused **0x38-byte cell** — name codec* at **cell+0x00**, validity s16 at **cell+0x08** (`-1`=empty); read immediately (cells built on move). Cell also: id `+0x08`, kind `+0x0B`, MP `+0x0C`, type `+0x30`. `val = *(win+0x120) + (col + colCount*row)*0x38`.
+- **BATTLE command menu = window class `FUN_0055cd40` (RVA 0x43CD40)** (singleton the value read at DAT_0209ac30 offset 0x320). All battle submenus share it. On 0x8000 `val` is a POINTER to the focused **0x38-byte cell** — name codec* at **cell+0x00**, validity s16 at **cell+0x08** (`-1`=empty); read immediately (cells built on move). Cell also: id `+0x08`, kind `+0x0B`, MP `+0x0C`, type `+0x30`. val set to the sum of the value read at win offset 0x120 and the product of the sum of col and the product of colCount and row and 0x38.
 - Recognize each by `obj[0]` identity; mod-side `Log::Write("INGAME",...)` logs owner obj[0] + focused label so any silent submenu (a family the reader didn't cover) shows in the log.
 
 **E1 — category-switch STALE COUNT — FIXED.** `ChangeCategoryLocked` (`entity_list.cpp`) now calls `RescanLocked()` before counting, like the cycle commands. Fixes "Objects, 0" on switch-in.
@@ -1123,7 +1122,7 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 3. **Route (D1→D2):** press `/` on a selected target; paste the `NAV-ROUTE` lines → localizes the turn-by-turn failure for D2.
 4. **Categories (E):** switch categories → live counts (no stale "0"); hears "NPC"/"Interactables".
 
-**PENDING (not yet built):** B2 target-HP hotkey (read `*(DAT_0209be80+0x10fa4)` unitId → BattleUnit HP%; cur HP `+0x48`/max HP unlocated → pin via mod-side logging first); D2 route fix (needs the D1 log); C secondary-direction leg decomposition (deferred until D works — crow-flies bearing stays as-is). GameArchitecture.md canonicalization of the new menu/enemy RVAs held until in-game validation (Session-15 lesson: probe/test-confirm a script-opened controller ID before canonicalizing).
+**PENDING (not yet built):** B2 target-HP hotkey (read the value read at DAT_0209be80 offset 0x10fa4 unitId → BattleUnit HP%; cur HP `+0x48`/max HP unlocated → pin via mod-side logging first); D2 route fix (needs the D1 log); C secondary-direction leg decomposition (deferred until D works — crow-flies bearing stays as-is). GameArchitecture.md canonicalization of the new menu/enemy RVAs held until in-game validation (Session-15 lesson: probe/test-confirm a script-opened controller ID before canonicalizing).
 
 ## Session 27 — 2026-07-09 — [PATHFINDER + menu-reader] F: scanner-0 ROOT CAUSE + combatant listing (enemy=bit24); G: Controls key-binding values (both built+deployed, uncommitted, PENDING validation)
 
@@ -1131,11 +1130,11 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 
 **F — SCANNER RETURNED ZERO (GAME-BLOCKING) — ROOT CAUSE + FIX.** The `'` NAV-DIAG dump (17:34 log) settled it deterministically: the handle table was FULL (container 0 `active=1 count=37 shown=23`, container 1 `count=27 shown=13`) — NOT empty, NOT streaming, NOT a walk regression. The loaded save is the **Reks-prologue BATTLE**: every object is a class-3 combatant character (`Reks`[leader], `Basch`, 3× `Dalmascan Soldier`, `Imperial Swordsman`, `Air Cutter Remora`) with flags `0x34881`/`0x30800`, `nameIdx=-1` — none carry the talk(`0x400`)/action(`0x4`) flag or an npcdic-band name, so `RescanLocked`'s interactive filter dropped ALL of them → 0. It "worked" in Session 25 because that was a field area with a real gate + talk-NPCs; this save has neither.
 - **`def+5` DISPROVEN as faction.** Same dump: `def+5=0` for **Reks (the player)** and `def+5=1` for EVERYONE else incl. the real enemies. So `def+5` is **player-vs-AI**, NOT enemy-vs-ally (0.99 offline conclusion was wrong for the guest/prologue setup). Renamed `ENEMY_DEF_KIND`→`PLAYER_DEF_KIND` (0 = player-controlled leader, skipped).
-- **FIX:** reworked `ScanEnemiesLocked`→**`ScanCombatantsLocked`** (`entity_list.cpp`): list ALL live BtlWork-pool combatants (skip empty `def=actor+0x698`==0, inactive `actor+0` & 0x10==0, and the player `def+5`==0), classify **Enemy via def-attribute bit 24 `((*(u32)(def+0x3c)|*(u32)(def+0x64)) & 0x1000000)`** else ally→NPC; name `actor+0x18`, position `sceneObj=actor+0x10`→node+0xB8 (skip `(0,0,0)`), identity = scene obj (dedupes vs the handle table). This lists Basch+soldiers (NPC) and Swordsman+Remora (Enemy) → navigation unblocked in battle. Folds in B1 done correctly.
+- **FIX:** reworked `ScanEnemiesLocked`→**`ScanCombatantsLocked`** (`entity_list.cpp`): list ALL live BtlWork-pool combatants (skip empty `def=actor+0x698`==0, inactive `actor+0` & 0x10==0, and the player `def+5`==0), classify **Enemy via def-attribute bit 24 the bitwise intersection of the bitwise union of the unsigned 32-bit value read at def offset 0x3c and the unsigned 32-bit value read at def offset 0x64 and 0x1000000** else ally→NPC; name `actor+0x18`, position `sceneObj=actor+0x10`→node+0xB8 (skip `(0,0,0)`), identity = scene obj (dedupes vs the handle table). This lists Basch+soldiers (NPC) and Swordsman+Remora (Enemy) → navigation unblocked in battle. Folds in B1 done correctly.
 - **bit-24 confirmation:** `LogDiagnostic`'s pool line now prints `def+5 attr=(lo|hi) bit24=N(enemy/ally)` so the `'` dump confirms the classifier (expect Swordsman/Remora bit24=1, party bit24=0). Even if a label is off, combatants list **by name** so the user can already navigate to "Air Cutter Remora".
 - nav_rva.h: `DEF_ATTR_LO=0x3c`, `DEF_ATTR_HI=0x64`, `ENEMY_ATTR_BIT=0x1000000`, `PLAYER_DEF_KIND=0` (replaces `ENEMY_DEF_KIND`).
 
-**G — CONTROLS KEY-BINDING VALUES (keyboard only).** The Controls sub-screen (off new-game/config) read row NAMES but not the bound-key VALUE. Binding rows are class **`FUN_0023c5c0` (0x11C5C0)** — they cache only DIK CODES (col 0 = primary keyboard at `row+0xd0`, `row+0xec`!=0 = mid-rebind), never the name; the game resolves the name transiently at draw via `FUN_001e0b00(code)`→id→`FUN_002f9860`. `FUN_001e0b00` is pure arithmetic (replicated `KeyCodeToStringId`): layout base `0x46e1` US / `0x4749` FR(0x40c) / `0x47b1` DE(0x407) via `GetKeyboardLayout(0)&0xfff`; `id = code>=0x1c ? code-0x1c+base : code>=1 ? code+0x46dd : 0x46dc`. Value read (`ControlsBindingValue` in `menu_reader.cpp`): `row+0xec`!=0 → speak id `0x46dd` ("press a key"); else `code=*(u32)(row+0xd0)` (0=unbound) → `StringById(KeyCodeToStringId(code))`. NO game call — `text_capture.cpp` `HookResolve` now caches the key-name id block `[0x46dc..0x4882]` (was only 1000/1001), which the game's own per-frame draw of the visible bindings populates; cache miss = value silently omitted (self-corrects next frame). Added `RVA_VALROW_C5C0` to `IsConfigValueRow`; `SafeReadU32` to the using-list. Gated by the existing `IsActiveConfig(RVA_INST_CE10)` so no closed-menu deref.
+**G — CONTROLS KEY-BINDING VALUES (keyboard only).** The Controls sub-screen (off new-game/config) read row NAMES but not the bound-key VALUE. Binding rows are class **`FUN_0023c5c0` (0x11C5C0)** — they cache only DIK CODES (col 0 = primary keyboard at `row+0xd0`, `row+0xec`!=0 = mid-rebind), never the name; the game resolves the name transiently at draw via `FUN_001e0b00(code)`→id→`FUN_002f9860`. `FUN_001e0b00` is pure arithmetic (replicated `KeyCodeToStringId`): layout base `0x46e1` US / `0x4749` FR(0x40c) / `0x47b1` DE(0x407) via `GetKeyboardLayout(0)&0xfff`; `id = code>=0x1c ? code-0x1c+base : code>=1 ? code+0x46dd : 0x46dc`. Value read (`ControlsBindingValue` in `menu_reader.cpp`): `row+0xec`!=0 → speak id `0x46dd` ("press a key"); else code set to the unsigned 32-bit value read at row offset 0xd0 (0=unbound) → `StringById(KeyCodeToStringId(code))`. NO game call — `text_capture.cpp` `HookResolve` now caches the key-name id block `[0x46dc..0x4882]` (was only 1000/1001), which the game's own per-frame draw of the visible bindings populates; cache miss = value silently omitted (self-corrects next frame). Added `RVA_VALROW_C5C0` to `IsConfigValueRow`; `SafeReadU32` to the using-list. Gated by the existing `IsActiveConfig(RVA_INST_CE10)` so no closed-menu deref.
 
 **A — HELD for the confirmation probe (methodology reverted to confirmation-first).** The Session-26 straight-to-C++ field/battle classes (`FUN_002a6190` field, `FUN_0055cd40` battle) were WRONG — the live log proved the R-menu owner obj[0] is neither, and no in-game menu vocalized. Re-RE'd deterministically to a 5-class row-chain map (`FUN_00280de0`/`002c2320`/`00565e00`/`0056f810`/`0057b890`, ROW_OFF 0xD8/0xC8/0xC8/0xE0/0xD0; battle cmd = `FUN_002c2320` row chain; `0x43CD40` = License Board grid, separate cell-pointer path). Confirmation probe `FFXII-Decompile/frida/probe_ingame_menu.js` (authored, auto-discovered by run_frida.bat) asserts the map without sweeping. **Rewrite `IngameMenuReader` only after the probe confirms** — do not repeat the wrong-class silent ship.
 
@@ -1154,14 +1153,14 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 **KEYWORDS:** Confirmed from the user's probe + mod log: F listing WORKS (`rescan: 4 field objects`, no more 0). Fixed the 3 issues the user reported via 3 parallel decompile-RE agents, then one build. Menu names row+0x10 (not +0x18=desc), targeting hook FUN_003bfe10, enemy faction = scene-kind nibble. Plan `~/.claude/plans/we-have-a-supposed-humble-waterfall.md`.
 
 **Ground truth pulled directly (probe output `FFXII-Decompile/notes/probe_ingame_menu_output.log` + mod log):**
-- Probe: field menu owner `FUN_00280de0` ROW_OFF `0xd8` CORRECT, but `*(row+0x18)` decodes to the DESCRIPTION ("View and sort equipment and key items." etc.) — the `case 0xc/0x8000` handler literally passes `*(row+0x18)` to `FUN_00291d80` (the description-bar setter). A 2nd class `FUN_0027ad70` (0x15ad70) also fired but is a focus-forwarding wrapper, not a name holder.
+- Probe: field menu owner `FUN_00280de0` ROW_OFF `0xd8` CORRECT, but the value read at row offset 0x18 decodes to the DESCRIPTION ("View and sort equipment and key items." etc.) — the `case 0xc/0x8000` handler literally passes the value read at row offset 0x18 to `FUN_00291d80` (the description-bar setter). A 2nd class `FUN_0027ad70` (0x15ad70) also fired but is a focus-forwarding wrapper, not a name holder.
 - Mod log: all field-menu `[READER]` focuses = "text not ready — awaiting paint" (silent); the deployed wrong-class IngameMenuReader never matched.
 
-**Issue 2/3 — IN-GAME MENU NAMES (A) — REWROTE `ingame_menu_reader.{h,cpp}` as a row-chain family reader.** RE (agent, 0.93): the row record (0x20 bytes) is built by the SHARED builder `FUN_002cd3c0(cmdId, descId)` → **row+0x00=command id, row+0x10=NAME codec\*, row+0x18=DESCRIPTION codec\***. Same layout for ALL row-chain classes (field command column + battle command + magicks/gambits/etc.), so ONE reader: `name = *( *(owner+ROW_OFF) + index*0x20 + 0x10 )`. Classes→ROW_OFF: `FUN_00280de0`/0xD8, `FUN_002c2320`/0xC8 (battle cmd, confirmed name@+0x10), `FUN_00565e00`/0xC8, `FUN_0056f810`/0xE0, `FUN_0057b890`/0xD0. `menu_reader` dispatch now delegates any row-chain owner to `OnRowChainFocus` (reads immediately — rows pre-built; no window+0x124 deferral). Descriptions already reach the `o` key via the existing `FUN_00291d80` capture (text_capture HookedDesc). Dropped the old FUN_002a6190/FUN_0055cd40 guesses entirely.
+**Issue 2/3 — IN-GAME MENU NAMES (A) — REWROTE `ingame_menu_reader.{h,cpp}` as a row-chain family reader.** RE (agent, 0.93): the row record (0x20 bytes) is built by the SHARED builder `FUN_002cd3c0(cmdId, descId)` → **row+0x00=command id, row+0x10=NAME codec\*, row+0x18=DESCRIPTION codec\***. Same layout for ALL row-chain classes (field command column + battle command + magicks/gambits/etc.), so ONE reader: name set to the value read at the sum of the sum of the value read at the sum of owner and ROW_OFF and the product of index and 0x20 and 0x10. Classes→ROW_OFF: `FUN_00280de0`/0xD8, `FUN_002c2320`/0xC8 (battle cmd, confirmed name@+0x10), `FUN_00565e00`/0xC8, `FUN_0056f810`/0xE0, `FUN_0057b890`/0xD0. `menu_reader` dispatch now delegates any row-chain owner to `OnRowChainFocus` (reads immediately — rows pre-built; no window+0x124 deferral). Descriptions already reach the `o` key via the existing `FUN_00291d80` capture (text_capture HookedDesc). Dropped the old FUN_002a6190/FUN_0055cd40 guesses entirely.
 
-**Issue 3 — TARGETING MENU — NEW hook `FUN_003bfe10` (RVA 0x29FE10).** RE (agent, HIGH): the battle target reticle (`FUN_005528c0`, window `DAT_02ca8f38`+0x160) calls `FUN_003bfe10(nameId, out)` ONLY when it lands on a new target; fills `out` (5×u32), returns 1. **`out+0x08` = the target's NAME codec\*** (the exact label drawn over the reticle; no Libra needed for the name). `IngameMenuReader::HookedTargetName` speaks it, deduped on the hovered nameId (arg1). Installed via new `IngameMenuReader::Init/Shutdown`, called from `MenuReader::Init/Shutdown`. (Memory-only poll alt exists — `win=*0x2CA8F38; child=*(win+0x160); node=*(child+0x9f40); id=*(u8)(node+0x39)` — but the id→codec step needs `FUN_002f9920`, a game call, so the hook is preferred.)
+**Issue 3 — TARGETING MENU — NEW hook `FUN_003bfe10` (RVA 0x29FE10).** RE (agent, HIGH): the battle target reticle (`FUN_005528c0`, window `DAT_02ca8f38`+0x160) calls `FUN_003bfe10(nameId, out)` ONLY when it lands on a new target; fills `out` (5×u32), returns 1. **`out+0x08` = the target's NAME codec\*** (the exact label drawn over the reticle; no Libra needed for the name). `IngameMenuReader::HookedTargetName` speaks it, deduped on the hovered nameId (arg1). Installed via new `IngameMenuReader::Init/Shutdown`, called from `MenuReader::Init/Shutdown`. (Memory-only poll alt exists — the window at global 0x2CA8F38, its child at 0x160, that child's node at 0x9F40 and the node ID byte at 0x39 — but the id→codec step needs `FUN_002f9920`, a game call, so the hook is preferred.)
 
-**Issue 1 — ENEMY vs ALLY — REPLACED bit-24 with the scene-kind nibble.** RE (agent, 0.85, TRIPLE-confirmed in the damage path `FUN_0030ab40`, HUD builder `FUN_00329220`, target classifier `FUN_002f8e90`): the game's own faction test is `kind = *(u8)(sceneObj+0x0e) & 0x0f` (accessor `FUN_00263c20`): **kind==3 ally, kind∈{1,2,7} enemy, kind==5 dead/removed**. def+5 CANNOT do this (prologue: every non-leader is def+5==1). `ScanCombatantsLocked` now: skip player (def+5==0), skip kind==5, `Enemy` iff kind!=3 else `NPC`. `'` pool dump now prints `def+5=N kind=N charid=N -> ally/enemy/dead` for confirmation. nav_rva.h: removed DEF_ATTR_*/ENEMY_ATTR_BIT; added `SCENEOBJ_KIND_OFF=0x0e`, `KIND_MASK=0x0f`, `KIND_ALLY=3`, `KIND_DEAD=5`, `DEF_CHARID=0x04`.
+**Issue 1 — ENEMY vs ALLY — REPLACED bit-24 with the scene-kind nibble.** RE (agent, 0.85, TRIPLE-confirmed in the damage path `FUN_0030ab40`, HUD builder `FUN_00329220`, target classifier `FUN_002f8e90`): the game's own faction test is kind set to the bitwise intersection of the unsigned 8-bit value read at sceneObj offset 0x0e and 0x0f (accessor `FUN_00263c20`): **kind==3 ally, kind∈{1,2,7} enemy, kind==5 dead/removed**. def+5 CANNOT do this (prologue: every non-leader is def+5==1). `ScanCombatantsLocked` now: skip player (def+5==0), skip kind==5, `Enemy` iff kind!=3 else `NPC`. `'` pool dump now prints `def+5=N kind=N charid=N -> ally/enemy/dead` for confirmation. nav_rva.h: removed DEF_ATTR_*/ENEMY_ATTR_BIT; added `SCENEOBJ_KIND_OFF=0x0e`, `KIND_MASK=0x0f`, `KIND_ALLY=3`, `KIND_DEAD=5`, `DEF_CHARID=0x04`.
 
 **Files:** rewrote `src/ui/ingame_menu_reader.{h,cpp}`; edited `src/ui/menu_reader.cpp`, `src/navigation/{entity_list.cpp, nav_rva.h}`. Built (1 fix: `kind` var collision → `def5`), deployed. Nothing committed.
 
@@ -1177,13 +1176,13 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 
 **KEYWORDS:** All five menu fixes RE'd to >0.96 (memory-only / hook-and-read, no direct game calls) then bundled into ONE build. Root correction: item entries were ALREADY read (menu_reader painter `[READER] item:` — Potion/Cure/Mythril Sword/Buckler), the bug was NO pane isolation → items/magicks/equipment jumbled. Plan `~/.claude/plans/we-have-a-supposed-humble-waterfall.md`. Strict user bar: >0.98 or discard (0.90 battle-command-reimpl DISCARDED for a 0.97 read).
 
-**1. ACTIVE-PANE ISOLATION (issue 1) — `menu_reader.cpp`.** The pause/inventory screen is multi-pane; several windows fire `FUN_00247510` 0x8000 per keypress with no focus filter. FIX = the global input-focus pointer **`DAT_0208ebc0`** (RVA 0x1F6EBC0; the input pump `FUN_00250540`→`FUN_002481c0` routes the D-pad only to it): `IsFocusedPane(owner) = owner == *(void**)DAT_0208ebc0`. Gate BOTH readers — `IngameMenuReader::OnRowChainFocus` (gated in `HookedDispatch`) AND `menu_reader::OnFocus` (gated after title/pop-up/config early-outs; pop-ups+config exempt). **Rejected the earlier `0x200000` widget-bit idea** (only 3/6 pane classes use it, inconsistent polarity). Entry item: the entered pane's first 0x8000 fires just BEFORE `DAT_0208ebc0` flips, so hook **`FUN_00244830(old,new,flag)`** (RVA 0x124830, sets DAT_0208ebc0=new) and replay the stashed focus when `stash.owner==new`. Added a deduped `[READER] pane owner/focus/focused` diag line.
+**1. ACTIVE-PANE ISOLATION (issue 1) — `menu_reader.cpp`.** The pause/inventory screen is multi-pane; several windows fire `FUN_00247510` 0x8000 per keypress with no focus filter. FIX = the global input-focus pointer **`DAT_0208ebc0`** (RVA 0x1F6EBC0; the input pump `FUN_00250540`→`FUN_002481c0` routes the D-pad only to it): IsFocusedPane compares owner with the pointer stored at DAT_0208EBC0. Gate BOTH readers — `IngameMenuReader::OnRowChainFocus` (gated in `HookedDispatch`) AND `menu_reader::OnFocus` (gated after title/pop-up/config early-outs; pop-ups+config exempt). **Rejected the earlier `0x200000` widget-bit idea** (only 3/6 pane classes use it, inconsistent polarity). Entry item: the entered pane's first 0x8000 fires just BEFORE `DAT_0208ebc0` flips, so hook **`FUN_00244830(old,new,flag)`** (RVA 0x124830, sets DAT_0208ebc0=new) and replay the stashed focus when `stash.owner==new`. Added a deduped `[READER] pane owner/focus/focused` diag line.
 
 **2. ITEM/ABILITY/CMD DESCRIPTIONS on `o` (issue 2) — `text_capture.cpp`.** Descriptions use a different sink than `FUN_00291d80`: the display notifier **`FUN_00293170`** (RVA 0x173170) formats via **`FUN_00292b70`** (RVA 0x172B70) which writes the codec to `outBuf+8` (ret 1). Hook FUN_00293170 to set a `thread_local s_inItemDesc` flag around its original; hook FUN_00292b70 and capture `outBuf+8`→`g_helpText` (gen-gated) ONLY while the flag is set (excludes the 3 off-screen width-measurement callers). `o` now reads item/ability/equipment/battle-command descriptions.
 
-**3. BATTLE COMMAND NAMES (issue 3a) — `ingame_menu_reader.cpp`.** The in-battle command list `FUN_002c59d0` does NOT use FUN_00247510; it calls **`FUN_00293110(0xe, cmdId)`** on highlight (RVA 0x173110). Its cell painter **`FUN_002c5900`** (RVA **0x1A5900** — note abs 0x2c5900) resolves+STORES each command's name codec at `*( *(cellCtx+0x10)+8 )+0x18` (line 34), cmdId at `dataCtx+cellIdx*4+0xC8`. Hook the painter → cache `cmdId→codec` (game's own rendered text, memory-only); hook FUN_00293110 (kind==0xe) → look up + speak. Chain is FUN_002c2320→FUN_002c59d0→FUN_002c5900 (battle-command-specific, so cache is clean). Discarded the 0.90 `FUN_0035d330` data-file re-impl.
+**3. BATTLE COMMAND NAMES (issue 3a) — `ingame_menu_reader.cpp`.** The in-battle command list `FUN_002c59d0` does NOT use FUN_00247510; it calls **`FUN_00293110(0xe, cmdId)`** on highlight (RVA 0x173110). Its cell painter **`FUN_002c5900`** (RVA **0x1A5900** — note abs 0x2c5900) resolves+STORES each command's name codec at the sum of the value read at the sum of the value read at cellCtx offset 0x10 and 8 and 0x18 (line 34), cmdId at `dataCtx+cellIdx*4+0xC8`. Hook the painter → cache `cmdId→codec` (game's own rendered text, memory-only); hook FUN_00293110 (kind==0xe) → look up + speak. Chain is FUN_002c2320→FUN_002c59d0→FUN_002c5900 (battle-command-specific, so cache is clean). Discarded the 0.90 `FUN_0035d330` data-file re-impl.
 
-**4. MENU-STYLE TARGETING NAME (issue 3b) — `ingame_menu_reader.cpp`.** Removed the dead `FUN_003bfe10` hook. Each target node carries the **pre-resolved name codec at `node+0x48`** (built by FUN_00550a00/FUN_003bd040; mirrors Libra "????"). Hook the reticle **`FUN_005528c0`** (RVA 0x4328C0) as the trigger; read `node = *(reticle+0x9f40)`, dedup on the node ptr, speak `*(node+0x48)`. Gate to MENU-STYLE (not field free-roam): `*(void**)DAT_02ca8f38 != 0` (RVA 0x2B88F38) AND `mode (*(u8)(*(void**)DAT_0209be80 [0x1F7BE80] +0x10fa2)) != 3`. Both DATs are POINTERs (deref once). Pure memory read.
+**4. MENU-STYLE TARGETING NAME (issue 3b) — `ingame_menu_reader.cpp`.** Removed the dead `FUN_003bfe10` hook. Each target node carries the **pre-resolved name codec at `node+0x48`** (built by FUN_00550a00/FUN_003bd040; mirrors Libra "????"). Hook the reticle **`FUN_005528c0`** (RVA 0x4328C0) as the trigger; read node set to the value read at reticle offset 0x9f40, dedup on the node ptr, speak the value read at node offset 0x48. Gate to MENU-STYLE (not field free-roam): the inequality test between the pointer read at DAT_02ca8f38 and 0 (RVA 0x2B88F38) AND the mode byte at HUD context offset 0x10FA2 differs from 3; the context is stored at DAT_0209BE80 (RVA 0x1F7BE80). Both DATs are POINTERs (deref once). Pure memory read.
 
 **Files:** `src/ui/{menu_reader.cpp, ingame_menu_reader.cpp, text_capture.cpp}`. One build, exit 0, deployed. Nothing committed.
 
@@ -1199,7 +1198,7 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 - **Inventory pane isolation: WORKS.** Items menu reads correctly now — no more items/magicks/equipment jumbling. The `[READER] pane owner=… focus=… focused=N` diag confirms the gate: exactly one `focused=1` per keypress (the active pane), background panes `focused=0`. All 6 hooks installed clean (0x1F6EBC0 read; hooks 0x124830/0x173170/0x172B70/0x1A5900/0x173110/0x4328C0), no install failures.
 - **OPEN (UX, not a bug):** left/right arrows in the inventory do something unannounced (likely category-tab or character switch). Next session: identify + announce it.
 - **BATTLE COMMAND MENU: STILL SILENT.** Hooks `FUN_002c5900`(0x1A5900) + `FUN_00293110`(0x173110) installed but produced **zero `[INGAME] command:` lines**. Either not reached, or fired with `kind != 0xe`, or the cell-codec read failed. **NEXT: instrument** — log every `FUN_00293110(kind,id)` call (kind+id) and every `FUN_002c5900` (cmdId + codec printable?) to see if they fire and why no speech. Verify `FUN_002c59d0`/`FUN_00293110(0xe,...)` is the ACTUAL in-battle command path in this build (the ROOT ATB command menu, Attack/Magicks/…), and that the ATB command menu was actually opened.
-- **TARGETING: STILL SILENT.** Hook `FUN_005528c0`(0x4328C0) installed but **zero `[INGAME] target:` lines**. **NEXT: instrument** — log per `FUN_005528c0` call: `*DAT_02ca8f38` (win), mode `*(u8)(*DAT_0209be80+0x10fa2)`, `node=*(reticle+0x9f40)`, and `*(node+0x48)` printable? — to find which gate/read fails (win null? mode==3? node null? node+0x48 not a codec?). Confirm the reticle handler is actually `FUN_005528c0` and it's invoked during menu-style target select.
+- **TARGETING: STILL SILENT.** Hook `FUN_005528c0`(0x4328C0) installed but **zero `[INGAME] target:` lines**. **NEXT: instrument** — log per `FUN_005528c0` call: `*DAT_02ca8f38` (win), mode the unsigned 8-bit value read at the sum of the value read at DAT_0209be80 and 0x10fa2, node set to the value read at reticle offset 0x9f40, and the value read at node offset 0x48 printable? — to find which gate/read fails (win null? mode==3? node null? node+0x48 not a codec?). Confirm the reticle handler is actually `FUN_005528c0` and it's invoked during menu-style target select.
 - Descriptions on `o` for items: NOT explicitly confirmed by the user this pass (verify next session).
 - **Committed** the accumulated Sessions 24-29 work (menu + pathfinder) to master as a baseline before starting a fresh session.
 
@@ -1226,10 +1225,10 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 
 ## Session 31 — 2026-07-11 — [menu-reader] Magicks/Technicks two-level + targeting-name fix CONFIRMED; items reverted; Status char-select DEFERRED
 
-**KEYWORDS:** Battle sub-lists two-level: "Magicks & Technicks" (top cmdId 0x12) → confirm returns kind 2 (FUN_0027c3d0) → FUN_0027e050 case 2 type 8 → **category chooser draw FUN_0027d240** (RVA 0x15D240, resolver `FUN_0035d330(cat,id)` cat=(panel+0x513+row*8 & 4)?0x18:0x15) → pick a category → type 0xb → **spell/technick list draw FUN_0027ce70** (RVA 0x15CE70, `FUN_0035d330(0x14,id)`). Items = **FUN_0027e530** draw (RVA 0x15E530) + **FUN_00272cb0** resolver (0x152CB0) — CONFIRMED; my prior "correction" to FUN_0027d5c0/cat2 was WRONG (never deployed) and was reverted. Battle targeting NAME fix = **removed the `*(u8)(DAT_0209be80+0x10fa2)==3` bail** (mode 3 = a real in-menu line/locked target SHAPE, NOT passive; the target window DAT_02ca8f38 only exists during command targeting, so its non-null gate alone excludes free-roam). USER CONFIRMED: "works" (magicks two-level + targeting name).
+**KEYWORDS:** Battle sub-lists two-level: "Magicks & Technicks" (top cmdId 0x12) → confirm returns kind 2 (FUN_0027c3d0) → FUN_0027e050 case 2 type 8 → **category chooser draw FUN_0027d240** (RVA 0x15D240, resolver `FUN_0035d330(cat,id)` cat=(panel+0x513+row*8 & 4)?0x18:0x15) → pick a category → type 0xb → **spell/technick list draw FUN_0027ce70** (RVA 0x15CE70, `FUN_0035d330(0x14,id)`). Items = **FUN_0027e530** draw (RVA 0x15E530) + **FUN_00272cb0** resolver (0x152CB0) — CONFIRMED; my prior "correction" to FUN_0027d5c0/cat2 was WRONG (never deployed) and was reverted. Battle targeting NAME fix = **removed the the equality test between the unsigned 8-bit value read at DAT_0209be80 offset 0x10fa2 and 3 bail** (mode 3 = a real in-menu line/locked target SHAPE, NOT passive; the target window DAT_02ca8f38 only exists during command targeting, so its non-null gate alone excludes free-roam). USER CONFIRMED: "works" (magicks two-level + targeting name).
 
 **SHIPPED + USER-CONFIRMED (built+deployed, committed this session):**
-- **Magicks & Technicks reading** — `ingame_menu_reader.cpp` `BattleCommandName` now branches by the panel's per-row draw callback (`*( *(panel+0x1510)+0x120 )`): top-level (FUN_00276be0, cache) / items (FUN_0027e530→FUN_00272cb0) / M&T chooser (FUN_0027d240, cat 0x18/0x15 by per-row flag) / spell list (FUN_0027ce70, cat 0x14). Each branch is guarded by an exact callback-pointer match → wrong guess stays SILENT (never wrong speech). Root cause of the earlier magicks silence: my code only handled the deeper spell list; the tutorial opens the CHOOSER first.
+- **Magicks & Technicks reading** — `ingame_menu_reader.cpp` `BattleCommandName` now branches by the panel's per-row draw callback (the value read at the sum of the value read at panel offset 0x1510 and 0x120): top-level (FUN_00276be0, cache) / items (FUN_0027e530→FUN_00272cb0) / M&T chooser (FUN_0027d240, cat 0x18/0x15 by per-row flag) / spell list (FUN_0027ce70, cat 0x14). Each branch is guarded by an exact callback-pointer match → wrong guess stays SILENT (never wrong speech). Root cause of the earlier magicks silence: my code only handled the deeper spell list; the tutorial opens the CHOOSER first.
 - **Targeting name** — `ReadHoveredTargetName` drops the wrong mode-3 gate; keeps only the window-non-null gate. Reticle FUN_005528c0 / node+0x48 / faction node+0x54 unchanged.
 - **Decode 0xa0→'&'** already in game_text.cpp (Session 30).
 
@@ -1245,7 +1244,7 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 
 ## Session 32 — 2026-07-11 — [target-reader] Battle target-selection readout SHIPPED (real path found on DAT_0209be80)
 
-**KEYWORDS:** The Session-28..31 targeting hook (reticle `FUN_005528c0` / `node+0x48` / gate `DAT_02ca8f38`) **NEVER FIRED** — DISPROVEN by live Frida (zero `[tgt]`/`[ret]` lines). It is the free-aim/area-target mode only, NOT the normal Foes/Party/Allies **highlight menu**. Root cause of every failed attempt: target selection is a **SEPARATE object on the battle-HUD context `DAT_0209be80`** (RVA `0x1F7BE80`), **not** the command controller `DAT_0209ac30` (`ctx+0xde0` = the ACTING character, stayed on Reks even while aiming at the enemy — that shipped a wrong "Reks at battle start" readout, now removed). Confirmed by three independent decompile traces converging on the same field + a Frida run. **Current highlighted target handle = `*(int)( *(DAT_0209be80) + 0x9FD8 )`** (nameplate/target-info mgr `0x8fa0+0xac0+0x578`); target selection is active while `*(P+0x10f78) != 0` (single-target selector obj; absent during plain command navigation); the target is committed by `FUN_002be300` (RVA `0x19E300`) which plays the cursor-move beep `FUN_00249c60(1)` only on a real change. Handle decode `FUN_003588b0` (RVA `0x2388B0`, ABS 0x3588B0) = `(list=bits16-19, slot=low16, gen=bits20-30)` — UNRELIABLE to call directly from a hook (returned garbage). So the reader instead: `FUN_002bfd20` (RVA `0x19FD20`, nameplate render) resolves the handle to the real BtlChr and passes it to the vitals builder `FUN_00329220` (RVA `0x209220`); we flag "this render == current target" when `panel+0x288 == *(P+0x9FD8)` and capture `bc` in the nested `FUN_00329220` call. Name = actor pool (`*(actor+0x698)==bc` → `actor+0x18`); **real** HP = `bc+0x48`/`bc+0x24`; faction = scene-kind nibble `*(u8)( *(actor+0x10) + 0x0e ) & 0x0f` (`3`=ally). USER: enemy readout "so close" (worked); ally was mis-classed as enemy (percentage) via the wrong `panel+0x280 & 2` flag → switched to the scene-kind test.
+**KEYWORDS:** The Session-28..31 targeting hook (reticle `FUN_005528c0` / `node+0x48` / gate `DAT_02ca8f38`) **NEVER FIRED** — DISPROVEN by live Frida (zero `[tgt]`/`[ret]` lines). It is the free-aim/area-target mode only, NOT the normal Foes/Party/Allies **highlight menu**. Root cause of every failed attempt: target selection is a **SEPARATE object on the battle-HUD context `DAT_0209be80`** (RVA `0x1F7BE80`), **not** the command controller `DAT_0209ac30` (`ctx+0xde0` = the ACTING character, stayed on Reks even while aiming at the enemy — that shipped a wrong "Reks at battle start" readout, now removed). Confirmed by three independent decompile traces converging on the same field + a Frida run. **Current highlighted target handle = the signed 32-bit value read at the sum of the value read at DAT_0209be80 and 0x9FD8** (nameplate/target-info mgr `0x8fa0+0xac0+0x578`); target selection is active while the inequality test between the value read at P offset 0x10f78 and 0 (single-target selector obj; absent during plain command navigation); the target is committed by `FUN_002be300` (RVA `0x19E300`) which plays the cursor-move beep `FUN_00249c60(1)` only on a real change. Handle decode `FUN_003588b0` (RVA `0x2388B0`, ABS 0x3588B0) = `(list=bits16-19, slot=low16, gen=bits20-30)` — UNRELIABLE to call directly from a hook (returned garbage). So the reader instead: `FUN_002bfd20` (RVA `0x19FD20`, nameplate render) resolves the handle to the real BtlChr and passes it to the vitals builder `FUN_00329220` (RVA `0x209220`); we flag "this render == current target" when the equality test between the sum of panel and 0x288 and the value read at P offset 0x9FD8 and capture `bc` in the nested `FUN_00329220` call. Name = actor pool (the equality test between the value read at actor offset 0x698 and bc → `actor+0x18`); **real** HP = `bc+0x48`/`bc+0x24`; faction = scene-kind nibble the bitwise intersection of the unsigned 8-bit value read at the sum of the value read at actor offset 0x10 and 0x0e and 0x0f (`3`=ally). USER: enemy readout "so close" (worked); ally was mis-classed as enemy (percentage) via the wrong `panel+0x280 & 2` flag → switched to the scene-kind test.
 
 **SHIPPED (built + deployed):**
 - **New `src/ui/battle_target_reader.{h,cpp}`** — two-hook readout (`FUN_002bfd20` marks the current-target render; nested `FUN_00329220` captures the real BtlChr), gated on the selector `+0x10f78`, deduped on target-handle change (covers initial entry). Speech: **enemy** = `"<name>, HP <pct> percent"` (percentage from real cur/max; no MP, no numbers pre-Libra); **ally** = `"<name>, HP <cur> of <max>"`. Reads memory-only, SEH-guarded, game thread, no game calls. Wired into `MenuReader::Init/Shutdown`.
@@ -1268,7 +1267,7 @@ N/S (negate Z); (4) then full A* turn-by-turn (game-thread grid).
 
 **THE WIN — turn-by-turn field directions now WORK in the prologue.** Long arc this session:
 - **Remap:** `\` = turn-by-turn route (was mis-wired to describe; the A* route had drifted onto `/` in S24 and was never actually invoked by the user). `/` now = describe. Diagnostics baked in (per-condition `IsFieldNavSafe` fail-mask, ray/floor stats, `'` self-test).
-- **Bullet DEAD-END (do not retry):** the route's walkability was built on the Bullet raycast world (`FUN_006a1a70`, world at `*(ctx+0x60)`). Runtime-proven the **Nalbina prologue builds NO Bullet world**: `FUN_006a0310` is the *sole* Bullet-world constructor and runs only inside the master physics tick `FUN_00698c80`'s per-region loop, **skipped when region count == 0**. Four ctx-capture hooks (builder `FUN_006a0310`, step `FUN_0069f070`, raycast `FUN_006a1a70`, char-ground `FUN_006a5c00`) ALL installed but NEVER captured — the prologue moves characters on a non-Bullet system. `failMask=0x40[world]` every attempt.
+- **Bullet DEAD-END (do not retry):** the route's walkability was built on the Bullet raycast world (`FUN_006a1a70`, world at the value read at ctx offset 0x60). Runtime-proven the **Nalbina prologue builds NO Bullet world**: `FUN_006a0310` is the *sole* Bullet-world constructor and runs only inside the master physics tick `FUN_00698c80`'s per-region loop, **skipped when region count == 0**. Four ctx-capture hooks (builder `FUN_006a0310`, step `FUN_0069f070`, raycast `FUN_006a1a70`, char-ground `FUN_006a5c00`) ALL installed but NEVER captured — the prologue moves characters on a non-Bullet system. `failMask=0x40[world]` every attempt.
 - **THE ORACLE — SQEX field walkmap (shipped, `src/navigation/map_query.{h,cpp}`):** the actual floor/wall mesh the field + AI NPCs walk on, loaded with every map independent of Bullet. Ground = **`FUN_003208c0`** (RVA **0x2008C0**) `bool groundAt(float x, float z, float* outY)` (arbitrary-XZ floor probe, uses cached ctx `DAT_02ec1370`). Wall/segment = **`FUN_00230b60`** (RVA **0x110B60**) `int seg(ctx0, out16, from[4], to[4], u16 mask, u32 flags)` (>=0 BLOCKED, <0 CLEAR). ctx0 = `*DAT_0209a678` (RVA 0x1F7A678), gated by `DAT_0209a670` (RVA 0x1F7A670). Both reentrant, read-only, safe for thousands of calls/route. **Confirmed live in prologue:** `hasWorld=1, ground hit=1 y=25.00`, routes drain `plan=Route legs=N`.
 - **Fix A — walk mask (0.98, RE-confirmed):** the seg "mask" is a query-CLASS enum (`==4` in `FUN_0022cc50`), NOT a bitmask. Routing now passes **mask=4, flags=0** (the WALK class) instead of the camera class 0xffff/1. Proven decisive: the PLAYER leader's own per-frame wall feelers use it (`FUN_002593a0`→`FUN_00259990(1,0,…)` slot-0=leader→…→`FUN_0032cf50`→`FUN_003d97e0(…,4)`→`FUN_00230b60(…,4,0)`). Class 4 blocks real+character-only walls, skips camera-only planes/floors/ceilings; 0xffff was *doubly* wrong (fixed the "detours around a wall that isn't there"). `'` self-test now logs walk(4) vs cam(0xffff) per cardinal as the runtime confirm.
 - **Fix B — smoothing + secondary directions:** greedy line-of-sight string-pull collapses the 1m-cell A* staircase; each smoothed leg is decomposed into **primary + secondary cardinals** ("North 16, East 2"), NEVER a lone intercardinal ("Northeast 18"). Killed the "South 0" overshoot jog.
@@ -1301,9 +1300,7 @@ one runtime confirmation pass (baked self-diagnostic), NOT yet committed.**
   0x20: planeA/B/C @0/4/8, flags @0xC type=low3bits, baseVert s16 @0x10), wall array `+0x18`
   (stride 0x90, phase-2), CSR cell→list table `+0x20` (u16[nCols*nRows+1]), primitive list `+0x28`
   (u16; <0x4000 floor-poly idx, 0x4000-0x4FFF wall, ≥0x5000 empty), originX `+0x38`, originZ
-  `+0x3C`. World→cell = `FUN_00233050` (0x113050): `col=(originX+wx)/cellSizeX`; `if(col&1)
-  gz-=cellSizeZ/2` (**integer**); `row=(gz)/cellSizeZ`; cell=`nCols*row+col`. Height = `FUN_00231890`
-  (0x111890): `vy + ((vx-x)*A + (vz-z)*C)/B`. **Map extent is free at runtime** = `nCols*cellSizeX ×
+  `0x3C`. `FUN_00233050` (RVA `0x113050`) converts world to cell: derive the column from origin-adjusted X divided by cell width, offset Z by half a cell for odd columns, derive row from adjusted Z divided by cell depth and flatten with the column count. The half-cell arithmetic is integer. `FUN_00231890` (RVA `0x111890`) obtains height from the floor plane and vertex. **Map extent is free at runtime**: columns times cell width by rows times cell depth, with minimum corner at negated X/Z origins. The 16-bit cell index hard-caps every map at
   nRows*cellSizeZ` m, min-corner `(-originX,-originZ)`; the 16-bit cell index hard-caps every map at
   **≤32767 cells** (a few hundred m/side). NO callable engine A* (AI = reactive steering +
   waypoint-follower `FUN_00335180`), so we keep our own A*.
@@ -1320,7 +1317,7 @@ one runtime confirmation pass (baked self-diagnostic), NOT yet committed.**
   zero-raycast overlay read; the only rays are A* edge wall tests + string-pull validation (bounded
   by ROUTE size, not map size). Full turn-by-turn at ANY distance — no approximate heading.
 
-- **Bug 3 (routes through walls) — FIXED.** `SegmentTraversable(a,b,step=1m,...)` samples every 1 m
+- **Bug 3 (routes through walls) — FIXED.** SegmentTraversable with one-meter steps and the documented remaining arguments samples every 1 m
   requiring floor-continuity (GroundAt) + `|ΔfloorY|≤kMaxStep` + per-substep `SegmentClear(mask=4)`
   at the local floor height (shrinks the SegmentHit Y-flatten to ~1 m). Used in the string-pull in
   place of the single long ray, so a detour is only collapsed when the straight span is densely
@@ -1367,7 +1364,7 @@ S34 overlay giving geometrically-correct WORLD-absolute routes, the tester held 
 - **Facing bug root cause (0.92):** `comp+0x100` (was read as a "forward row") is NOT a forward
   vector — it's an internal point-vector lane on the persistent char component, so `atan2` froze at
   ~129deg. **Live facing = `comp+0x15C`** (current heading, rad); alts `comp+0x160` (target/cached,
-  = actor-pool +0x160) and `comp+0xAC` (byte brad, deg=×1.40625). `comp = *(sceneObj+0x30)`. 0.85.
+  = actor-pool +0x160) and `comp+0xAC` (byte brad, deg=×1.40625). comp set to the value read at sceneObj offset 0x30. 0.85.
 - **Movement is camera/facing-relative: CONFIRMED (0.9)** — the leader seeks a target set upstream
   from `stick+cameraYaw` (driver `FUN_0032aec0`; camera = behind-cam `PPhysicsCharacterCamera`,
   update 0x574260). So absolute cardinals can't be followed without a facing frame.
@@ -1402,7 +1399,7 @@ look-camera on a separate stick that does NOT trail or turn the character; movem
 (decompile ~0.9 + the runtime south-while-north). So "up on the stick" = camera-forward, and facing is
 the WRONG reference (diverges whenever the camera is rotated). Switched the relative frame from facing
 to the **camera yaw**. Camera-yaw source = **static community globals** `DAT_020955e0` (pos, RVA
-0x1F755E0) + `DAT_020955f0` (look-at, RVA 0x1F755F0), Vector3f each; `camYaw = atan2(fwdX,-fwdZ)`,
+0x1F755E0) + `DAT_020955f0` (look-at, RVA 0x1F755F0), Vector3f each; camYaw set to the result of atan2 with arguments fwdX, the negative of fwdZ,
 fwd = look-at − pos. **These are the same globals `feedback_validate_community_rvas` grep-flagged
 "absent" — but that is a FALSE NEGATIVE** (register-written struct fields have no literal DAT_ xref;
 XIIHook + ffgriever freecam read them). Now `player_state::ReadCameraYaw`/`ReadCameraVectors`; route +
@@ -1522,7 +1519,7 @@ PRE-SHIP CHECK empirically instead of by guess.
 
 - **Item 1 — `p` (VK_P) = turn-by-turn route to the locked/selected battle target.** `battle_target_reader`
   now resolves the target's world position in the same actor-pool pass it already used for name/faction
-  (`*(actor+0x698)==bc` → `sceneObj=*(actor+0x10)` → `PlayerState::ReadSceneObjectPos` `sceneObj+0xB8`), and
+  (the equality test between the value read at actor offset 0x698 and bc → sceneObj set to the value read at actor offset 0x10 → `PlayerState::ReadSceneObjectPos` `sceneObj+0xB8`), and
   keeps a mutex-guarded **cache** (`pos`+`label`+`handle`+`tickMs`) refreshed on EVERY flagged-target render
   (not the announce-dedup). New `BattleTargetReader::GetLockedTarget(pos,label,maxAgeMs)` returns it only when
   the capture is younger than 300 ms (⇒ selection/lock still live) — no cross-thread game-pointer deref on the
@@ -1579,7 +1576,7 @@ Two Session-38 runtime bugs, diagnosed from the live log + already-documented RE
   `FLAG_TALK|FLAG_ACTION|gimmick` scanner filter (category-0 triggers with null `+0xB8`, or not scene
   objects); they live in the per-map exit array behind `getmapjumpposbyindex` (`FUN_00264b90`).
   **New `MapQuery::EnumerateExits`** reads that array per handle-table container
-  (`exitBase = containerBase + *(u32)(containerBase+0x54) + reloc`, `reloc=*(u32)@0x1E63530`; count at
+  (the container-relative exit table from the 32-bit offset at 0x54 plus relocation, relocation stored at RVA 0x1E63530; count at
   `[0]`; `x/y/z/angle` at word `[i*8+1..4]`, 0x20 stride) behind a **strict sanity gate** (count 1..64,
   finite, non-zero, ≤2000 m). `entity_list::ScanExitsLocked` appends each as a **fixed-position**
   `Category::Exit` entity (`sceneObj=nullptr`, synthetic stable `nameIdx`, label "Exit");
@@ -1601,7 +1598,7 @@ Also fixed `Docs/Controls.md` (already done S38) and reconciled `plan.md` exits 
 
 **KEYWORDS:** p works once No target frozen cache event-driven nameplate FUN_002bfd20 not per-frame live-gate
 DAT_0209be80 OFF_GATE 0x10F78 OFF_TARGETID 0x9FD8 GetLockedTarget re-resolve bc NameForBtlChr exits 0
-EnumerateExits missing dereference mapData=*(u64*)(containerBase+0) TBL_GUARD_OFF slot 0 FUN_00264b90
+EnumerateExits missing mapData pointer dereference; TBL_GUARD_OFF; container slot 0; FUN_00264B90.
 FUN_0020e600 reloc ~0 tag>2 tableOff +0x54 dest +0x84 stride 0x20 named-object widening ResolveObjectName
 nameIdx +0xf8 fieldsign categories 1-4 OnFieldFrame per-area exit dump logRaw auto-diagnostic
 
@@ -1611,16 +1608,15 @@ decompile re-traces):
 - **`p` routed ONCE then "No target" (FIXED).** Log proof: `GetLockedTarget` succeeded only while cache
   age <1000 ms, then `tickMs` stayed FROZEN between target changes → the nameplate render that refreshes
   the cache is **event-driven (redraw on state change), not per-frame**, so any age window ages out. **Fix:**
-  gate `p` on the **LIVE** `DAT_0209be80` selection state read at press time — `gate=PtrAt(P,0x10F78)!=null`,
-  `liveHandle=*(u32)(P+0x9FD8)` (same reads `HookedNameplate` does; SEH-guarded on the input thread, like
+  gate `p` on the **LIVE** `DAT_0209be80` selection state read at press time — gate set to the inequality test between the result of PtrAt with arguments P, 0x10F78 and null,
+  liveHandle set to the unsigned 32-bit value read at P offset 0x9FD8 (same reads `HookedNameplate` does; SEH-guarded on the input thread, like
   `\`/entity_list). Cache now stores the target `bc` pointer; `p` requires `gate && liveHandle==cachedHandle
   && bc`, then **re-resolves a FRESH position from `bc`** via `NameForBtlChr` (handles a moving target),
   falling back to cached pos. Removed the `maxAgeMs` param. `[TARGET] GetLockedTarget: gate=.. liveHandle=..
   match=..` logs each press. (Also directly answers the PRE-SHIP CHECK: gate set during Lock-On?)
 - **Exits STILL 0 (FIXED).** `EnumerateExits` was missing one dereference. `FUN_00264b90` reads container
-  **slot 0** and dereferences it first: `mapData = *(u64*)(containerBase+0)` (`TBL_GUARD_OFF`); precondition
-  `*(u16)(mapData)>2`; jump table off at `mapData+0x54` (dest `+0x84`); `exitBase = mapData + tableOff +
-  reloc` (reloc `_DAT_01f83530`@0x1E63530 ≈0); `count=*(u32)exitBase`; x/y/z/angle at word `[i*8+1..4]`
+  **slot 0** and dereferences it first: mapData set to the unsigned 64-bit value read at the sum of containerBase and 0 (`TBL_GUARD_OFF`); precondition
+  the 16-bit format tag must exceed 2; jump-table offset is at mapData `0x54`, destination table at `0x84`. Add mapData, table offset and relocation (`DAT_01F83530`, RVA `0x1E63530`, approximately zero in the recorded evidence) for the exit-table base. Its first unsigned 32-bit field is count; each record has X/Y/Z/angle at words 1–4 after the header, with `0x20` stride.
   (0x20 stride). My code used `containerBase` directly + iterated all 5 → garbage → 0 exits everywhere.
   Now slot-0 + deref + tag/tableOff guards, kept the sanity gate.
 - **Only enemies to navigate to (FIXED).** The scanner already sees a superset of the game's interaction
@@ -1671,8 +1667,7 @@ Exits now speak the **destination area name** (e.g. "Nalbina Dungeons") instead 
 game's own "▲ To <area>" path (`FUN_003f9720` sign renderer → `FUN_00377870`):
 - **Dest area id** lives in a THIRD per-map table at **`mapData+0x8c`** (`FUN_00264870`), separate from the
   jump `+0x54` and dest-pos `+0x84` tables. It's indexed NOT by the exit index but by the **jump record's
-  `+0x1d` byte** (`FUN_002648f0`): `destIdx = *(u8)(exitBase+4+i*0x20+0x1d)`; `destRec = destBase+4+
-  destIdx*0x10`; **`areaId = *(u16)(destRec+0x0A)` = word[5]** (raw; `0xffff` = no name) (`FUN_00264920`).
+  `0x1D` byte (`FUN_002648F0`) selects the destination record: skip its four-byte header and use `0x10` stride. The unsigned 16-bit area ID is at destination-record `0x0A` (word 5); `0xFFFF` means no name. Reference: `FUN_00264920`.
   (`getmapdestposbyindex`/+0x84 gives the dest ARRIVAL POSITION, NOT an id — the community label was wrong.)
 - **Name**: reuse the game's planmapname area accessor **`FUN_00377870(areaId)`** (RVA 0x257870; the same
   getter family as `FUN_003778b0`, the current-area name the mod already calls) → codec ptr → `GameText::
@@ -1734,7 +1729,7 @@ Four items, all from tester follow-ups after the Nalbina fortress test.
 - **(A) Confirmed the mod is strictly READ-ONLY on input + game memory** (tester's speed jump made them ask).
   Audit: NO `SendInput`/`keybd_event`/`mouse_event`/`PostMessage(WM_KEY…)`, NO `WriteProcessMemory`, NO
   mem-write helper anywhere in the repo; the DirectInput hook passes the buffer to the tracker as
-  `const unsigned char*` and never mutates it; the only `VirtualProtect` is the one-time vtable patch that
+  a pointer to constant unsigned bytes and never mutates it; the only `VirtualProtect` is the one-time vtable patch that
   installs the read-only `GetDeviceState` hook; all game calls are pure getters. Documented in `debug.md`
   (Solved) + a hard guardrail in the mod's `CLAUDE.md` (any feature that *drives* the game needs explicit
   permission — it's a category change).
@@ -1761,7 +1756,7 @@ Four items, all from tester follow-ups after the Nalbina fortress test.
   base = global ptr at `0x2098E10`.
 - **ROOT CAUSE of "nothing detected in the fortress":** the live mod log shows `[NAV-DIAG]
   map-exits(+0x70): count=0` — **`blob+0x70` is empty at RUNTIME too**, not just on disk. Source accessor
-  `FUN_00264ae0` reads `blob+0x70` (blob=`*(u64*)0x2098E10`, gate `DAT_02098e20 & 1`); getters
+  `FUN_00264ae0` reads `blob+0x70` (blob=the unsigned 64-bit value read at 0x2098E10, gate `DAT_02098e20 & 1`); getters
   `FUN_00264ac0`/`FUN_002649b0`(story-gate `record+0x1c` vs chapter `FUN_00377860`)/`FUN_002648f0`; renderer
   `FUN_003c34e0` (record floats X@+0/Z@+8/enable@+0xc, story@+0x1c, destIdx@+0x1d). **So Session 43's
   "`+0x70` = field-sign exits" (0.9 conf) is almost certainly WRONG — `blob+0x70` is empty everywhere, so the
@@ -1813,7 +1808,7 @@ every finding came from the decompile plus the existing log.
   confirmed in its sign renderer `FUN_003f9720`: `rec+0x1d` -> `FUN_00264920(destIdx,buf)` -> `buf+4`
   s16 areaId -> `FUN_00377870` -> planmapname. Signs are matched to jump points within 3 m XZ.
 - **(4) "Obtained \<item\>" SOLVED** (the priority). Proc **`FUN_0035e070`** (RVA `0x23E070`), gate
-  `*(int*)param_2 == 1`, composed text at **`widget+0xC8`** (cap `0x4A0`) — `FUN_002b4090`
+  the equality test between the signed 32-bit value read at param_2 and 1, composed text at **`widget+0xC8`** (cap `0x4A0`) — `FUN_002b4090`
   (codec-sprintf) fills it from a template of three `0f 31 80 80 80` slots separated by `0x02`
   (item/item/gil, truncated in-place for 1-2 entries; verified first-hand). Widget 0x6e8 B from
   `FUN_0035df40`, handle `_DAT_022ca430`; reached from BOTH `FUN_0050faf0` (treasure) and
@@ -1865,7 +1860,7 @@ game cleanly before reading the log.
 - **(9) World MAP screen RE KEPT, not discarded** (user call). The e5f0 pair was removed as a
   *dialogue* read-point, but the RE is what a **"speak the map/area"** feature wants — recorded in
   `GameArchitecture.md` under *"World MAP screen (`page+0x138` = map id)"*: page proc `FUN_002baf80`
-  (RVA `0x19AF80`), **map id = `*(s16)(page+0x138)`** (set at case 1 from `msg[2]`, consumed at case
+  (RVA `0x19AF80`), **map id = the signed 16-bit value read at page offset 0x138** (set at case 1 from `msg[2]`, consumed at case
   0xE — passed unmodified to the resolver, so page and resolver share an id space), resolver
   `FUN_003c02b0(mapId, out)` (RVA `0x2A02B0`) with `out+0` id echo / `out+2` attr / **`out+8` codec
   name ptr** (NULL when `entry+4 == -1`) / `out+0x10` flags bit15 = no-text; map DB
@@ -2093,7 +2088,7 @@ Five parallel decompile research passes + one follow-up. Raw reports archived as
 1. **FFXII composes its OWN localized combat sentences, and keeps its own scrollable battle log.**
    `battle_message.bin` = table `DAT_02ebf018` (RVA `0x2D9F018`), format strings at `hdr+0x14`, args
    bound by `FUN_005369c0` → codec-sprintf `FUN_00536410` → route `FUN_0035b990`. The game's log is a
-   linked list at `*(u64*)(P + 0x9FF8) + 0x4098` (0x198-byte nodes, newest at TAIL, text at `node+0x00`).
+   linked list at the sum of the unsigned 64-bit value read at P offset 0x9FF8 and 0x4098 (0x198-byte nodes, newest at TAIL, text at `node+0x00`).
    Finished string hookable at **`FUN_0028e110` (RVA `0x16E110`)**, arg0. Conf 0.93-0.97.
    ⇒ **STRIKES** `project_combat_log_design.md`'s "no textual combat strings exist in the game" and the
    whole 12-locale synthesized-template phrasebook built on it. The old grep failed because the text is
@@ -2101,12 +2096,12 @@ Five parallel decompile research passes + one follow-up. Raw reports archived as
    aggregation dropped with it.
 2. **The committed target is on the ACTOR, not the HUD** — the cause of the `;`/`p` bug. `P+0x9FD8` is
    written ONLY by two *browse* UIs (`FUN_0027b880` menu highlight, `FUN_003c9420` free cursor).
-   Committed: queued `actor+0xBB8` (gate `*(u64*)actor & 0x4000`), active `actor+0x710` (gate
+   Committed: queued `actor+0xBB8` (gate the bitwise intersection of the unsigned 64-bit value read at actor and 0x4000), active `actor+0x710` (gate
    `actor+0x714 != 0xFFFF`). Commit hook **`FUN_00311cf0` (RVA `0x1F1CF0`)**, player-only — gambits/AI
    bypass it. Must **post-verify** after calling the original (it no-ops on Stop/Sleep/Confuse).
    Conf 0.98-0.99.
 3. **`4`/`5`/`6` silence = a missing dereference, NOT the input path.** `party_status.cpp:58` treats
-   `DAT_02ebf190` (RVA `0x2D9F190`) as the struct; it is a POINTER (`= FUN_002ef640() + 0x4e68c`, magic
+   `DAT_02ebf190` (RVA `0x2D9F190`) as the struct; it is a POINTER (the allocation returned by FUN_002EF640 plus offset 0x4E68C, magic
    `0x5071901` at `+0x00`). Three independent write sites, conf 0.99. `[PARTY]` also isn't in the
    logger's flush list, which destroyed the evidence. **`Controls.md`'s "g_extraDown array growth is the
    sharpest lead" is STRUCK** — the input path is correct end to end. Same class as the S40 `mapData`
@@ -2257,7 +2252,7 @@ emitter only; each family has its own emitter with its own gate (all three read 
 
 | emitter | abs / RVA | ids | gate |
 |---|---|---|---|
-| `FUN_004697c0` | `0x4697C0` / `0x3497C0` | `0x05`-`0x07` cancel/interrupt/out-of-range | `if (FUN_002f8e90(param_1) != 1) return;` = **PARTY ONLY** |
+| `FUN_004697c0` | `0x4697C0` / `0x3497C0` | `0x05`-`0x07` cancel/interrupt/out-of-range | the early return unless FUN_002F8E90 classifies param_1 as result 1 = **PARTY ONLY** |
 | `FUN_00469a50` | `0x469A50` / `0x349A50` | `0x08`, `0x0A` target-too-far | **no gate** — anyone |
 | `FUN_00469af0` | `0x469AF0` / `0x349AF0` | `0x0D`-`0x0F` announce | `(FUN_002f8e90() & 0x0A)` = guest \| foe |
 
@@ -2370,7 +2365,7 @@ a probe. Every sub-0.98 claim in the S48 document was re-mined.
 3. **Tick filter is `actionId == 0xFFFF`, not `attacker == 0`** — `FUN_00310db0` makes two real
    calls with `attacker == 0`. 0.99.
 4. **Leader: `DAT_0209a1f0[3]` REFUTED; probe P-E CANCELLED.** That array is 4 × `sceneObj*` in
-   roster order. Real getter `*(u8*)(W + 0x5AA4)` → BtlChr → pool scan (`FUN_00327150`, read
+   roster order. Real getter the unsigned 8-bit value read at W offset 0x5AA4 → BtlChr → pool scan (`FUN_00327150`, read
    firsthand). Strictly better than the shipped `bc[5]==0` test, which matches every roster member.
 5. **Ability name is `row+0x34`, not `row+0x00`** — the latter is a description id, and `Attack`
    plus every `Reserve` row share `4000` there. Verified against `action_data.bin`. 0.99.
@@ -2379,7 +2374,7 @@ a probe. Every sub-0.98 claim in the S48 document was re-mined.
 7. **Aggression reads are wrong by a dereference** — `actor+0x6A0` is a POINTER. *Same bug class as
    the `4`/`5`/`6` bug this document was written to fix.* Does not ship.
 8. **In-battle test**: `actor+0xEA4` is "who has an action aimed at me", not hostility (an
-   out-of-combat Cure sets it). Use `*(u32*)(actor+4) & 0x100000` (`FUN_002fead0`).
+   out-of-combat Cure sets it). Use the bitwise intersection of the unsigned 32-bit value read at the sum of actor and 4 and 0x100000 (`FUN_002fead0`).
 9. **`FUN_00313b30` fires ~2× per ACTION**, not per battle.
 10. **Game over: use `FUN_0035c8a0`** — no caller ever passes `0x17` to `FUN_0035c7b0`.
 11. **`FUN_00312280` passes none of EXP/LP/gil/loot** — gil → `FUN_00469e80`, loot →
@@ -2436,15 +2431,15 @@ open: whether any shipped map authors arg 3 — a frequency question `probe_comb
 **G2 — PASSED, and it cancelled a probe.** Dwell passthrough traced end to end:
 `FUN_0028e110` → `FUN_002bdb20(dwellClass,&A,&B)` gives `A = DAT_0209e610[dwellClass-1]`
 (the `{12,15,20,25,30}` table) → passed as `R9D` to `FUN_002bdb00` → shuffled into `FUN_002be8d0`'s
-5th stack arg → `MOVZX EAX, word ptr [RSP+0x70]; MOV word ptr [RBX+0x184],AX`. **`node+0x184` is
+5th stack arg → the zero-extending 16-bit load from stack offset 0x70 and store to object offset 0x184. **`node+0x184` is
 the per-style dwell, not the 150-frame cap. P-DWELL CANCELLED (0.98).** Also literally confirmed
-`mgr = *(u64*)(P + 0x8FA0 + 0x1058)` (`MOV RCX,[RCX+0x1058]`) and §4.5's free-list → steal-oldest →
+mgr set to the unsigned 64-bit value read at the sum of the sum of P and 0x8FA0 and 0x1058 (the pointer load from context offset 0x1058 into RCX) and §4.5's free-list → steal-oldest →
 **drop** structure, `memset(node,0,0x198)`, `FUN_00254f30(node,text,0x180)`.
 
 **G3 — INCONCLUSIVE; my script was at fault. Re-run DEFERRED by decision.** It printed `sel 0x20+i`
 labels that were an *assumption, not measured data*, and the run disproved the assumption: 34
 unique targets cannot cover selectors `0x20`–`0x70` one-to-one. It is MSVC's two-level sparse
-switch (`movzx eax, byte [BYTETAB+reg]` → `jmp [JMPTAB+rax*8]`), so index `i` is the i-th *unique
+switch (the zero-extending byte-table load into EAX → `jmp [JMPTAB+rax*8]`), so index `i` is the i-th *unique
 target*. `dump_combat_unknowns.java` G3 has been rewritten to dump the setup instructions plus
 `BYTETAB`.
 
@@ -2558,15 +2553,13 @@ To be implemented **alongside combat messaging**. The letter is *not* part of th
 appended by `FUN_00536410:85-95` from the arg slot's `+1` byte, whose source is
 `FUN_00263a10(sceneObj)`:
 
-```c
-if (*(i16*)(so + 0x102) < 0) return *(u16*)(so + 0x100);   return 0;
-```
+`FUN_00263A10` returns the unsigned 16-bit field at scene-object offset `0x100` only when the signed 16-bit field at `0x102` is negative; otherwise it returns zero. This is the instance-letter source discussed in the Session 49 addendum.
 
 ⇒ the mod reads it with two loads off a sceneObj it already holds. Neat cross-check:
 `sceneObj+0x102` is the **same field `entity_list.cpp` already uses as the npcdic name key**, so
 that field's sign bit is the "has an instance letter" flag. Still open: the value→letter mapping
 (`FUN_002b58f0` indexes `value - 1` into a locale table at `reloc(cfg+0x14)`/`+0x18`,
-`cfg = FUN_0039c4a0(0)`), so `probe_combat_target.js` now logs the raw `inst` value to pin it
+cfg set to the result of FUN_0039c4a0 with arguments 0), so `probe_combat_target.js` now logs the raw `inst` value to pin it
 empirically. ⚠️ `FUN_005369c0:87` calls `FUN_00263a10()` with the arg dropped by Ghidra — the guard
 above it tests `actor+0x10`, so it is near-certainly the sceneObj, but confirm before shipping.
 
@@ -2695,8 +2688,8 @@ The probe now accumulates traits **keyed by creature name** across a whole sessi
 up a neutral opportunistically during ordinary play; no dedicated expedition is required.
 
 **Offline progress on the aggression axis while Phase 3 waits:**
-- `aiData` is at `*(u64*)(actor + 0x6A0)` — a **POINTER**. `flags = *(u32*)aiData`,
-  `radius = *(f32*)(aiData + 4)`. (F21; the doc's `*(u32*)(actor+0x6A0)` / `+0x6A4` were wrong.)
+- `aiData` is at the unsigned 64-bit value read at actor offset 0x6A0 — a **POINTER**. flags set to the unsigned 32-bit value read at aiData,
+  radius set to the float value read at the sum of aiData and 4. (F21; the doc's the unsigned 32-bit value read at actor offset 0x6A0 / `+0x6A4` were wrong.)
 - **`aiData & 0x20` = "never engages" is CONFIRMED at 0.98** — `FUN_002396b0` sets exactly that bit
   when the authored side is 4, and `FUN_00308040` returns false on it immediately. Two independent
   sites.

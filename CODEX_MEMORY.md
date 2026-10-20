@@ -6,6 +6,12 @@ Ownership: User custom implementation.
 
 This is the source entry for that workspace. Read the linked memory once, then only task-relevant topics. Add durable source-specific facts below with a date and evidence; the imported Claude notes are preserved, not revalidated runtime results.
 
+## 2026-10-20 current feature and architecture documentation
+
+- [Complete feature/design/status index](Docs/FeatureIndex.md): 42 existing feature scopes plus ten open/newer-guidance designs, linked to logical subsystem records. [Mod architecture and actual thread/lifecycle flow](Docs/runtime/Architecture.md); [relevant game systems and native hook contracts](Docs/runtime/GameSystems.md). Use these current entries before historical session plans.
+- [Source coverage and remaining comment work](Docs/coverage/README.md): all 257 tracked source files mapped, all 126 production CMake inputs accounted for, source hashes unchanged. Luna produced the mechanical inventory; Sol reviewed it and authored the behavioral explanations. No build/deploy/runtime work. Source comments still need the listed corrections under the user's source-edit hold; deep correctness/performance and source-free history are not certified.
+- [Acceptance evidence and short future test procedure](Docs/runtime/DiagnosticsAndRelease.md). Existing feature behavior, offline evidence and gameplay confirmation are separate. Refactor/fixes remain unimplemented in the user's order below. Localization/Auto-language, HRTF/independent global switches, comprehensive buffers/Autodetail and other newer baseline gaps are explicitly recorded; documentation is not implementation.
+
 ## 2026-10-04 core review and description plan
 
 - Core text/speech/logging refactor passed three native regression tests and the full DLL build. No deployment or game launch. See `Docs/debug.md` under Core review for defects, validation and limitations.
@@ -25,3 +31,5 @@ This is the source entry for that workspace. Read the linked memory once, then o
 Use [project engineering/delegation instructions](AGENTS.md#engineering-and-model-delegation) and the [shared model policy](../../../codex/MODEL_POLICY.md) for Sol-first ownership, bounded low-risk Luna implementation with a clear Sol handoff/review, and emergency-only Astra analysis after at least two distinct unsuccessful Sol approaches to a specific genuinely unfamiliar blocker. Subject matter/complexity alone never qualifies; Sol/Astra cooperation is reserved for extreme RE whose code Sol cannot understand after those attempts. Sol performs the overwhelming majority of work and owns implementation/validation. Record important discoveries and their reasoning in this memory or linked project documentation so later agents can reuse the investigation.
 
 Summarize each delegation to another model when it finishes. Give the user a concise tracking summary naming the model, assigned task, outcome, review/validation and remaining issues. Include failed, interrupted or inconclusive outcomes honestly; retain durable findings in project documentation linked from memory.
+
+Documentation standards and current cleanup: [initial designs, live feature status and game/mod architecture](../../../codex/templates/accessibility-mod/references/feature-documentation.md); [no game source in repositories or code snippets in docs](../../../codex/templates/accessibility-mod/references/repository-content.md); [2026-10-20 snippet/provenance audit and limits](../../../codex/research/repository-source-audit-2026-10-20/README.md). Keep this project’s feature register and both architecture maps linked here as they evolve; current cleanup does not certify complete feature documentation or source-free Git history.

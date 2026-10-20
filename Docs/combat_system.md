@@ -14,11 +14,11 @@
 > |---|---|---|---|
 > | §5.4, §9.1.3b | "`result+0x04 == 9` is the AI preview — filter it" | 9 is the **default** seed. Preview = `result+0x00 & 0x20`, emitted by `FUN_00308b90`, which **never calls the applier** ⇒ **no filter needed** | 0.99 |
 > | §9.1.3d Q5.1 | tick filter `attacker == 0` | filter **`actionId == 0xFFFF`**; `FUN_00310db0` makes two real calls with `attacker == 0` | 0.99 |
-> | §3.4, §11 P-E | leader = `DAT_0209a1f0[3]` | **that array is 4 sceneObj\* in roster order.** Leader = `*(u8*)(W + 0x5AA4)` (`FUN_00327150`). **P-E cancelled** | 0.99 |
+> | §3.4, §11 P-E | leader = `DAT_0209a1f0[3]` | **that array is 4 sceneObj\* in roster order.** Leader = the unsigned 8-bit value read at W offset 0x5AA4 (`FUN_00327150`). **P-E cancelled** | 0.99 |
 > | §4.2 | ability name id at `row+0x00` | that is a **description** id (`Attack` and every `Reserve` row share `4000`). Name = **`row+0x34`** → the `word.bin` pool | 0.99 |
 > | §6.2 | "foes list accepts groups 0 and 1; a Neutral is a legal attack target" | **backwards.** Emit gate is `(g & ~2) == 0` ⇒ foes = group **0 only**; Neutrals are in **neither** list | 0.96 |
-> | §6.3 | aggression `f = *(u32*)(actor+0x6A0)`, radius `+0x6A4` | **`+0x6A0` is a POINTER** — same bug class as §1.1. Use `*(u32*)(*(u64*)(actor+0x6A0))`, radius at `aiData+0x04` | 0.97 |
-> | §7.1 | in-battle = `actor+0xEA4 != 0` | that mask is "**who has an action aimed at me**", not hostility — an out-of-combat Cure sets it. Use `*(u32*)(actor+4) & 0x100000` | 0.90 |
+> | §6.3 | aggression f set to the unsigned 32-bit value read at actor offset 0x6A0, radius `+0x6A4` | **`+0x6A0` is a POINTER** — same bug class as §1.1. Use the unsigned 32-bit value read at the unsigned 64-bit value read at actor offset 0x6A0, radius at `aiData+0x04` | 0.97 |
+> | §7.1 | in-battle = `actor+0xEA4 != 0` | that mask is "**who has an action aimed at me**", not hostility — an out-of-combat Cure sets it. Use the bitwise intersection of the unsigned 32-bit value read at the sum of actor and 4 and 0x100000 | 0.90 |
 > | §7.2 | `FUN_00313b30` = battle start/end | fires **~2× per action, per combatant** | 0.96 |
 > | §7.2 | game over = `FUN_0035c7b0` | **no caller ever passes `0x17`.** Real edge fn is **`FUN_0035c8a0`** | 0.95 |
 > | §7.2 | `FUN_00312280` "gives EXP/LP/gil/loot" | **none are arguments.** gil → hook `FUN_00469e80`; loot → `FUN_003180f0`; EXP/LP → before/after diff | 0.95 |
@@ -70,13 +70,13 @@ be applied to `GameArchitecture.md` and `debug.md` when this work lands.
 
 | site | abs / RVA | evidence |
 |---|---|---|
-| `FUN_00238a80` | `0x238A80` / `0x118A80` | `DAT_02ebf190 = FUN_002ef640() + 0x4e68c;` — assigned |
-| `FUN_00233c10` | `0x233C10` / `0x113C10` | `if (DAT_02ebf190 == (int *)0x0) { … }`, then `if (*DAT_02ebf190 != 0x5071901)` |
+| `FUN_00238a80` | `0x238A80` / `0x118A80` | DAT_02ebf190 set to the sum of the result of FUN_002ef640 and 0x4e68c — assigned |
+| `FUN_00233c10` | `0x233C10` / `0x113C10` | the null-world-pointer guard, then the world-magic mismatch test against 0x5071901 |
 | `FUN_002370c0` | `0x2370C0` / `0x1170C0` | `*DAT_02ebf190 = 0x5071901;` — writes a magic through it |
 
 and the two readers use it as a value, not an address:
-`FUN_00320ab0` → `return DAT_02ebf190 + 8 + bcIdx * 0x1c8;`,
-`FUN_0031b9f0` → `return *(u8*)(DAT_02ebf190 + 0x5a7e + slot*2);`.
+`FUN_00320ab0` → the BtlChr address eight bytes into the world, using bcIdx at stride 0x1C8,
+`FUN_0031b9f0` → the party-slot byte at world offset 0x5A7E with two-byte stride.
 
 **Consequence:** every party-slot read lands at `imageBase + 0x2D9F190 + 0x5a7e`, unrelated memory ⇒
 `bcIdx >= 0x28` ⇒ `BtlChrForSlot` returns null ⇒ `SpeakSlot` logs and returns **silently**. Combined
@@ -97,13 +97,7 @@ Session-40 `mapData` missing dereference (`memory/feedback_verify_rva_arithmetic
 CSV entry `0x0030F5A0 ; SetCurrentMpAndMistChargesMax` — at **abs** `0x30F5A0` (RVA `0x1EF5A0`) the body
 is unambiguous:
 
-```c
-if (bc+0x6c < 0 || bc+0x7c < 0) mp = 0; else mp = *(i16*)(bc + 0x28);   // maxMP
-if (mp != *(i16*)(bc + 0x4c)) {                                          // curMP
-    FUN_00300ce0(bc, mp - *(i16*)(bc + 0x4c), 0x217);                    // refill MP
-    if (*(i16*)(bc + 6) < mp) FUN_00300bc0(bc, mp - *(i16*)(bc + 6), 0x217);  // refill mist
-}
-```
+The MP/mist refill routine uses the maximum MP at BtlChr offset `0x28`, except the signed status fields at `0x6C` or `0x7C` can force zero. If current MP at `0x4C` differs, it passes the delta and reason `0x217` to `FUN_00300CE0`, then fills mist through `FUN_00300BC0` when the mist field at offset 6 is lower. Reference: the native routine and CSV label discussed above.
 Sets current MP and mist charges to max — exactly what the label says. So the CSV value is an
 **absolute** address.
 
@@ -182,11 +176,7 @@ apostrophe and the fallback swallowed it.
 **The real rule, from the game's own interpreter.** `FUN_002ac5f0` case `0x29` calls **`FUN_003ffbc0`**
 (abs `0x3FFBC0` / RVA `0x2DFBC0`), which is variable-length:
 
-```
-b = the byte immediately after the selector;   n = b & 7
-n == 0  ->  2 param bytes   (a colour: FUN_0039ba00(p2 & 0x7f) -> RGBA, byte-swapped)
-n >  0  ->  1 + n param bytes  (packed 7-bit run: ((b >> 3) >> i) << 7 | (byte & 0x7f))
-```
+The battle-text selector is followed by a control byte whose low three bits give the packed-run count. Zero uses two color-parameter bytes, resolved through `FUN_0039BA00` and byte-swapped RGBA; a positive count uses one prefix byte plus that many 7-bit parameter bytes, with the prefix supplying their high bits. Reference: the selector/decoder analysis in this section.
 
 Call convention confirmed at the call site — it loads a byte through the pointer and switches on it, then
 advances the caller's cursor by the return value, so the pointer is at the **selector** and a decoder returning 3 means
@@ -245,7 +235,7 @@ it improves every string the mod already speaks.
 Three records per combatant. Getting these straight is what the rest of the document rests on.
 
 ```
-actor      stride 0xF50   pool  *(void**)(base + 0x1F6E688), count *(i32*)(base + 0x1F6E6A0)
+actor      stride 0xF50; pool pointer storage at image RVA 0x1F6E688; signed 32-bit count at RVA 0x1F6E6A0
              +0x00  u64  flag word   (bit 0x10 = live/present, bit 0x4000 = player command queued)
              +0x08  i32  the actor's OWN object handle
              +0x10  u64  sceneObj
@@ -283,20 +273,18 @@ sceneObj     +0x00 u16 slot   +0x0E u8 (low nibble = scene-kind, high bits = sta
              +0xB8 u64 transform node (world position)
 ```
 
-**BtlWork** `W = *(void**)(base + 0x2D9F190)`. Validate with the engine's own magic
-`*(u32*)(W + 0x00) == 0x5071901`. Roster lists: `W + 0x5A48`/`0x5A5A`/`0x5A6C`/**`0x5A7E`**/`0x5A90`,
+**BtlWork** W set to the pointer read at base offset 0x2D9F190. Validate with the engine's own magic
+the equality test between the unsigned 32-bit value read at W offset 0x00 and 0x5071901. Roster lists: `W + 0x5A48`/`0x5A5A`/`0x5A6C`/**`0x5A7E`**/`0x5A90`,
 each 9 × u16, stride `0x12`. List 3 (`+0x5A7E`) holds **BtlChr indices** (`>= 0x28` = empty) and is the
 unmasked master party — keep using it. Note list 1 (`+0x5A5A`) holds **charIds**, not indices; do not
 confuse them. Confidence 0.99 (§1.1 evidence).
 
 **Handle ↔ object, without calling the game.** `FUN_003588b0` is known-unreliable to call and is not
 needed. The encoder `FUN_003589b0` (abs `0x3589B0` / RVA `0x2389B0`) is:
-```
-handle = ((*(u16*)(so+0x16) & 0x7FF) << 4 | (*(u8*)(so+0x15) & 0xF)) << 16 | *(u16*)(so + 0x00)
-```
-and **`*(i32*)(actor + 0x08)` is the actor's own handle** (confidence 0.98), so handle→actor is a scan of
-the existing actor pool comparing `+0x08`. `*(u64*)(sceneObj + 0x30)` is the actor back-pointer
-(confidence 0.99, `FUN_00263e30` is literally `return *(u64*)(p+0x30);`).
+The native object handle packs the object's 16-bit identity at offset zero with generation/index fields from the 16-bit value at `0x16` (low 11 bits) and low nibble of byte `0x15`. Those fields form the upper handle half. Reference: the scene-object handle accessor described in this section; preserve its exact field widths when resolving handles.
+and **the signed 32-bit value read at actor offset 0x08 is the actor's own handle** (confidence 0.98), so handle→actor is a scan of
+the existing actor pool comparing `+0x08`. the unsigned 64-bit value read at sceneObj offset 0x30 is the actor back-pointer
+(confidence 0.99, `FUN_00263e30` is literally the pointer read at offset 0x30 of p).
 
 ---
 
@@ -304,7 +292,7 @@ the existing actor pool comparing `+0x08`. `*(u64*)(sceneObj + 0x30)` is the act
 
 ### 3.1 The bug, precisely
 
-`*(P + 0x9FD8)` (where `P = *(void**)(base + 0x1F7BE80)`) is written **only by browse handlers**, and
+the value read at P offset 0x9FD8 (where P set to the pointer read at base offset 0x1F7BE80) is written **only by browse handlers**, and
 there are **two** of them:
 
 | writer | abs / RVA | what it is |
@@ -313,7 +301,7 @@ there are **two** of them:
 | `FUN_003c9420` | `0x3C9420` / `0x2A9420` | **free-target cursor** move (a second, independent browse UI) |
 
 Both funnel `FUN_0028fe40` (RVA `0x16FE40`) → `FUN_002be1a0` (RVA `0x19E1A0`) → `FUN_002be300`
-(RVA `0x19E300`), whose body is `*(int*)(obj + 0x578) = handle`, and `0x8FA0 + 0xAC0 + 0x578 = 0x9FD8` ✓.
+(RVA `0x19E300`), whose body is the signed 32-bit value read at obj offset 0x578 set to handle, and `0x8FA0 + 0xAC0 + 0x578 = 0x9FD8` ✓.
 The complete caller set of `FUN_0028fe40` is five functions and **none of them commits anything**.
 Confidence **0.99**.
 
@@ -326,9 +314,9 @@ On the **actor**, in two stages:
 
 | stage | gate | target handle | action id |
 |---|---|---|---|
-| **queued** (confirmed, waiting for ATB) | `*(u64*)actor & 0x4000` | `*(i32*)(actor + 0xBB8)` | `*(i16*)(actor + 0xBA0)` |
-| **active** (charging → executing) | `*(u16*)(actor+0x714) != 0xFFFF` and `*(u8*)(actor+0x6B4) != 0` | `*(i32*)(actor + 0x710)` | `*(u16*)(actor + 0x714)` |
-| last finished | — | `*(i32*)(actor + 0x740)` | `*(i16*)(actor + 0x744)` |
+| **queued** (confirmed, waiting for ATB) | the bitwise intersection of the unsigned 64-bit value read at actor and 0x4000 | the signed 32-bit value read at actor offset 0xBB8 | the signed 16-bit value read at actor offset 0xBA0 |
+| **active** (charging → executing) | the inequality test between the unsigned 16-bit value read at actor offset 0x714 and 0xFFFF and the inequality test between the unsigned 8-bit value read at actor offset 0x6B4 and 0 | the signed 32-bit value read at actor offset 0x710 | the unsigned 16-bit value read at actor offset 0x714 |
+| last finished | — | the signed 32-bit value read at actor offset 0x740 | the signed 16-bit value read at actor offset 0x744 |
 
 Confidence **0.98**, resting on a closed producer→consumer→clear triangle:
 `FUN_00311cf0` writes `0xBA0`/`0xBB8`/bit `0x4000` → `FUN_00305ab0` (RVA `0x1E5AB0`) reads exactly those
@@ -352,23 +340,15 @@ So it fires once per player confirm and never for AI. Confidence **0.98**.
 **Must post-verify after calling the original.** `FUN_00311cf0` silently no-ops when the actor is
 Stop/Sleep/Confuse-class (`(statusB|statusA) & 0x8800203B`) and returns `0xFFFFFFFE` when KO'd. Reading
 the queue back is the only way to know the confirm took:
-```
-if ((*(u64*)actor & 0x4000) && *(i16*)(actor+0xBA0) == cmdId)
-    handle = *(i32*)(actor + 0xBB8);      // never 0 — self-target substitutes the actor's own handle
-```
+After commit, confirm the actor's queued flag `0x4000` and matching command ID at `0xBA0` before accepting the committed handle at `0xBB8`. The committed handle is nonzero because self-targeting substitutes the actor's own handle. Reference: the commit hook and native queue writer described here.
 
 ### 3.4 What `;` should do
 
-```
-1. committed = CommittedTarget(leaderActor)        // active (0x710) first, else queued (0xBB8)
-   -> speak name + HP  (+ "queued" when not yet acting)
-2. else                                            // browsed, or out of battle
-   -> SILENT. Speak nothing at all; log the reason.
-```
+The committed-target readout resolves the leader's actual active/queued commitment, speaks its name and HP and adds the queued qualifier when appropriate. With no commitment it remains silent and logs the reason; browsing a cursor alone is insufficient. Reference: `CommittedTarget` and the corrected active-action validity checks later in this document.
 This removes the failure mode outright: hovering an ally never touches `0x710`/`0xBB8`.
 
 > **REVISED at release 0.1 (user instruction).** The original steps 2 and 3 — *"else speak the
-> browse cursor `*(P + 0x9FD8)` labelled as browsing"* and *"else `No target`"* — are **STRUCK for
+> browse cursor the value read at P offset 0x9FD8 labelled as browsing"* and *"else `No target`"* — are **STRUCK for
 > the `;` key**.
 >
 > `;` answers exactly one question: **what is the active combat target?** So:
@@ -388,7 +368,7 @@ This removes the failure mode outright: hovering an ally never touches `0x710`/`
 
 **Which actor is "me":** ⛔ **BOTH options here are superseded (S49, 0.99).**
 
-~~reuse the mod's existing, proven test — scan the actor pool for `*(u8*)(*(void**)(actor+0x698) + 5) == 0`~~
+~~reuse the mod's existing, proven test — scan the actor pool for the equality test between the unsigned 8-bit value read at the sum of the pointer read at actor offset 0x698 and 5 and 0~~
 — that matches **every** player-roster character, not the leader.
 
 ~~The direct global `DAT_0209a1f0[3]` (RVA `0x1F7A1F0`) is a candidate but only 0.93 — HYPOTHESIS, probe P-E.~~
@@ -397,11 +377,7 @@ This removes the failure mode outright: hovering an ally never touches `0x710`/`
 as different things. **Probe P-E is cancelled.**
 
 **Use the leader getter — `FUN_00327150` (RVA `0x207150`), read firsthand, reimplemented as pure reads:**
-```c
-u8 id = *(u8*)(W + 0x5AA4);   if (id > 0x27) -> no leader
-BtlChr* chr = (u8*)W + 8 + id * 0x1C8;
-for (i = 0; i < actorCount; i++) if (*(void**)(actor_i + 0x698) == chr) return actor_i;
-```
+`FUN_00327150` (RVA `0x207150`) reads the leader index at world offset `0x5AA4`, rejects indices above `0x27`, and identifies the BtlChr record using header size 8 and record stride `0x1C8`. It matches that record against the actor pool's BtlChr pointer at actor offset `0x698`. The menu writer below proves the index's leader meaning.
 `W+0x5AA4` is proven the leader by the party menu's own "make leader" action
 (`FUN_0029be50:232` → `FUN_0035baa0` → `FUN_00327850:8`), auto-promotion on leader death
 (`FUN_00304180:34-60`), re-pick on reorder (`FUN_0034d4e0`), and control-focus sync (`FUN_003220e0`).
@@ -504,14 +480,9 @@ are complementary, not alternatives.
 
 ### 4.2 The action currently executing
 
-**`*(u16*)(actor + 0x714)`** is the executing action id (valid `< 0x21F`), `+0x744` the previous one.
+**the unsigned 16-bit value read at actor offset 0x714** is the executing action id (valid `< 0x21F`), `+0x744` the previous one.
 Cross-confirmed by two independent research passes (§3.2). Ability row:
-```
-hdr = *(u64*)DAT_02ebf138                    // NOTE: a POINTER; count +0x04, stride +0x08 (0x3C)
-row = FUN_0020e600(*(u32*)(hdr + 0x0c)) + actionId * *(u16*)(hdr + 0x08)
-row + 0x34 u16 = NAME index -> the DAT_02ebf170 pool     // <-- the name
-row + 0x00     = description id (bank 4)   row + 0x2E = description id (bank 10)
-```
+The action table storage `DAT_02EBF138` contains a pointer to a header with count at `0x04`, stride at `0x08` (normally `0x3C`) and relocated row-data address at `0x0C`. Select the action-ID row using that stride. Name index `0x34` resolves through `DAT_02EBF170`; description IDs at offsets zero and `0x2E` belong to banks 4 and 10 respectively. Reference: `FUN_0020E600` and the action-name resolver discussed here.
 
 > ⛔ **STRUCK (S49, 0.99): `row+0x00` is NOT the name.** It is a `FUN_002f9860` id in the 4000 band
 > (`help_action.bin`, a one-line description) — and **`Attack` and all 30+ `Reserve` rows share
@@ -560,15 +531,7 @@ one of the 28 `FUN_002f9860` banks at all. It is **its own table with its own st
 binder `FUN_00236c30` (RVA `0x116C30`) from `DAT_0208e680 + 0x0C` (RVA `0x1F6E680`).
 Mechanism 0.97; that it is literally `battle_message.bin` 0.93.
 
-```
-hdr + 0x04   u32  message count
-hdr + 0x08   u32  record stride
-hdr + 0x0C   u32  -> message-definition records
-hdr + 0x14   u32  -> the message FORMAT-STRING pool, indexed directly by message id
-
-fmt = FUN_0020e600( *(u32*)( FUN_0020e600( *(u32*)( FUN_0020e600(*(u32*)(hdr+0x14)) + 4 ) )
-                             + 4 + msgId*4 ) )
-```
+The message header stores unsigned 32-bit count at `0x04`, record stride at `0x08`, relocated definition-record data at `0x0C` and relocated format-string pool at `0x14`. To resolve a format string, relocate the pool offset, read and relocate its offset at `0x04`, then read and relocate the message-ID entry after the next four-byte header using four-byte stride. Reference: `FUN_0020E600`, `FUN_002F9860` and the battle-message consumer described in this section.
 Same `hdr+0x14` shape as `FUN_002f9860`, i.e. effectively a **29th, battle-only bank**.
 
 Message-definition record: bytes `+0x00`, `+0x01`, `+0x02`, **`+0x05`** = the four **arg-type codes**
@@ -589,8 +552,8 @@ dedup-eligible.
 `FUN_002bed30` (abs `0x2BED30` / RVA `0x19ED30`).
 
 ```
-P      = *(u64*)(base + 0x1F7BE80)          // battle HUD context (canonical)
-mgr    = *(u64*)(P + 0x9FF8)                // == P + 0x8FA0 + 0x1058   CONFIRMED 0.99
+P      battle HUD context pointer stored at image RVA 0x1F7BE80 (canonical)
+mgr    manager pointer at P offset 0x9FF8, equivalent to nested offsets 0x8FA0 and 0x1058 (CONFIRMED 0.99)
     mgr + 0x00D8   40 message nodes, INLINE (not heap), stride 0x198
     mgr + 0x4098   list head: PENDING   (queued, not yet on screen)
     mgr + 0x40A0   list head: DISPLAYED (currently on screen — at most 2)
@@ -606,7 +569,7 @@ node:
 
 **Capacity = 40 nodes**, and the arithmetic self-validates: `40 × 0x198 = 0x3FC0`, and
 `0xD8 + 0x3FC0 = 0x4098` — exactly where the list heads begin. The initialiser's own
-`memset(mgr + 0xD8, 0, 0x3FC0)` and `while (i < 0x28)` loop agree. Confidence 0.99.
+`memset(mgr + 0xD8, 0, 0x3FC0)` and iteration while i is below 0x28 loop agree. Confidence 0.99.
 
 **Recycling** (`FUN_002be8d0`, abs `0x2BE8D0` / RVA `0x19E8D0`): pop from FREE → else steal the
 **oldest PENDING** node (`FUN_002bf480`, RVA `0x19F480`) → else **drop the message entirely**. A node
@@ -630,7 +593,7 @@ same toast widget the Session-45 "You obtain a Potion" reader already uses. Clea
 - **low 5 bits = dwell class** → `FUN_005369c0` packs it into `+0x1F` → `FUN_0035b990` →
   `FUN_0028e110` arg1 → `FUN_002bdb20` → `DAT_0209E610[style-1]`, built by `FUN_002bda90` as
   rate × **{12, 15, 20, 25, 30}** frames.
-- **bit `0x20` = bypass the 24-unit camera-distance cull** (`FUN_00469570`: `if (0x7f < rec[3]) return 1;`).
+- **bit `0x20` = bypass the 24-unit camera-distance cull** (`FUN_00469570`: the early success return when record byte 3 exceeds 0x7F).
 
 Histogram over all 102 records: `0x01`(3) action announces · `0x02`(21) two-line effects ·
 `0x03`(7) Paling/Shield/White Wind · `0x21`(17) heals/cures **cull-exempt** ·
@@ -700,7 +663,7 @@ FUN_00307300 (0x1E7300)  action executor
        └─ FUN_0030e130 (0x1EE130)  status REMOVE (result+0x58 mask)
 ```
 
-**DrummerIX's `DamageModAOB` resolves inside `FUN_00300530`** (RVA `0x1E0530`), at the `mov rcx, r8`
+**DrummerIX's `DamageModAOB` resolves inside `FUN_00300530`** (RVA `0x1E0530`), at the the target argument copied from R8 into RCX
 setting up the first `FUN_0031b860` call. The CE script's `originalcode` block maps instruction-for-
 instruction onto the decompiled prologue, and his own cheat logic (`edx < 0` = damage, `[rsi+48]` =
 curHP, `[rsi+54]`) matches the parameter roles exactly. Confidence **0.97**; the precise byte offset
@@ -720,12 +683,7 @@ Confidence 0.99. This is why the old "Frida-watch HP writes and walk the callers
 
 **`FUN_003283d0` — abs `0x3283D0` / RVA `0x2083D0`.** Confidence **0.99**.
 
-```c
-void FUN_003283d0(void* work,    // rcx : actor/battle-work object
-                  int   amount,  // edx : SIGNED delta (negative = damage)
-                  int   isPos,   // r8d : 1 = positive (heal/restore)
-                  int   isMP);   // r9d : 0 = HP, 1 = MP
-```
+`FUN_003283D0` (absolute `0x3283D0`, RVA `0x2083D0`) receives actor/battle work in RCX, signed amount in EDX, positive/healing flag in R8D and HP/MP selector in R9D. Negative amounts represent damage; selector zero is HP and one MP. This ABI description refers to the native flying-number spawn, not a reproduced declaration.
 Exactly three callers: `FUN_00300530` (HP), `FUN_00300ce0` (MP), `FUN_0030e060` (mist bar).
 
 Proof it is the damage number: its descriptor goes to `FUN_003bbd00` (RVA `0x29BD00`) → a 64-slot ring →
@@ -826,7 +784,7 @@ Detected inside `FUN_00300530` when the new HP reaches the per-combatant floor: 
 its tail already implies a real transition. Confidence 0.98.
 
 On-demand death test (the game's own, used in 40+ places, 0.99):
-`((*(u32*)(bc+0x3c) | *(u32*)(bc+0x64)) & 0x80000003) != 0`.
+the inequality test between the bitwise intersection of the bitwise union of the unsigned 32-bit value read at bc offset 0x3c and the unsigned 32-bit value read at bc offset 0x64 and 0x80000003 and 0.
 
 ### 5.7 Hooks that are per-frame — never hook
 
@@ -848,12 +806,7 @@ accessibility mod that is the wrong side of the gate.
 
 **`FUN_00263be0(sceneObj)` — abs `0x263BE0` / RVA `0x143BE0`.** Confidence **0.99** (50-byte body):
 
-```
-n = *(u8*)(sceneObj + 0x0E) & 0x0F
-n in {1,2,7} -> 0   (FOE)
-n == 3       -> 2   (ALLY)
-everything else -> 1  (NEUTRAL / neither)
-```
+`FUN_002F8E90` uses the low nibble at scene-object offset `0x0E`: kinds 1, 2 and 7 are foe (result 0), kind 3 ally (result 2), all others neutral (result 1). Presence/removed-state filtering is a separate concern described below.
 
 Equivalent 5-bucket form used throughout the game — **`FUN_002f8e90(BtlChr)`** (abs `0x2F8E90` /
 RVA `0x1D8E90`), confidence 0.99: `0x01` party character, `0x02` guest (charId `0x1B..0x27`),
@@ -863,7 +816,7 @@ RVA `0x1D8E90`), confidence 0.99: `0x01` party character, `0x02` guest (charId `
 
 The target-select list builder `FUN_0031eb20` (RVA `0x1FEB20`) delegates to:
 
-- **Foes list** `FUN_0046b870` (RVA `0x34B870`): `if (group == 2) reject; else emit` → accepts groups
+- **Foes list** `FUN_0046b870` (RVA `0x34B870`): reject group 2 and emit the other groups → accepts groups
   **0 and 1**.
 - **Allies list** `FUN_0046b690` (RVA `0x34B690`): only group 2.
 
@@ -899,9 +852,9 @@ Because the relation is binary, "will it attack me" is an **AI** question:
 
 | signal | read | meaning | conf |
 |---|---|---|---|
-| **authored** | ⛔ **STRUCK (S49) — `actor+0x6A0` is a POINTER, same bug class as §1.1.** Correct: `aiData = *(u64*)(actor+0x6A0)`; `f = *(u32*)aiData`; `f & 0x20` → never engages; `(f & 0x48) == 0` → attacks on sight (**and** requires `FUN_0030b050` unless actor flag `0x10000000000` is set); else range-gated, radius **`*(f32*)(aiData + 4)`**, additionally requiring `mode == 0` and `radius < 100.0` | the passive/aggressive trait, `FUN_00308040` (RVA `0x1E8040`). **Structure 0.97, semantic label still inferred ⇒ DOES NOT SHIP** | ~~0.85~~ 0.97 |
-| **provoked** | `*(u32*)(base + 0x1F6D45C) < *(u32*)(actor + 0xDD4 + partyIdx*4)` | that party member hit it within ~10 s | 0.90 |
-| **engaged** | `*(i32*)(actor+0xBC4) > 0` and some `*(u64*)(actor+0xBC8 + i*0x10)` is a party sceneObj | currently acting on the party | 0.93 |
+| **authored** | ⛔ **STRUCK (S49) — `actor+0x6A0` is a POINTER, same bug class as §1.1.** Correct: aiData set to the unsigned 64-bit value read at actor offset 0x6A0; f set to the unsigned 32-bit value read at aiData; `f & 0x20` → never engages; `(f & 0x48) == 0` → attacks on sight (**and** requires `FUN_0030b050` unless actor flag `0x10000000000` is set); else range-gated, radius **the float value read at the sum of aiData and 4**, additionally requiring `mode == 0` and `radius < 100.0` | the passive/aggressive trait, `FUN_00308040` (RVA `0x1E8040`). **Structure 0.97, semantic label still inferred ⇒ DOES NOT SHIP** | ~~0.85~~ 0.97 |
+| **provoked** | the less-than comparison between the unsigned 32-bit value read at base offset 0x1F6D45C and the unsigned 32-bit value read at the sum of the sum of actor and 0xDD4 and the product of partyIdx and 4 | that party member hit it within ~10 s | 0.90 |
+| **engaged** | the greater-than comparison between the signed 32-bit value read at actor offset 0xBC4 and 0 and some the unsigned 64-bit value read at the sum of the sum of actor and 0xBC8 and the product of i and 0x10 is a party sceneObj | currently acting on the party | 0.93 |
 
 **There is no weighted threat/hate table** (0.90, and no `hate`/`aggro`/`threat` symbol exists in the
 9,162 script symbols) — just a per-unit target list plus the grudge timer.
@@ -924,16 +877,7 @@ field objects (scene class 3). **Do not apply the faction reading to objects wit
 
 ### 6.5 Recommended classification
 
-```
-sceneObj = *(void**)(actor + 0x10);  bc = *(void**)(actor + 0x698)
-live = (*(u8*)(actor + 0x00) & 0x10) != 0;  kind = *(u8*)(sceneObj + 0x0E) & 0x0F
-
-1. if (!live || kind == 5)                        -> DROP  (dead / removed)
-2. if (bc && *(i8*)(bc + 0x05) == 0)              -> PARTY   (charId 0x1B..0x27 => "Guest")
-3. else if (kind == 3)                            -> ALLY
-4. else if (kind == 1 || kind == 2 || kind == 7)  -> ENEMY
-5. else                                           -> NEUTRAL
-```
+Recommended classification follows `FUN_002F8E90` after the liveness exclusions from `FUN_0030AB40`: reject missing/live-bit-clear actors and kind 5; classify BtlChr byte `0x05` equal to zero as party (character IDs `0x1B`–`0x27` are guests), kind 3 as ally, kinds 1/2/7 as enemy and remaining kinds as neutral. Actor scene-object and BtlChr pointers are at `0x10` and `0x698`; presence uses actor flag `0x10`, and kind is the low nibble of scene offset `0x0E`.
 Steps 2–5 are literally `FUN_002f8e90`; step 1 mirrors `FUN_0030ab40`'s two rejects. Confidence in the
 **partition** 0.98.
 
@@ -986,14 +930,14 @@ directly from §6.5. **Do not hook it.**
 FFXII is seamless-battle: no encounter transition, no victory screen. The authority is a per-actor
 aggro bitmask, confidence 0.97:
 
-- `*(u32*)(actor + 0xEA4)` — bit *i* set ⇔ actor index *i* has committed an action against this actor.
-- `*(u8*)(actor + 0xEA8)` — attacker count. `*(u8*)(actor + 0xEA9)` — this actor's pool index.
+- the unsigned 32-bit value read at actor offset 0xEA4 — bit *i* set ⇔ actor index *i* has committed an action against this actor.
+- the unsigned 8-bit value read at actor offset 0xEA8 — attacker count. the unsigned 8-bit value read at actor offset 0xEA9 — this actor's pool index.
 
 ~~**In battle** = any living party actor has `+0xEA4 != 0`.~~ ⛔ **STRUCK (S49).** The bit is set in
 `FUN_0030f760:84-88` **without any hostility gate**, on the *target*, indexed by the *subject's*
 `+0xEA9`. So it false-positives on an out-of-combat Cure and false-negatives while the party
 attacks an enemy that has not retaliated. **Use the engine's own derived flag instead —
-`*(u32*)(actor + 4) & 0x100000`**, maintained by `FUN_002fead0` (which already excludes the
+the bitwise intersection of the unsigned 32-bit value read at the sum of actor and 4 and 0x100000**, maintained by `FUN_002fead0` (which already excludes the
 self-target case). Confidence 0.90: it is only recomputed on disengage, so it may lag the engage
 edge by one action — settle with `probe_combat_state.js`. Pure on-demand read either way, no polling.
 
@@ -1016,7 +960,7 @@ and `BC_CURHP` for the liveness test. Two passes over the ≤40-entry actor pool
 game calls — cheap enough for the audio beacon to poll once per field frame.
 
 **`probe_combat_state.js` was therefore never written, and should not be.** The 0.90
-`*(u32*)(actor + 4) & 0x100000` replacement this section recommends is **not used** and needs no
+the bitwise intersection of the unsigned 32-bit value read at the sum of actor and 4 and 0x100000 replacement this section recommends is **not used** and needs no
 confirmation: it was only ever a workaround for the missing filter, and it carries a documented
 "may lag the engage edge" caveat that the filtered version does not.
 
@@ -1037,7 +981,7 @@ Implementation: `src\battle\battle_state.cpp`, `PartyEngaged()`. Consumer:
 | **`0x1EF760`** | `FUN_0030f760` | per action committed (~1–10/s) | "X uses Y on Z" for **every** combatant incl. AI, **and** the battle-engage edge |
 | **`0x1F3B30`** | `FUN_00313b30` | ⛔ ~~per engage / disengage~~ **per ACTION, ~2× each** (S49, 0.96) — both call sites are per-action (`FUN_0030f760:84`, `FUN_00310780:13`), and committing an action first *ends* the previous one. Using it as battle start/end emits a pair per swing | attacker + victim handles ✔ (`ev+0x08`/`+0x0C`) |
 | **`0x1F2280`** | `FUN_00312280` | per enemy death ✔ (victim kind `1`, killer kind `0`) | ⛔ **none of EXP/LP/gil/loot is an argument** (S49, 0.95). gil → hook **`FUN_00469e80`** (delta is its only arg); loot → **`FUN_003180f0`** (⛔ ~~4 slots~~ **7 slots** — 5 normal + 2 rare — stride 8, `-1` = empty, and it is a **ground pickup**); EXP/LP → before/after diff of `member+0x18C`/`+0x190`. Chain ✔ in-frame. **SHIPPED S72** as the enemy-defeated + EXP/LP line |
-| **`0x1EC650`** | `FUN_0030c650` | ⛔ ~~per level gained~~ **per level-GRANT, possibly multi-level** (S49, 0.94); announces once on the final level. `param_3` bit 1 = silent | "X reached level N" — read `*(u8*)(who+0x1c2)` in a **return** hook |
+| **`0x1EC650`** | `FUN_0030c650` | ⛔ ~~per level gained~~ **per level-GRANT, possibly multi-level** (S49, 0.94); announces once on the final level. `param_3` bit 1 = silent | "X reached level N" — read the unsigned 8-bit value read at who offset 0x1c2 in a **return** hook |
 | ~~`0x23C7B0`~~ **`0x23C8A0`** | ⛔ ~~`FUN_0035c7b0`~~ **`FUN_0035c8a0`** | once per game-over condition **edge** | `ecx` 0xB party wipe / 0x18 guest wipe / 0x17 leader down. **No caller ever passes `0x17` to `FUN_0035c7b0`** — that branch is dead on its path (S49, 0.95) |
 | **`0x16EF50` / `0x16EF00`** | `FUN_0028ef50` / `ef00` | chain level-up / break | chain announcements |
 | **`0x1F05D0`** | `FUN_003105d0` | per action end | read `actor+0x744`/`+0x740` for what ended |
@@ -1087,15 +1031,7 @@ never the sim accumulator. Two leads and a diff-probe are in the source report; 
 
 See §1.1. The fix is the missing dereference plus validation:
 
-```cpp
-void* W = MemRead::PtrAt(Hooks::ResolveRva(0x2D9F190), 0);     // DEREFERENCE
-uint32_t magic = 0;
-if (!W || !MemRead::SafeReadU32(W, 0x00, &magic) || magic != 0x5071901) return false;
-uint8_t bcIdx = 0xFF;
-if (!MemRead::SafeReadU8(W, 0x5A7E + slot * 2, &bcIdx)) return false;
-if (bcIdx >= 0x28) return false;                                // empty slot
-void* bc = static_cast<char*>(W) + 0x08 + size_t(bcIdx) * 0x1C8;
-```
+The party reader must first dereference the pointer storage at RVA `0x2D9F190`, validate world magic `0x5071901`, and safely read the slot's byte index from world offset `0x5A7E` with two-byte slot stride. Indices at or above `0x28` indicate empty slots. Valid BtlChr records start eight bytes into the world with stride `0x1C8`. References: `MemRead`, `Hooks::ResolveRva` and party-status resolution in section 1.1.
 
 All the BtlChr field offsets already recorded in `GameArchitecture.md` (Session 45) are unaffected —
 they were always relative to the BtlChr, which is only now being computed from the right base.
@@ -1125,7 +1061,7 @@ they were always relative to the BtlChr, which is only now being computed from t
 Regen / poison / doom / disease HP drift is deliberately **excluded from the combat log** (§9.1.3e) and
 surfaces here instead, as concise state rather than an event stream.
 
-The status word `*(u32*)(bc+0x3c) | *(u32*)(bc+0x64)` is already read by `ReadSlot` (`out.status`) but is
+The status word the bitwise union of the unsigned 32-bit value read at bc offset 0x3c and the unsigned 32-bit value read at bc offset 0x64 is already read by `ReadSlot` (`out.status`) but is
 currently **never spoken**. Wire it up: for each set bit, resolve the name from the game via
 `FUN_0035d330(0x1A, bitIndex)` — the battle status-name category, table `DAT_02ebf118`
 (RVA `0x2D9F118`), name index at `rec+0x00`, suppressed when `rec+0x24 == -1` (§5.5.1). Confidence 0.97.
@@ -1264,9 +1200,9 @@ table).
 >
 > | emitter | abs / RVA | ids | faction gate |
 > |---|---|---|---|
-> | `FUN_004697c0` | `0x4697C0` / `0x3497C0` | `0x05` `0x06` `0x07` — time exceeded / interrupted / out of range | `if (FUN_002f8e90(param_1) != 1) return;` ⇒ **PARTY CHARACTERS ONLY** |
+> | `FUN_004697c0` | `0x4697C0` / `0x3497C0` | `0x05` `0x06` `0x07` — time exceeded / interrupted / out of range | the early return unless FUN_002F8E90 classifies param_1 as result 1 ⇒ **PARTY CHARACTERS ONLY** |
 > | `FUN_00469a50` | `0x469A50` / `0x349A50` | `0x08` `0x0A` — target too far (from leader / from you) | **no faction gate at all** — fires for anyone |
-> | `FUN_00469af0` | `0x469AF0` / `0x349AF0` | `0x0D` `0x0E` `0x0F` — begins casting / readies / uses | `if ((FUN_002f8e90() & 0x0A) == 0) return;` ⇒ guest \| foe |
+> | `FUN_00469af0` | `0x469AF0` / `0x349AF0` | `0x0D` `0x0E` `0x0F` — begins casting / readies / uses | the early return when FUN_002F8E90 has neither bit in mask 0x0A ⇒ guest \| foe |
 >
 > So the game **does** narrate party members — just never their *action announce*. Confidence 0.98
 > (all three read firsthand).
@@ -1335,15 +1271,7 @@ is never spliced into a game-supplied message.
 signature is `(result, attackerBc, targetBc, u16 actionId, u32 flags)` and the result struct already
 carries every number (section 5.4):
 
-```
-attacker = arg1        target = arg2        actionId = arg3
-targetHP = *(i32*)(result + 0x24)     // negative = damage, positive = heal
-targetMP = *(i16*)(result + 0x2a)
-attackHP = *(i32*)(result + 0x20)     // drain / absorb / recoil
-attackMP = *(i16*)(result + 0x28)
-outcome  = *(u8 *)(result + 0x04)     // 9 = AI preview -> DISCARD
-valid    = *(u8 *)(result + 0x1c)     // must be 1
-```
+The result-applier arguments identify attacker, target and action ID. Its result structure carries signed target HP delta at `0x24`, signed target MP delta at `0x2A` and attacker HP delta at `0x20` for drain/absorb/recoil. Negative deltas mean damage, positive healing. Reference: `FUN_003112F0`, the result layout and event formatter described in this section.
 
 So **no timing heuristic, no correlation window, no dedup** is needed — which matters, because pairing
 by timestamp would have been a debounce in disguise and the house rule forbids that. One call = one
@@ -1517,14 +1445,7 @@ Until then, one `static const` table in `combat_format.cpp` with a comment per g
 
 ### 9.2 Storage
 
-```cpp
-struct LogEntry {
-    uint64_t     seq;      // monotonic, never reused — the cursor's identity anchor
-    uint64_t     tickMs;
-    EntryKind    kind;     // damage / heal / status / ko / action / reward / chain / system
-    std::wstring text;     // fully rendered, ready to speak
-};
-```
+Proposed `LogEntry` stores a monotonic never-reused sequence identity, timestamp in milliseconds, event kind and a fully rendered owned speech string. The sequence anchors the cursor despite ring-buffer movement. Reference: `src/battle/combat_log` and the storage/lifetime design in this section.
 
 - Fixed-capacity ring, **100** entries, mutex-guarded. Producers are game-thread hooks; the consumer is
   the input thread — the same threading shape `battle_target_reader.cpp` already uses. Reuse that idiom.
@@ -1548,7 +1469,7 @@ struct LogEntry {
 
 | entry | source | RVA | conf |
 |---|---|---|---|
-| **the game's own composed sentence** (KO, HP/MP restored, no effect, immune, statuses inflicted, action announces) | ⛔ ~~`FUN_0028e110`~~ **→ `FUN_00536410`** (S49) — the ticker hook never receives the **message id**, only a dwell class, so §9.1.4's id-keyed policy table has nothing to key on there. The codec-sprintf sees **both** in one frame: `msgId = *(u32*)(RCX+4) & 0x7FFF`, finished string into `RDX`. It is also **upstream of the toast fork** (`FUN_0035b990:24`), where `FUN_0028e110` is not called at all | ~~`0x16E110`~~ **`0x416410`** | 0.97 |
+| **the game's own composed sentence** (KO, HP/MP restored, no effect, immune, statuses inflicted, action announces) | ⛔ ~~`FUN_0028e110`~~ **→ `FUN_00536410`** (S49) — the ticker hook never receives the **message id**, only a dwell class, so §9.1.4's id-keyed policy table has nothing to key on there. The codec-sprintf sees **both** in one frame: msgId set to the bitwise intersection of the unsigned 32-bit value read at the sum of RCX and 4 and 0x7FFF, finished string into `RDX`. It is also **upstream of the toast fork** (`FUN_0035b990:24`), where `FUN_0028e110` is not called at all | ~~`0x16E110`~~ **`0x416410`** | 0.97 |
 | damage / heal / MP damage / MP restore | `FUN_003283d0` | `0x2083D0` | 0.99 |
 | authoritative HP change incl. silent regen/poison ticks | `FUN_00300530` | `0x1E0530` | 0.99 |
 | status applied / removed, and KO | `FUN_0030e360` (filter mode 3/4, bit 0 = KO) | `0x1EE360` | 0.98 |
@@ -1706,7 +1627,7 @@ Suggested single script `probe_combat_system.js` with switchable sections, regis
 | **P-MSG** | ⛔ **retargeted (S49):** ~~`FUN_0028e110`~~ → **`FUN_00536410`** sees the message **id** (`RCX+4 & 0x7FFF`) *and* the finished string (`RDX`) in one frame | 0.97 | `probe_combat_messages.js`: every line reads as a complete, correctly punctuated sentence; ids present; no `<ESC?xx>`. **This is the key messaging probe.** |
 | **P-ANN** | `FUN_00469af0`'s `& 0x0A` gate tests the **attacker's** faction, so party members are never announced | 0.90 | hook `FUN_00469af0` (RVA `0x349AF0`), log `args[0]` action id + `args[1]`/`args[2]` BtlChr + whether `FUN_0046ab10` was reached. Attack once with a party member and once let an enemy act: expect a message for the enemy and **none** for the party member |
 | **P-PAIR** | `FUN_003112f0` fires exactly once per (action × target) and its result numbers match the on-screen sprite | 0.98 | log `(attacker, target, actionId, res+0x24, res+0x2a, res+0x04)`; one basic attack ⇒ one line whose `+0x24` magnitude equals the number shown |
-| ~~**P-DWELL**~~ | ~~`node+0x184` receives the per-style dwell, not the 150-frame cap~~ | — | ✅ **CANCELLED — settled offline (S49, 0.98)** by the G2 disassembly. `FUN_0028e110` → `FUN_002bdb20(dwellClass,&A,&B)` gives `A = DAT_0209e610[dwellClass-1]`; `A` goes out as `R9D` to `FUN_002bdb00`, which shuffles it into `FUN_002be8d0`'s 5th stack arg, where `MOVZX EAX, word ptr [RSP+0x70]; MOV word ptr [RBX+0x184],AX` stores it. Same dump literally confirms `mgr = *(u64*)(P+0x8FA0+0x1058)` |
+| ~~**P-DWELL**~~ | ~~`node+0x184` receives the per-style dwell, not the 150-frame cap~~ | — | ✅ **CANCELLED — settled offline (S49, 0.98)** by the G2 disassembly. `FUN_0028e110` → `FUN_002bdb20(dwellClass,&A,&B)` gives `A = DAT_0209e610[dwellClass-1]`; `A` goes out as `R9D` to `FUN_002bdb00`, which shuffles it into `FUN_002be8d0`'s 5th stack arg, where the zero-extending 16-bit load from stack offset 0x70 and store to object offset 0x184 stores it. Same dump literally confirms mgr set to the unsigned 64-bit value read at the sum of the sum of P and 0x8FA0 and 0x1058 |
 | **P-11** | ability row `+0x00` is the name text id | 0.90 | resolve for Cure and compare against the UI string |
 
 **Nothing from §5.5, §6.3 (authored trait), §7.5 (Active/Wait), or the Neutral category ships until its
@@ -1792,7 +1713,7 @@ alongside this document. Per the MANDATORY DECOMPILE ARCHIVE rule they belong in
 
 The offline sweep found **no critical-hit flag anywhere** in the pipeline (grep-complete over the
 41-slot scratch bank `FUN_003849b0` zeroes, every writer/reader of `result+0x04` and `result+0x18`,
-and the random-damage handlers `FUN_0038cc10`/`FUN_0038cd60` — whose `(rand%A+1)*(rand%B+1)` **is**
+and the random-damage handlers `FUN_0038cc10`/`FUN_0038cd60` — whose the product of the sum of the remainder of rand and A and 1 and the sum of the remainder of rand and B and 1 **is**
 FFXII's damage variance). Negative finding, 0.95.
 
 What the game has instead is **Combo**: `FUN_00388660` (RVA `0x268660`) rolls the weapon's combo
@@ -1820,7 +1741,7 @@ words.
 
 **Finding that forced the decision:** `FUN_003112f0` is called **per actor per frame** (~20/sec),
 not once per damage event. The frame loop registers `FUN_00233f70` as a per-object update callback
-(`*(code**)(obj + 0x38)`), which runs `FUN_00310db0`, which calls
+(the pointer code value read at obj offset 0x38), which runs `FUN_00310db0`, which calls
 `FUN_003112f0(result, 0, bc, 0xFFFF)` every tick. Live: ~1275 calls against ~10-20 real hits.
 §9.1.3b's "one call = one fully-resolved outcome" is true of the call's **content** and wrong about
 its **rate**.
@@ -1836,18 +1757,7 @@ detour body.
 **Mandatory detour shape.** Reject on the cheapest possible test FIRST. The result struct is filled
 by `FUN_00385f60` *before* the applier runs, so every field is valid on ENTRY — no return hook.
 
-```cpp
-void __fastcall HookedApply(void* result, void* atkBc, void* tgtBc,
-                            uint16_t actionId, uint32_t flags) {
-    // HOT PATH: ~20 calls/sec/actor. ~99% are status ticks and must die on the first compare.
-    if (actionId != 0xFFFF) {                 // F2: filter the ACTION ID, never `attacker == 0`
-        uint8_t valid = 0;                    // (FUN_00310db0 makes real calls with a null attacker)
-        if (MemRead::SafeReadU8(result, 0x1C, &valid) && valid == 1)
-            CombatEvents::OnApply(result, atkBc, tgtBc, actionId);   // rare: the real work
-    }
-    s_origApply(result, atkBc, tgtBc, actionId, flags);
-}
-```
+The monitor-only result-applier hook filters action ID `0xFFFF` immediately, then copies a real event only when the result validity byte at `0x1C` is 1. A null attacker is allowed because `FUN_00310DB0` makes valid calls that way. It forwards the original arguments to the original function in every case. References: `FUN_003112F0`, `CombatEvents::OnApply` and `src/battle/combat_events`; the performance note below retains the observed call-rate rationale.
 
 **Forbidden in the common path** (anything before the `actionId` compare, or on the tick path):
 allocation · locking · `std::wstring` construction · `Log::Write` · actor-pool scans · any SEH read
@@ -1938,16 +1848,7 @@ across a whole `0x4000`+ band). Preferring ACTIVE unconditionally would have rep
 
 **Correct resolution order:**
 
-```c
-// ACTIVE is only meaningful when it holds a REAL ability id and a non-null target.
-uint16_t aAct = *(u16*)(actor + 0x714);
-int32_t  aTgt = *(i32*)(actor + 0x710);
-if (aAct != 0xFFFF && aAct < abilityCount && aTgt != 0) return aTgt;   // acting
-
-// else fall back to the queued commitment
-if ((*(u64*)actor & 0x4000) && *(i16*)(actor + 0xBA0) != 0) return *(i32*)(actor + 0xBB8);
-return 0;                                                             // nothing committed
-```
+`CommittedTarget` first accepts active target `0x710` only when active action `0x714` is a real ability ID below the ability count, differs from `0xFFFF` and has a nonzero target. Otherwise it uses queued target `0xBB8` only when queued flag `0x4000` and nonzero queued command `0xBA0` establish a commitment. With neither source, there is no committed target. This correction supersedes the earlier unconditional active-first description.
 
 ⚠️ **Guard EVERY ability-row lookup with `id < count`.** `actor+0x714` is not exclusively an
 ability id, and an unguarded index reads far outside the table. Confidence 0.98.
@@ -1974,7 +1875,7 @@ be wrong**, which retires §6.2's original proposal for good.
 one that has. That matches §6.5's "keep the two axes separate" and is more actionable than a static
 label — it answers *is this a threat right now*.
 
-Shippable today: **`aiData & 0x20` = never engages** (0.98, `aiData = *(u64*)(actor+0x6A0)`).
+Shippable today: **`aiData & 0x20` = never engages** (0.98, aiData set to the unsigned 64-bit value read at actor offset 0x6A0).
 NOT shippable: the on-sight vs range-gated split — `FUN_00308040` is a gambit predicate, not a
 trait getter (§14.3 note), so that distinction stays inferred until the trait table shows a
 measurable difference between a passive and an aggressive creature.

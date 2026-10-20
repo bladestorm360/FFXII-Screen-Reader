@@ -1,0 +1,4745 @@
+{
+  "schema_version": 1,
+  "repository_head": "bc97ba780b7af095b6f33ef425d697b76d6267b8",
+  "requested_baseline_head": "bc97ba780b7af095b6f33ef425d697b76d6267b8",
+  "tracked_source_file_count": 257,
+  "source_files": [
+    {
+      "path": "src/audio/audio_clips.cpp",
+      "sha256": "0aa13d999a9a3c306331a67c178f1dbe608301db9acf34fb89e101744117508e",
+      "line_count": 171,
+      "folder": "src/audio",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AudioClips",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/audio/audio_clips.h",
+      "sha256": "90ecc5683958bb1a52282c61af12a6fb248504b88eddf6716b73e5d3416c920e",
+      "line_count": 57,
+      "folder": "src/audio",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AudioClips"
+      ],
+      "public_header_declaration_names": [
+        "Clip",
+        "Get",
+        "Init",
+        "Shutdown",
+        "Sound"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/audio/audio_engine.cpp",
+      "sha256": "f8e6c44f151cbdeb0a2e9461c8a4f867ebc1949e6b59849969a1e60ca1e4d781",
+      "line_count": 358,
+      "folder": "src/audio",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AudioEngine",
+        "above",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/audio/audio_engine.h",
+      "sha256": "565cecc7fa824ee2b509116f2404a7827d64745daea53c2d36108c2e1629d1d9",
+      "line_count": 94,
+      "folder": "src/audio",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AudioEngine"
+      ],
+      "public_header_declaration_names": [
+        "Available",
+        "Init",
+        "PlayPing",
+        "PlayScape",
+        "Shutdown",
+        "SilenceBeacon",
+        "SilenceScape"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/audio/beacon_assets.h",
+      "sha256": "6a7c83f7fb74f30256211aebae26f1efbb6b12c7250cf83eea38291a326e15bb",
+      "line_count": 34,
+      "folder": "src/audio",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/audio/beacon_assets.rc",
+      "sha256": "42302e1f9983b2cda99dd5e8df98647ade4630686e7144f733e8996f7d4dbf68",
+      "line_count": 27,
+      "folder": "src/audio",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/battle_state.cpp",
+      "sha256": "6f3bf1d8f77bab157c0e1bb9d27dede710f11b1d06d80a9d1b888cab9a0f6372",
+      "line_count": 546,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "BattleState",
+        "Internal",
+        "PhyreTypes",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/battle_state.h",
+      "sha256": "3fef7a171ed48457d55f7c2b763a125d8c040ce714e185e1eb5ea8483efa8967",
+      "line_count": 268,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "BattleState"
+      ],
+      "public_header_declaration_names": [
+        "AbilityCategory",
+        "AbilityElements",
+        "AbilityName",
+        "ActorForBtlChr",
+        "ActorForHandle",
+        "BtlChrForActor",
+        "BtlChrForSlot",
+        "CharacterName",
+        "Committed",
+        "CommittedTargetOf",
+        "DefName",
+        "DisplayHp",
+        "DisplayNameForActor",
+        "ElementName",
+        "ElementNames",
+        "Engagement",
+        "EscapeModeOn",
+        "EsperBtlChr",
+        "EsperGauge",
+        "Faction",
+        "FactionOf",
+        "GambitsEnabled",
+        "InstanceIndex",
+        "IsPartySide",
+        "LeaderActor",
+        "LeaderBtlChr",
+        "NameForActor",
+        "NameForBtlChr",
+        "PartyEngagement",
+        "PartySceneHandles",
+        "StatusName",
+        "StatusNames",
+        "StatusNamesMask",
+        "Work"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/battle_state_diag.cpp",
+      "sha256": "e6dc79c724400ea835cb8a66bdca2e26a10a435c65c383cab1da06f49331b7aa",
+      "line_count": 202,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "BattleState",
+        "PhyreTypes",
+        "SlotDiag"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/battle_state_diag.h",
+      "sha256": "53c9865a329eb1e1340c05edccecbf9399e585b90c413175039ab0217e8d9a52",
+      "line_count": 33,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "BattleState"
+      ],
+      "public_header_declaration_names": [
+        "DiagnoseCommitment",
+        "DiagnoseSlot",
+        "SlotDiag"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/battle_state_internal.h",
+      "sha256": "161af644a246f93aad764d89a92709f378ec167ad3625034ba5aaae370a952d1",
+      "line_count": 36,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "BattleState",
+        "Internal"
+      ],
+      "public_header_declaration_names": [
+        "MasterRecord",
+        "PoolString",
+        "Reloc"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/battle_state_names.cpp",
+      "sha256": "4ceefd7e1c72a90c3e8a0071394b40465a59aa8e5ab4897af9d9ac3943a489c1",
+      "line_count": 263,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "BattleState",
+        "PhyreTypes"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/combat_events.cpp",
+      "sha256": "c9d1a2f8b876fc97a27c4600107747f63f3362428529a43fcfccdbf85744a359",
+      "line_count": 414,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "CombatEvents",
+        "PhyreTypes",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/combat_events.h",
+      "sha256": "320e2260a7c1b533cef7ecc00ba140f423f74030efcca0523a879552ee76a640",
+      "line_count": 18,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "CombatEvents"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/combat_format.cpp",
+      "sha256": "01cba26bea6a9bc2ebe2c07f414e70c683966ffe500d2742be1805653b5abe87",
+      "line_count": 209,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "CombatFormat",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/combat_format.h",
+      "sha256": "65e16f4cb089b9807a49f203d4b464679e730f82c0c303c3ee5883eb9a29345c",
+      "line_count": 56,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "CombatFormat"
+      ],
+      "public_header_declaration_names": [
+        "DamageLine",
+        "DefeatedLine",
+        "OutcomeWord",
+        "ShouldSpeakNow"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/combat_log.cpp",
+      "sha256": "539def6591a2d29e02a1ca93961bc76fa20e10c797c879a93522ed701677cbc4",
+      "line_count": 131,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "CombatLog",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/combat_log.h",
+      "sha256": "81dfa0a4a8d3764f1dbee47051368dec95ab35f32b4a714116e40bbf9bd04ea0",
+      "line_count": 44,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "CombatLog"
+      ],
+      "public_header_declaration_names": [
+        "Append",
+        "Init",
+        "JumpNewest",
+        "JumpOldest",
+        "Kind",
+        "Shutdown",
+        "StepBack",
+        "StepForward"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/party_status.cpp",
+      "sha256": "f41b5d1333fcd99807837cb28aace09fe48c0aef88493a537b95140e3f4cbe08",
+      "line_count": 188,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PartyStatus",
+        "PhyreTypes",
+        "bool",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/battle/party_status.h",
+      "sha256": "5ea5c719ed0393068823745b576377326adbfb52f0a062f0c2465336a93e34d2",
+      "line_count": 78,
+      "folder": "src/battle",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PartyStatus"
+      ],
+      "public_header_declaration_names": [
+        "ReadBtlChr",
+        "ReadSlot",
+        "SlotVitals",
+        "SpeakEsper",
+        "SpeakSlot"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/codec_tokens.h",
+      "sha256": "b362d5b83bb78822caac72a2a307f21dd6d2e0df38c1177792533d94f28e303b",
+      "line_count": 67,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GameText::Codec"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/frame_probe.cpp",
+      "sha256": "5b0a917e28608aec62e5a7c3c11841b567a21e0d2886efc74cdc02031c9e75de",
+      "line_count": 130,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "FrameProbe",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/frame_probe.h",
+      "sha256": "80b7ce970c16c31d6f900e214e5e4915622055f41ad534ef864706bb43a6f829",
+      "line_count": 64,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "FrameProbe"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "OnFieldFrame",
+        "OnInputPoll",
+        "OnTextWalk"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/game_glyphs.h",
+      "sha256": "d9fbb1808cc40f1e60bc66637458334f4017d332b3a86223071d3551b8eed46c",
+      "line_count": 69,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GameText"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/game_glyphs_pl.h",
+      "sha256": "3930660185eddc15aa557bd6c8de9bff9ac788bfeb599f272918667e8c0b1321",
+      "line_count": 107,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GameText"
+      ],
+      "public_header_declaration_names": [
+        "GlyphOverride"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/game_text.cpp",
+      "sha256": "a8321409e1afb4bd20378b61a1da9e9061a3f776621d7f9c91d7f2f3b1ccfe77",
+      "line_count": 712,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GameText",
+        "std::wstring"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/game_text.h",
+      "sha256": "a5c4956e45aeed9d1fea3fe8ff7c628f1ddde8a6dee7156eeb9bed4181a69724",
+      "line_count": 152,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GameText"
+      ],
+      "public_header_declaration_names": [
+        "Decode",
+        "DecodeBail",
+        "DecodeExString",
+        "DecodePages",
+        "GetVariant",
+        "IsMostlyPrintable",
+        "LastDecodeBail",
+        "NumericFieldScope",
+        "SetElementSpriteResolver",
+        "SetVariant",
+        "SkipVariantPrefix",
+        "SpriteNameFn",
+        "Variant"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/game_text_ex.cpp",
+      "sha256": "db45ba3aaf5440afa8da7407afa875a50420d7f008b1b85f4f666afde957ea33",
+      "line_count": 73,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GameText",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/hooks.cpp",
+      "sha256": "dc4381112d3cc3d96f62ee4cf9a47ccbb6c25083af43af1ae4df792872f1b06b",
+      "line_count": 194,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Hooks",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/hooks.h",
+      "sha256": "4765d3ed308c6616f0a1f20bf104f862d3a7650518d460de4059774eebd263a8",
+      "line_count": 49,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Hooks"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Install",
+        "LogInstallCensus",
+        "ResolveRva",
+        "Shutdown",
+        "Uninstall"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/item_names.cpp",
+      "sha256": "13f23f5d2b03cf8acbd3dee29d94fff17bed918327c36532a5f697f89345d9f0",
+      "line_count": 32,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ItemNames",
+        "const"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/item_names.h",
+      "sha256": "cf591f9f0018073ce3d3791e0ac6f9d232c7d8b388ded8f4daf480417c94ac98",
+      "line_count": 38,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ItemNames"
+      ],
+      "public_header_declaration_names": [
+        "Resolve",
+        "ResolveCodec"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/logger.cpp",
+      "sha256": "1722b78e9e82b43a91767f63449dff81ffa1d5e979180427eff62376dad17782",
+      "line_count": 301,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Log"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/logger.h",
+      "sha256": "777429697f844dcd3704f52a05ab0fd40399faf0ac6ed4f4d16ba5408fbbc64f",
+      "line_count": 32,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Log"
+      ],
+      "public_header_declaration_names": [
+        "GetGameDir",
+        "GetStartTick",
+        "Init",
+        "Shutdown",
+        "ToUtf8",
+        "Write",
+        "WriteW"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/mem_read.h",
+      "sha256": "63425f295875a8bc571deb88c3f7d9de61bc2daf484afe1ceecb374a58b552cd",
+      "line_count": 86,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MemRead"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/message_macro.cpp",
+      "sha256": "a4df555c794f546f64276e72d2a0dcd5eaea2a8a77eb69abbb0c72340a76ddbc",
+      "line_count": 106,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MessageMacro",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/message_macro.h",
+      "sha256": "0d0dc8fb2f6a61f229ba60b9f8ef6a559856d551ca67ee128a8c0653329f3458",
+      "line_count": 82,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MessageMacro"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Latest",
+        "ValueAt"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/phyre_types.h",
+      "sha256": "d8723abd12c965c394dbec385970439d1f788382364130b3b809bf3124e4a79f",
+      "line_count": 158,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PhyreTypes"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/stall_probe.cpp",
+      "sha256": "f647ba7da80ad330ceb2508fb444e12405c210e590559c7ce474e517c5b4412e",
+      "line_count": 329,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "StallProbe",
+        "int64_t",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/stall_probe.h",
+      "sha256": "e7eaf06961176dded099d147ec9e289a11d40f2fe23a3a1c5194fb6735487547",
+      "line_count": 119,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "StallProbe"
+      ],
+      "public_header_declaration_names": [
+        "AddLoggerSample",
+        "AddWait",
+        "DumpAndReset",
+        "FrameTick",
+        "GapTick",
+        "MarkMenuEntry",
+        "MarkMenuEntryDone",
+        "MarkMenuEntryDoneGuard",
+        "NoteFirstPaint",
+        "NoteThread",
+        "Now",
+        "Scope",
+        "TimedLock"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/core/tkmalloc_fix.cpp",
+      "sha256": "10ca4a6b7ff17ad700d1c77981b058b4849c5c6f2c24bd5af7b7cd0158ac6573",
+      "line_count": 401,
+      "folder": "src/core",
+      "purpose_comment_prose": "Derived from ff12-tkmalloc (https://gitlab.com/ffgriever/ff12-tkmalloc, v0.2.2, `e3f69b8`) -- its hook.cpp and memory.cpp. The original notice follows, as its licence requires. BSD 2-Clause License Copyright (c) 2026, ffgriever Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met: 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer. 2",
+      "namespace_identifiers": [
+        "TkmallocFix",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": false
+    },
+    {
+      "path": "src/core/tkmalloc_fix.h",
+      "sha256": "b41e3283133789805e24a7d549ef5080a5be630e2053f8d5b0e88145cefedfec",
+      "line_count": 53,
+      "folder": "src/core",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TkmallocFix"
+      ],
+      "public_header_declaration_names": [
+        "Install",
+        "LogReport"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/gamepad_sdl.cpp",
+      "sha256": "62b712e45bb609f4d10f2b6bb5ce3670d7c856af256136676296cc4ef56be291",
+      "line_count": 371,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GamepadSDL",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/gamepad_sdl.h",
+      "sha256": "7bf8756814afb09d4f2436187faeec618630c25d45bd32ed6d718fa5b8538537",
+      "line_count": 163,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GamepadSDL"
+      ],
+      "public_header_declaration_names": [
+        "Available",
+        "BuildGameState",
+        "DriveGame",
+        "GameButtons",
+        "Init",
+        "PollIfStale",
+        "Shutdown",
+        "TypeName",
+        "VendorProduct"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/input_tracker.cpp",
+      "sha256": "d05b87aa89038d2d8a7f3bcc7c0effe60c48fe231a42755dcba6dac38baf7383",
+      "line_count": 672,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "InputTracker",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/input_tracker.h",
+      "sha256": "302464aee6ef9d3533089449c7b8cbc0a8bb6e3b8807dd19c4d4b259b2a4761c",
+      "line_count": 160,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "InputTracker"
+      ],
+      "public_header_declaration_names": [
+        "DispatchModKey",
+        "DispatchSpeakPhrase",
+        "DispatchToggleSetting",
+        "FeedDInputKeyboard",
+        "GameForeground",
+        "Init",
+        "LastInputTimestampMs",
+        "MaskModMenuKeys",
+        "MovementHeld",
+        "MsSinceLastInput",
+        "SetDescribeCallback",
+        "SetGilCallback",
+        "SetLicensePointsCallback",
+        "SetMenuNavCallback",
+        "SetModMenuDescribeCallback",
+        "SetModMenuNavCallback",
+        "SetNavKeyCallback",
+        "SetPrimerNavCallback",
+        "SetRereadCallback",
+        "SetSettingToggleCallback",
+        "Shutdown",
+        "WasRecentInput",
+        "bool",
+        "void"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/pad_hook.cpp",
+      "sha256": "e45f3da077ed4f35c4e66b3b833b80eaf5190eaf667bfc0cb91fddf94a00bbf1",
+      "line_count": 194,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PadHook",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/pad_hook.h",
+      "sha256": "51f0081169dbfe6ea6aa408fcfc8bd956f7867559fb5b7817748dbcd89290e2a",
+      "line_count": 105,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PadHook"
+      ],
+      "public_header_declaration_names": [
+        "Active",
+        "ButtonName",
+        "DrivingXInput",
+        "Gamepad",
+        "Init",
+        "ReadGamePadWords",
+        "Shutdown",
+        "State"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/pad_normal.cpp",
+      "sha256": "95c4a59bd10bee07a16e6ad80a29c6f70c6c56a55c6cf4d618874b512ae98e1f",
+      "line_count": 167,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PadRouter",
+        "uint16_t"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/pad_normal.h",
+      "sha256": "6d9ddd5a50a4d7459c2bf90d55c39b03ad0a53d6c47ed2c089ad6c52c9dc2487",
+      "line_count": 75,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PadRouter"
+      ],
+      "public_header_declaration_names": [
+        "Act",
+        "Dir",
+        "Escaping",
+        "NormalBindings"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/pad_router.cpp",
+      "sha256": "02dfab79e3808d9b2a6e903aaaa7c02717f15635cd7a3a76509eae8b9130b484",
+      "line_count": 487,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PadRouter",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/pad_router.h",
+      "sha256": "e291713f761ba8730562014d4f0ab7ea5cb72c4ed2b13daac8afac4816ec818f",
+      "line_count": 150,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PadRouter"
+      ],
+      "public_header_declaration_names": [
+        "Context",
+        "ContextName",
+        "CurrentContext",
+        "CurrentState",
+        "OnGameFrame",
+        "OnPoll",
+        "State",
+        "StickDirName"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/pad_survey.cpp",
+      "sha256": "a92e818a84fd0f2c82e5642943bf1d99da29b25074eef1e2b572ed4c2345365a",
+      "line_count": 125,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PadSurvey",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/input/pad_survey.h",
+      "sha256": "71160e60262f30d3524044f49f5a72b92d9c613282d5e104eccfbd46dd94de22",
+      "line_count": 32,
+      "folder": "src/input",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PadSurvey"
+      ],
+      "public_header_declaration_names": [
+        "OnPoll"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/audio_beacon.cpp",
+      "sha256": "4d4b08eef233ce8fa285d26752a96919581274ee1e5bf17cc19c84ba0764f6f6",
+      "line_count": 554,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AudioBeacon",
+        "and",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/audio_beacon.h",
+      "sha256": "1f1ff8df48161f8938a8ade758377f2c3736cefe6d01ac5be373e4d4e561aaf5",
+      "line_count": 95,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AudioBeacon"
+      ],
+      "public_header_declaration_names": [
+        "Active",
+        "GetLegSnapshot",
+        "HoldAutoReplans",
+        "LastStopReason",
+        "LegSnapshot",
+        "OnGameFrame",
+        "RemainingCorners",
+        "Seed",
+        "Stop",
+        "StopReason"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/auto_walk.cpp",
+      "sha256": "7b21d381005e0e434211ffe4eb99bef22ab278fe3432a8a32f59091689e32ab8",
+      "line_count": 341,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AutoWalk",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/auto_walk.h",
+      "sha256": "af133003c91b7e1039c43777dd5a2f5fedbd2659093b382237418b8ed0dabcc3",
+      "line_count": 57,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AutoWalk"
+      ],
+      "public_header_declaration_names": [
+        "Engaged",
+        "NotifyRoutePressed",
+        "OnDevicePoll",
+        "OnGameFrame",
+        "OnStuckFired"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/bullet_query.cpp",
+      "sha256": "58a5272ec666dccdb3c670325c173561184b33713a18df7852e4302ffcf3add6",
+      "line_count": 84,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "BulletQuery",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/bullet_query.h",
+      "sha256": "379bada7841ab6f459b75bf50ca878c9e851fe92b89f527b59fbfe13f07730eb",
+      "line_count": 39,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "BulletQuery"
+      ],
+      "public_header_declaration_names": [
+        "FloorBelow",
+        "GetContext",
+        "HasWorld",
+        "HorizontalClear",
+        "Invalidate",
+        "Ray",
+        "SetContext"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/door_binding.cpp",
+      "sha256": "e46913eaea0cb7f3c701de1b5869dffe81c59e1308ac0a443f837aaff305d93f",
+      "line_count": 192,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "DoorBinding",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/door_binding.h",
+      "sha256": "ca0797d12e97f7e93a2f45203a839e14b7002c9f9587260b0aa56b66085a3a75",
+      "line_count": 38,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "DoorBinding"
+      ],
+      "public_header_declaration_names": [
+        "PromoteDoors",
+        "RoutineOf"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_classify.cpp",
+      "sha256": "ec00e2ed91eaf0d37f098f3ca19af203a5f09091f71c9a7ea5cdb6c8a9542f76",
+      "line_count": 256,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityScan",
+        "MemRead"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_classify.h",
+      "sha256": "78ae61911bb2ed21fcc1b7ffc0af5d645d8d0b28c4fbbb2b897973150dc13f34",
+      "line_count": 60,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityScan"
+      ],
+      "public_header_declaration_names": [
+        "CategoryWord",
+        "ClassifyByNameKey",
+        "InGimmickBand",
+        "IsInteractionAvailable",
+        "OddSlotWins",
+        "ResetNameStats",
+        "ResolveObjectName",
+        "TalkNameKnown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_commands.cpp",
+      "sha256": "c4dec43214ed6d5d7e254ad6832eaec009101215bf6c8fce4dd59ae740590ae8",
+      "line_count": 343,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityList",
+        "Internal",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_diag.cpp",
+      "sha256": "fe47a4c006690808f18ad119e4a06d9db5e332da660794e867340a42f91d2e7d",
+      "line_count": 324,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityDiag",
+        "MemRead"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_diag.h",
+      "sha256": "ff273b14d9c22c55dd96b01b884bd8b3f489e0f8ed41acfb8b6cce7c341e8a28",
+      "line_count": 11,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityDiag"
+      ],
+      "public_header_declaration_names": [
+        "DumpLocked"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_labels.cpp",
+      "sha256": "25600890d9f4042862e49b6265ee8edd62d169a243c1fa68cfb62bc876619b2b",
+      "line_count": 264,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityLabels",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_labels.h",
+      "sha256": "e9d647fa3085b4cfe1e994b286dba47cf377540bf6c457b32a55907d8998778e",
+      "line_count": 88,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityLabels"
+      ],
+      "public_header_declaration_names": [
+        "BeginScan",
+        "Init",
+        "LabelFor",
+        "Reload",
+        "SetLabel"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_list.cpp",
+      "sha256": "93d03f94451369c70833049386f632208bc99a9114e6395333bcc2a08d30f602",
+      "line_count": 642,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityList",
+        "Internal",
+        "MemRead",
+        "int"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_list.h",
+      "sha256": "94dddcf98e5278fa76ec6881f2866c87e632790845bc94da28636b9ca1ab1e1b",
+      "line_count": 197,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityList"
+      ],
+      "public_header_declaration_names": [
+        "Availability",
+        "Category",
+        "CmdDescribeCurrent",
+        "CmdLabelFocus",
+        "CmdNext",
+        "CmdNextCategory",
+        "CmdPrev",
+        "CmdPrevCategory",
+        "CmdRescan",
+        "CmdToggleAvailability",
+        "CollectNearby",
+        "CollectNearestNPCs",
+        "CollectPositionsByNameIdx",
+        "CollectSceneObjectsByNameIdx",
+        "CurrentAreaName",
+        "FocusWhere",
+        "GetCurrentTarget",
+        "Init",
+        "LabelForSceneObject",
+        "LogDiagnostic",
+        "NearbyEntity",
+        "NearbyNPC",
+        "OnFieldFrame",
+        "Rescan",
+        "Shutdown",
+        "bool"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_list_internal.h",
+      "sha256": "df1154a6c953191c4aff6fe86f67e66c43660d0999c597c94aa669bfd94c258c",
+      "line_count": 73,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityList",
+        "Internal"
+      ],
+      "public_header_declaration_names": [
+        "ClearFocusLocked",
+        "CursorId",
+        "CursorMatch",
+        "EntityScan",
+        "FilteredSortedLocked",
+        "FindFocusInViewLocked",
+        "PassesFiltersLocked",
+        "ReadPlayer",
+        "RefreshPositionsLocked",
+        "RescanLocked",
+        "SetFocusLocked",
+        "SpeakEntityLocked",
+        "SpeakNoTargets"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_postscan.cpp",
+      "sha256": "3100b1f03033936d4dca10ef68987c6107f6c5d3ab9c0b90634a6760bb5ad03e",
+      "line_count": 723,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityScan",
+        "MemRead"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_scan.cpp",
+      "sha256": "aed7a270f1ae57142e948592fe14294c836cd52f67fe6ca25f2ff526ea503672",
+      "line_count": 1083,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityScan",
+        "MemRead"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": true,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/entity_scan.h",
+      "sha256": "7ebb1013055d2b90eb45e8d4d9660cef5bf05e5e5b7076a7c2e1ef1c5347d17c",
+      "line_count": 257,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityScan"
+      ],
+      "public_header_declaration_names": [
+        "ActiveContainerMask",
+        "ApplyFallbackLabels",
+        "ApplyPlayerLabels",
+        "Build",
+        "DropShadowRegistrations",
+        "Entity",
+        "LogObjectDump",
+        "NoteFiltered",
+        "NumberDuplicateLabels",
+        "ObjectHandle",
+        "TagDoorwaysAndDropSignTwins",
+        "WasFilteredThisScan"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/exit_diag.cpp",
+      "sha256": "b5e08fd49842c897a25108a7fcc19bdf1019948200f3588afd65dde90f92d518",
+      "line_count": 484,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ExitDiag",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/exit_diag.h",
+      "sha256": "8cc8cdb992bdf8aa019700d18d224b756eb51030606350f83fe3840c3db4e406",
+      "line_count": 35,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ExitDiag"
+      ],
+      "public_header_declaration_names": [
+        "DumpCoverage",
+        "LogWalkPolyClasses"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/exit_event_bind.cpp",
+      "sha256": "19d17a0daa9d71eeff2bd9813e0dc91dfb23093d03d04c082749a64835bfc979",
+      "line_count": 419,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityScan",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/exit_scan.cpp",
+      "sha256": "ebacd5015905cc058d538fc21373f9efd8307ba82ab5bfa559ff19294b070a93",
+      "line_count": 502,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityScan",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/exit_scan.h",
+      "sha256": "fe1537829bcd6b188219b01b4424343921d92b28affbf420c86f037e2ea14ca6",
+      "line_count": 55,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EntityScan"
+      ],
+      "public_header_declaration_names": [
+        "AppendEventBoundExits",
+        "CachedSigns",
+        "ClaimedDestForGroup",
+        "ScanExits"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/interact_target.cpp",
+      "sha256": "004856962e1aff4e436a079a4c7b60e86771f2907d745062d6f42eb576b0d986",
+      "line_count": 380,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Chosen",
+        "InteractTarget",
+        "MemRead",
+        "uint8_t"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/interact_target.h",
+      "sha256": "78c0342ff06b9d85c29dc7d88e85c1c735046b1b65ec844487dda1abdc9dbab8",
+      "line_count": 122,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "InteractTarget"
+      ],
+      "public_header_declaration_names": [
+        "Band",
+        "Chosen",
+        "LogChosen",
+        "LogGatesFor",
+        "ObjectClass",
+        "Reach",
+        "Read",
+        "ReadBandFor",
+        "ReadReachFor",
+        "SpeakCurrent"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/item_scan.cpp",
+      "sha256": "20e778b322837d0846b7e090209604b99de7dac22b2ab09d4d5f74e421167b64",
+      "line_count": 229,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ItemScan"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/item_scan.h",
+      "sha256": "197b8c7be5dd63c5f9809c061b7c0c4897da1e43563b223262d3b599e3af1a27",
+      "line_count": 37,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ItemScan"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "ScanDrops",
+        "Shutdown",
+        "TakeDirty"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_exits.cpp",
+      "sha256": "34e8b46252205a39465a6e0985ed372e74e9a8ba731bc1747c1e297cbaa6c3bb",
+      "line_count": 437,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapExits",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_exits.h",
+      "sha256": "0fbf8ae264d051e8d5f367a1e1b4a8aee3ff20b89b6cdeace3c399eaf13806cc",
+      "line_count": 121,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapExits"
+      ],
+      "public_header_declaration_names": [
+        "DiagScanScriptMapjumps",
+        "EnumerateFieldSignExits",
+        "EnumerateFieldSignRaw",
+        "EnumerateMapConnections",
+        "EnumerateMapJumps",
+        "ExitRec",
+        "SignRec"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_names.cpp",
+      "sha256": "2819c2b3189d2aa135da5293e83d0a3053aa5ada58761c106bf99acf0c1d6524",
+      "line_count": 170,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapNames",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_names.h",
+      "sha256": "a65b861d63f57e54598bf968d903ee9e433b47f0c9ec2112d92d594f75d8cade",
+      "line_count": 42,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapNames"
+      ],
+      "public_header_declaration_names": [
+        "CurrentMapId",
+        "HasRealAreaName",
+        "ResolveAreaName",
+        "ResolveFullAreaName",
+        "ResolveRegionName"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_query.cpp",
+      "sha256": "53f992441b7bed80738d6a3c5131a2db8214909f0632db1f7c5361e7cb2039be",
+      "line_count": 454,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapQuery",
+        "bool",
+        "namespace",
+        "size_t"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_query.h",
+      "sha256": "3eea62dc8fb081c47b8f72edfcea86a896b7afea18d96572480765b7a547f08c",
+      "line_count": 193,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapQuery"
+      ],
+      "public_header_declaration_names": [
+        "AllFloorsAt",
+        "BodyMove",
+        "BodySweep",
+        "CellCenter",
+        "DebugCollisionCtx",
+        "EffectiveFlags",
+        "FloorLayer",
+        "FloorWalkable",
+        "GetGridInfo",
+        "GroundAt",
+        "GroundInfoAt",
+        "HasWorld",
+        "PointInVolume",
+        "PolyContainsXZ",
+        "ReadCellFloor",
+        "SegmentClear",
+        "SegmentHit",
+        "WalkGridInfo",
+        "WorldToCell"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_route_rules.cpp",
+      "sha256": "817916ffe4d481945bb4270741b4269fdee8f63f575fb9cdcb256db538b19baf",
+      "line_count": 26,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapRouteRules",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_route_rules.h",
+      "sha256": "28f95f57f88f4b421f108eb0483ac680fbac7ef3687ffa85fa7ba4b919c964a0",
+      "line_count": 27,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapRouteRules"
+      ],
+      "public_header_declaration_names": [
+        "MapRefusesTerrain"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_rva.h",
+      "sha256": "f0be4c4086cfd9f79713775f586f1b81bad90ef99e49cc7e820d12b52378530a",
+      "line_count": 273,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavRva"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_script.cpp",
+      "sha256": "91a4525e9ea6cc5593bb24347f5ed36375b74ff7d6376d7e7e3bde7f24dbb79a",
+      "line_count": 671,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Internal",
+        "MapScript",
+        "MapScript::Internal",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_script.h",
+      "sha256": "c0636c829af0fbc6bd9c6166b03cc623a5c646879dd916841afe736489508a75",
+      "line_count": 156,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapScript"
+      ],
+      "public_header_declaration_names": [
+        "DumpCaptureDiag",
+        "ExitDest",
+        "FiredRoutineName",
+        "ObjectContainerId",
+        "ObjectEventNameOffsets",
+        "ObjectEventSignature",
+        "ReadExitDests"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_script_census.cpp",
+      "sha256": "7f40d74e87f9c1174ed7d7ed4f5fedd29a69bf1e4797a7168d9947a02e90e93f",
+      "line_count": 277,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapScript",
+        "MapScript::Internal",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_script_census.h",
+      "sha256": "5ed8cc843041029bd41cb40aedd7734263dd89c3b44e9c9cf0530fa08b7f1406",
+      "line_count": 42,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapScript"
+      ],
+      "public_header_declaration_names": [
+        "LogContainerCensus"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_script_diag.cpp",
+      "sha256": "64f147a259db865519a9c2eb4d2ad9313b19ef01945542a2ff66f967ee3a5cc3",
+      "line_count": 277,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapScript",
+        "MapScript::Internal",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_script_internal.h",
+      "sha256": "9c8e7d282f0ce40afe800fca5c48037915a7f0a5ceedaf74bb1b793a7a9582ec",
+      "line_count": 125,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Internal",
+        "MapScript"
+      ],
+      "public_header_declaration_names": [
+        "BlobBase",
+        "BlobBytes",
+        "BlobU32",
+        "ParseCtrlIndex",
+        "PoolName"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_script_routines.cpp",
+      "sha256": "4d5904d5f7f038d4cc83b93f37bf1435c73a1c4d0a57936ff2041184f257d9af",
+      "line_count": 115,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapScript",
+        "MapScript::Internal",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_script_routines.h",
+      "sha256": "1bff6861004073ae1e63adef4f1a8b87bddcb5f0d3301ef70899fd5c9d1b5f52",
+      "line_count": 53,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapScript"
+      ],
+      "public_header_declaration_names": [
+        "ReadRoutineFacts",
+        "RoutineFacts",
+        "RoutineIndexOfObject",
+        "ScriptFingerprint"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/map_seams.cpp",
+      "sha256": "01aeb09e32f4622cf45f74283cfec45741c160f2698e447609d4f1e51ed5d937",
+      "line_count": 178,
+      "folder": "src/navigation",
+      "purpose_comment_prose": "Map-jump surfaces: the walkmap sweep and its per-map cache. SPLIT OUT OF map_query.cpp (Session 93), which had reached the 500-line cap with the pathfinder work still to land. Declarations moved to map_seams.h beside it, which also took map_query.h back under the 150-line cap. The namespace is still MapQuery, so callers only gained an include. The seam sweep is a self-contained concern -- one writer, three readers, its own mutex -- which is what makes it the natural seam to cut on.",
+      "namespace_identifiers": [
+        "MapQuery",
+        "is"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": false
+    },
+    {
+      "path": "src/navigation/map_seams.h",
+      "sha256": "a43131d04dd00fb47a372ce2896bf94a83d77bdb144ccc8140e4d7d12051bb7c",
+      "line_count": 80,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MapQuery",
+        "is"
+      ],
+      "public_header_declaration_names": [
+        "CachedMapJumpSurfaces",
+        "InvalidateMapJumpSurfaces",
+        "MapJumpSurface",
+        "NearestPointOnSurface",
+        "PrimeMapJumpSurfaces",
+        "ReadMapJumpSurfaces"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_blocked.cpp",
+      "sha256": "eff0955398663f97fb29b54e83e3ed0e41c893eb73175d0a1a85bf4a450f3f2d",
+      "line_count": 70,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavBlocked",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_blocked.h",
+      "sha256": "3a267e4c516d09196ca2fb0218b81f47c912023a66821da178664061dec5f020",
+      "line_count": 54,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavBlocked"
+      ],
+      "public_header_declaration_names": [
+        "Any",
+        "Clear",
+        "Contains",
+        "Note"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_commands.cpp",
+      "sha256": "7699bf60161d730ef2d75a6286fa0c984fe7ecc8d1659608b12d4475569a6761",
+      "line_count": 209,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavCommands"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_commands.h",
+      "sha256": "78f37e302ce52c538c7b61f5cd5b7ef5503bd60ecd0ceac84820a62f65075dda",
+      "line_count": 18,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavCommands"
+      ],
+      "public_header_declaration_names": [
+        "OnNavKey"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_common.cpp",
+      "sha256": "7c35d932dc143d3fcb47833fbf91a6b5f21f40cd1450334f9cf24785153af4b3",
+      "line_count": 227,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavCommon",
+        "float"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_common.h",
+      "sha256": "82404f62471e7548becfeb0098b3313c6a6571d59c13cf9f848d82ee41579352",
+      "line_count": 133,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavCommon"
+      ],
+      "public_header_declaration_names": [
+        "BearingToPan",
+        "CardinalBearing",
+        "CardinalBearingRelative",
+        "CardinalOfFacing",
+        "CardinalOfHeading",
+        "CardinalOfHeadingRelative",
+        "DescribeDirection",
+        "DescribeDirectionEgo",
+        "DescribeDirectionRelative",
+        "Distance2D",
+        "Distance3D",
+        "DistanceToSteps",
+        "EgoBearing",
+        "EgoOfHeading",
+        "EgoWordOfOctant",
+        "ElevationSuffix",
+        "GetUnitsPerStep",
+        "IsWithinReach",
+        "ReachPhrase",
+        "RelativeBearingDeg",
+        "RelativeOctant",
+        "RelativeWord",
+        "SetUnitsPerStep"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_footprint.cpp",
+      "sha256": "8bc03c94238e1fb6d5443fe3d85c4b14a290a430323d2e5cfdd682202bb21751",
+      "line_count": 90,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavFootprint",
+        "float"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_footprint.h",
+      "sha256": "258d8ae764d93099b80df96aaef78e25a4ea43e7b1e7be2ce1e7118071906f0b",
+      "line_count": 66,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavFootprint"
+      ],
+      "public_header_declaration_names": [
+        "BodyRadius",
+        "Clears",
+        "NavMesh"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_hooks.cpp",
+      "sha256": "75a38d576a6a7197f8f789d95e8af2f9e829a02efdbb9f291cc8962cc4343797",
+      "line_count": 278,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavHooks",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_hooks.h",
+      "sha256": "9ca9b99d31877ab4a25e00259b0eb8907ad54c560de4ca4af0876ebfdf38d4b1",
+      "line_count": 12,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavHooks"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_mesh.cpp",
+      "sha256": "b7b8daa38e58402ae8b119d8425ca7c8a7140dc407c77282f75928c5e96c6681",
+      "line_count": 530,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavMesh",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_mesh.h",
+      "sha256": "4e5d2c0919a65e5306c3476dc998d75911bc6f1a65a0b87a012c485230a48914",
+      "line_count": 181,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavMesh"
+      ],
+      "public_header_declaration_names": [
+        "ClosestPointOnPoly",
+        "EdgeClearSpan",
+        "EdgeMidpoint",
+        "EdgePassable",
+        "EdgePortal",
+        "EnsureEpoch",
+        "FindPolyAt",
+        "FloodFrom",
+        "Invalidate",
+        "MapJumpGroup",
+        "Neighbor",
+        "NeighborChecked",
+        "PolyCentroid",
+        "PolyContains",
+        "PolyFlags",
+        "PolyHeightAt",
+        "PolyId",
+        "PolyVerts",
+        "Ready",
+        "ResetCrossingCounters",
+        "TerrainRefused",
+        "ValidPolyId",
+        "Walkable"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_probe.cpp",
+      "sha256": "12d529583905305f1883a75c7670f2158a51646acdb3c45a3a84775929ef1b90",
+      "line_count": 447,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavProbe",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_probe.h",
+      "sha256": "ccaeb4736e63893952aafc99d21f8498ef309e27ea657e4c53af8911c1c5327a",
+      "line_count": 54,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavProbe"
+      ],
+      "public_header_declaration_names": [
+        "OnGameFrame",
+        "Request"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_reach.cpp",
+      "sha256": "5f1d0bb1dbb52a4150d93558affdb18300b29203f61c9dc827b79ee6e0c9305f",
+      "line_count": 235,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavReach",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_reach.h",
+      "sha256": "1ffa9f6cde36bea6de80e4e75cc62c862b6cfbe462bdfdd7518d8ab47981b439",
+      "line_count": 62,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavReach"
+      ],
+      "public_header_declaration_names": [
+        "CellCount",
+        "Generation",
+        "Invalidate",
+        "OnGameFrame",
+        "Reachable",
+        "ReachableStrict",
+        "Ready"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_rva.h",
+      "sha256": "fdd1a06a4ae552b50d46d8c947145a47344731da43596c5b15b79072ece26a9c",
+      "line_count": 829,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavRva",
+        "PhyreTypes"
+      ],
+      "public_header_declaration_names": [
+        "namespace"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_trace.cpp",
+      "sha256": "5810a7412e3411681a2f911846269a22b8a4fb379c20a4bb6c87a065ed8b6ae3",
+      "line_count": 313,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavTrace",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_trace.h",
+      "sha256": "6d3619f6925f58045bb06c17c37c6a86ee809a4106322974cc42c73439800f0f",
+      "line_count": 32,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "NavTrace"
+      ],
+      "public_header_declaration_names": [
+        "DumpTrail",
+        "OnFieldFrame"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/nav_types.h",
+      "sha256": "38a0ec2e9c4d311fb7772eeef2f7ad5ac5dcdf59649f478ea3eb40810f3a09a5",
+      "line_count": 10,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [],
+      "public_header_declaration_names": [
+        "FVec3"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/navigation.cpp",
+      "sha256": "5b89026abc5ab43c6faa68a89fe0ea21ac359874848e8269def8f06195df448a",
+      "line_count": 53,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Navigation"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/navigation.h",
+      "sha256": "510c58a769d97ce92283846770d283408a82e37f20f1205e7f628acc9b3bd23d",
+      "line_count": 16,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Navigation"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_corridor.cpp",
+      "sha256": "c00dceb27a626d91287898e5945194a86ed052bd3a957edcb5adba969b0308b1",
+      "line_count": 162,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathCorridor"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_corridor.h",
+      "sha256": "f39e3726ca8cab8a879be8aafa1d7d5d3b83a762b64676220513e7a9e80d936a",
+      "line_count": 130,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathCorridor"
+      ],
+      "public_header_declaration_names": [
+        "Build",
+        "BuildFrontier",
+        "Came",
+        "CameMap",
+        "CorridorMarch",
+        "FrontierRoute",
+        "MarchCorridor",
+        "NavMesh",
+        "PortalRef",
+        "ProvenPrefix"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_danger.cpp",
+      "sha256": "a07a35f23d6f59bf66e0ef0c0c8b0e11bcf6922151fd234fbe32107c009f65df",
+      "line_count": 118,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathDanger",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_danger.h",
+      "sha256": "ef3126d187c177f871a39047b73b705af85642292bfb7960ef261ca3748a6ad1",
+      "line_count": 52,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathDanger"
+      ],
+      "public_header_declaration_names": [
+        "DangerNameIdx",
+        "MapHasRow",
+        "MapUsesEngineCatch",
+        "NoteFieldFrame"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_directions.cpp",
+      "sha256": "bac908e1604374868620bb34e68c4cedd70c2665578d85fab49d79346c63678f",
+      "line_count": 374,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathDirections"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_directions.h",
+      "sha256": "431797958c8089c7cf6d4cdb066d26cc81ae07a8faca2debc85ed570019013f7",
+      "line_count": 43,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathDirections"
+      ],
+      "public_header_declaration_names": [
+        "Describe",
+        "NextInstruction"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_funnel.cpp",
+      "sha256": "9017c2ebf870ed9e8b881cc2d47f5a79217de8cd112587379cf6b17ff2faa07d",
+      "line_count": 350,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathFunnel",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_funnel.h",
+      "sha256": "a26642f616b99fface70af7cb227dc04f487aa5be18c39a9e45d587b284613ec",
+      "line_count": 169,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathFunnel"
+      ],
+      "public_header_declaration_names": [
+        "BestPolarity",
+        "DropPassedWaypoints",
+        "FullCorridor",
+        "InsetCorners",
+        "InsetStats",
+        "NavMesh",
+        "PathLenXZ",
+        "Portal",
+        "SameXZ",
+        "Unpull",
+        "UnpullDeparture"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_march.cpp",
+      "sha256": "94fa4ea6490ae27bac061d3b927cd69e9dfabffed8c26dd86a1ff1583162ea78",
+      "line_count": 316,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "FVec3",
+        "MarchResult",
+        "PathMarch"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_march.h",
+      "sha256": "b44e82ba6a600d0bb0cd2e4aa6ab89288d2c0b3683ea73f18e26b1f39697efe0",
+      "line_count": 122,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathMarch"
+      ],
+      "public_header_declaration_names": [
+        "Arrived",
+        "CauseName",
+        "GroundY",
+        "LenXZ",
+        "Lift",
+        "MarchLeg",
+        "MarchResult",
+        "MarchVerdict",
+        "StopCause",
+        "StrictGrazesRefused",
+        "StrictTerrainScope",
+        "WalkLeg"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_planner.cpp",
+      "sha256": "42368f5415cd1b989f0ca20fb679a5b0b58cae60a67fcf7538066ad7f397befb",
+      "line_count": 581,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathPlanner",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_planner.h",
+      "sha256": "dc787d51748eb98dc25e20276b660caafa1bb00ba67b3b8d189337b9ffd5e357",
+      "line_count": 87,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathPlanner"
+      ],
+      "public_header_declaration_names": [
+        "CurrentEpoch",
+        "Init",
+        "OnGameFrame",
+        "OnMapTeardown",
+        "Request",
+        "RequestReplan",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_repair.cpp",
+      "sha256": "32e124d2cf883582de134a0803ea0bf884c3bb144d907ba124e2d8144aa6d2f7",
+      "line_count": 137,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathRepair"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_repair.h",
+      "sha256": "9045421a609610d8e40d9a10033b79454bb7b62f898b30d739e0b74ff4bbed68",
+      "line_count": 76,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathRepair"
+      ],
+      "public_header_declaration_names": [
+        "Mend",
+        "Result"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_search.cpp",
+      "sha256": "3b9bb4bd56059d4b251f9e164fcf11bf32f5f27dc11b1bfbe0413c49db97f5e5",
+      "line_count": 1327,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathSearch",
+        "Plan"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": true,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_search.h",
+      "sha256": "ed7abc6bdb0c6528331ea2f86d26a8ee49d9c85fda1f416c8b1a04ba484a60d7",
+      "line_count": 108,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathSearch"
+      ],
+      "public_header_declaration_names": [
+        "Plan",
+        "Run",
+        "Stats"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_surface_goal.cpp",
+      "sha256": "0d2ae2196ab0f049cc1b4b1dcf42b9ba6799d6c5d061d7599c2cacf46f18e5cc",
+      "line_count": 120,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathSurfaceGoal",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_surface_goal.h",
+      "sha256": "18fc4481fb7ebd5709f46dc038d48d0a3e43ae470b50f242edd6342f2b76d6c6",
+      "line_count": 61,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathSurfaceGoal"
+      ],
+      "public_header_declaration_names": [
+        "Result",
+        "Route"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_validate.cpp",
+      "sha256": "729fbe1ccc858f47868b963f7ce17bb2ed89871800c06ca460731eeeea3c16cf",
+      "line_count": 301,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "LegReport",
+        "PathValidate"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/path_validate.h",
+      "sha256": "66e4d09af92baabda949827272992094c9225dfccce550dddd500c27050065e7",
+      "line_count": 201,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PathValidate"
+      ],
+      "public_header_declaration_names": [
+        "CheckLegs",
+        "LegReport",
+        "PathMarch"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/player_state.cpp",
+      "sha256": "fe0ec4f7742f0e78d77301b5b1cd3b32667e0dd011b7c8583a30aa7d612b94b6",
+      "line_count": 477,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MemRead",
+        "PlayerState"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/player_state.h",
+      "sha256": "47f4ca7247a5de513b4f73604c54ebe535ebd059657bce47c3b9429203eaa3cf",
+      "line_count": 168,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PlayerState"
+      ],
+      "public_header_declaration_names": [
+        "CaptureLeaderChain",
+        "FormatNavSafeMask",
+        "GetAnchorStats",
+        "IsFieldActive",
+        "IsFieldNavSafe",
+        "LeaderChain",
+        "MoveFrame",
+        "NavSafeCondName",
+        "NavSafeFailMask",
+        "PartyMovementClass",
+        "ReadCameraForward",
+        "ReadCameraForwardStable",
+        "ReadLeaderComponent",
+        "ReadLeaderHandle",
+        "ReadLeaderSceneObject",
+        "ReadMoveFrame",
+        "ReadPlayerFacing",
+        "ReadPlayerPos",
+        "ReadSceneObjectPos",
+        "ResolveHandle"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/reach_gate.cpp",
+      "sha256": "3c726dc4e7601c555cf48f23c31517f30367410fb62c16585c3cb1df60d70368",
+      "line_count": 146,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ReachGate",
+        "uint32_t"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/reach_gate.h",
+      "sha256": "f0b5e1db373a321a62d3848a9f81eb9e9a864b3f2922172c53963dce7403a723",
+      "line_count": 78,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ReachGate"
+      ],
+      "public_header_declaration_names": [
+        "Annotate",
+        "NoteRouteResult",
+        "PartyRefuseBit",
+        "ScriptClosed",
+        "Verdict"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/route_keep.cpp",
+      "sha256": "7da2ebce5103583a36484d53fb1f4e61958a950882e20c324b5111766eaceaea",
+      "line_count": 90,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "RouteKeep",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/route_keep.h",
+      "sha256": "6b6a852f295cd5688399e351f826dd37cdcdb05a75a0dca10ba10c21a5903cf0",
+      "line_count": 39,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "RouteKeep"
+      ],
+      "public_header_declaration_names": [
+        "Decide"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/route_query.cpp",
+      "sha256": "f1b9b0b6457cdab18ab6bb8aadcb38e6e0674142ac34f71cdaa43cba8a7456c0",
+      "line_count": 160,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Params",
+        "RouteQuery"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/route_query.h",
+      "sha256": "2a86eb8f38cc2cd32dbeb6a281392debf7689008592b3f158d2cdd1abdda30e3",
+      "line_count": 53,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "RouteQuery"
+      ],
+      "public_header_declaration_names": [
+        "AnsweredAboutTarget",
+        "AtTransition",
+        "For",
+        "Params",
+        "Search"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_diag.cpp",
+      "sha256": "e46d8a003402a6574874882d5a3116b917201c9d5adfd70d816dbb6eeec8a2c0",
+      "line_count": 99,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutDiag",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_diag.h",
+      "sha256": "3be8c34094850f62ef5ee9da7736ec7fc33ff851bf854d91cdea163409899f7f",
+      "line_count": 31,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutDiag"
+      ],
+      "public_header_declaration_names": [
+        "CaptureBurst",
+        "Dump",
+        "OnMapTeardown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_fill.cpp",
+      "sha256": "bcedb340d5114458acacb162f0e5b6ff062d5b9bac487ba86b3f5e6338d4d30c",
+      "line_count": 72,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutFill",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_fill.h",
+      "sha256": "13290c792f629440a0b981bd70edbe4aa3d9d01c1faeaefeb3892b4d731b0b9b",
+      "line_count": 59,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutFill"
+      ],
+      "public_header_declaration_names": [
+        "OnMapTeardown",
+        "TryInstantFill"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_gauge.cpp",
+      "sha256": "287f288f0764afb508153ca13e7f850d04105c6f5c2e929ffdc467bc1a9aca58",
+      "line_count": 101,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutGauge",
+        "State"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_gauge.h",
+      "sha256": "aca4be48ba2908b454955557e619445219ee092667264538d0a076af9b61eabb",
+      "line_count": 75,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutGauge"
+      ],
+      "public_header_declaration_names": [
+        "InitHooks",
+        "IsShoutGauge",
+        "IsShown",
+        "OnMapTeardown",
+        "Read",
+        "State"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_meter.cpp",
+      "sha256": "78d7ddde240208b18b5c311778f211f878a60d14db02aca7e56d502a3bbe14be",
+      "line_count": 370,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutMeter",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_meter.h",
+      "sha256": "c9776fe638ca21fd6b6518ad9e0775c2ccd5734c57d82c2637af14bca761ab5e",
+      "line_count": 57,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutMeter"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "OnFieldFrame",
+        "OnMapTeardown",
+        "PuzzleActive",
+        "RequestGuardCheck",
+        "RequestMeterCheck"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_script.cpp",
+      "sha256": "f391cf608964b060b290a083e1437189dba25a343342a5ff8296069dc368062b",
+      "line_count": 347,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutScript"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_script.h",
+      "sha256": "3745b7069a17df1c22d0b20569bf9b9d832d54a00452a7a6dcaedb5ea6b54bec",
+      "line_count": 148,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutScript"
+      ],
+      "public_header_declaration_names": [
+        "ClassBaseRaw",
+        "DumpRecords",
+        "FindModulesBySrcPrefix",
+        "FindShoutModule",
+        "FromCurrentModule",
+        "FromRecord",
+        "Module",
+        "RawModule",
+        "ReadVar",
+        "VarAddress",
+        "VarAddressRaw",
+        "VarCount",
+        "WriteVar"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_table.cpp",
+      "sha256": "f1e12285907f4a11f1385274f943aad3c8ee6370a1326f76cf5be96b80aaf425",
+      "line_count": 120,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutTable",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/shout_table.h",
+      "sha256": "6b3298948a96318553b13dc7bbda82e751ec8ce4f65bdc463bd3d83b276249a0",
+      "line_count": 86,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShoutTable"
+      ],
+      "public_header_declaration_names": [
+        "Count",
+        "EarshotRadius",
+        "ForSrcName",
+        "HaveGuardIdentity",
+        "IsGuardName",
+        "Row"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/sigil_colours.cpp",
+      "sha256": "813784e85575ac5bde7ba2856d373ca0cb95d12897cab09ef085380ab242594b",
+      "line_count": 67,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "SigilColours",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/sigil_colours.h",
+      "sha256": "b92196ed9859b1a536ab6fb9148bc5031a62d182c259902465442f146c931401",
+      "line_count": 43,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "SigilColours"
+      ],
+      "public_header_declaration_names": [
+        "Apply"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/sneak_assist.cpp",
+      "sha256": "dab7d2580f1594b489f69907e08c2d8965ae536b1fc757d6eda0c908ccd90d03",
+      "line_count": 730,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "SneakAssist",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/sneak_assist.h",
+      "sha256": "d6db8ffc08d80443a0b8e1dd736f5b8167a819b1aae1f4cc68d0d5d7193fa6ff",
+      "line_count": 117,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "SneakAssist"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "OnFieldFrame",
+        "OnMapTeardown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/sochen_doors.cpp",
+      "sha256": "67d92797d15f63a8b216d4405a0ed5af8594137f26cd24efdccfc60636c87af9",
+      "line_count": 132,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "SochenDoors",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/sochen_doors.h",
+      "sha256": "ec6cdad556863818c1b0aa9ea26b1b59203d3af4842e657a5c9b9a92bc7410ca",
+      "line_count": 54,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "SochenDoors"
+      ],
+      "public_header_declaration_names": [
+        "InPalace",
+        "OnFieldFrame",
+        "OnMapTeardown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/sochen_guide.cpp",
+      "sha256": "302548efebdf54daa3d5db449759ab74c089ccd9219a380764d9a48abb4da5d5",
+      "line_count": 400,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "SochenGuide",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/sochen_guide.h",
+      "sha256": "df2393365a66dc37bdb901c0c3587db107ea5f7405690f29219951611c6555ef",
+      "line_count": 64,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "SochenGuide"
+      ],
+      "public_header_declaration_names": [
+        "OnFieldFrame",
+        "OnMapTeardown",
+        "RequestCheck"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/soundscape.cpp",
+      "sha256": "ba9dee5cba1532bfed0994ba696a8e1d675d1fb1fdb4e4e288c6904b43f2ef04",
+      "line_count": 493,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Soundscape"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/soundscape.h",
+      "sha256": "275bbe8ecadcd2dbeb89c17215d45762f2f08075b3007326b33b500eb751a4ee",
+      "line_count": 93,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Soundscape"
+      ],
+      "public_header_declaration_names": [
+        "OnGameFrame",
+        "OnInputPoll",
+        "Stop"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/statue_diag.cpp",
+      "sha256": "3561c0e96addbc212330e042d8b4ccd691f2dc9baaffefaf28c97d0d6385d708",
+      "line_count": 669,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "StatueDiag",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/statue_diag.h",
+      "sha256": "875ec6683d50eff81fa002be9a7593437cec5b867ca7b0f3f78d2a816d604e39",
+      "line_count": 83,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "StatueDiag"
+      ],
+      "public_header_declaration_names": [
+        "InDungeon",
+        "OnEventFire",
+        "OnFieldFrame",
+        "OnMapTeardown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/statue_guide.cpp",
+      "sha256": "c4c2fcf16a53e8c26264e9e086c1e56669b148efa0f6fa5d46ab6e4ce50cf438",
+      "line_count": 406,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "StatueGuide",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/statue_guide.h",
+      "sha256": "cbdb3ea1df83d4fa4de3199d54dedd8e44246d0c31a79f8efaf6f68b6b5698d6",
+      "line_count": 46,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "StatueGuide"
+      ],
+      "public_header_declaration_names": [
+        "OnFieldFrame",
+        "OnMapTeardown",
+        "RequestCheck"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/statue_table.cpp",
+      "sha256": "a300f4541a82b8eda67aaa5cf2057a8a74056191bef89546c9eae031e969d5a7",
+      "line_count": 68,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "StatueTable",
+        "const"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/statue_table.h",
+      "sha256": "20b65b072ee0fd8920ec3440b24cb0099d8af9e6a0d666d49237000d3c13efe3",
+      "line_count": 87,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "StatueTable"
+      ],
+      "public_header_declaration_names": [
+        "FindBySrc",
+        "Room",
+        "Rooms"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/treasure_state.cpp",
+      "sha256": "3fac0ba538e18fe08cf8a9046e0ab2095f04d246fe381e2726dd0bdbfcd2c7d5",
+      "line_count": 165,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TreasureState",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/navigation/treasure_state.h",
+      "sha256": "8adcccf2d183024b19855d35997162be023840e4e03230e6beb2948eae3046ef",
+      "line_count": 64,
+      "folder": "src/navigation",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TreasureState"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "RecordedCount",
+        "Shutdown",
+        "WasCollectedAt"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/proxy/dinput8.def",
+      "sha256": "0380f9641b2ddd4841a67dd095b657a2aca9aa2e05868cc17ac9e70f3bd91da4",
+      "line_count": 8,
+      "folder": "src/proxy",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/proxy/dinput8_proxy.cpp",
+      "sha256": "f82f157a39a6d0a2b617d7fa57e24a133a594471081279fc494e26aa9df72024",
+      "line_count": 611,
+      "folder": "src/proxy",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "DInput8Proxy"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/proxy/dinput8_proxy.h",
+      "sha256": "5614822f192edae6f8eda5dd88b5d96747d923c80e211c050c6e294c9f821563",
+      "line_count": 21,
+      "folder": "src/proxy",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "DInput8Proxy"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/proxy/dllmain.cpp",
+      "sha256": "a33ddfcacbd72f1eb7412f33f241bb8091b5de8ce418b3b5494ce0d6b2d50f07",
+      "line_count": 259,
+      "folder": "src/proxy",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/speech/phrase_format.cpp",
+      "sha256": "015d2b9a2720ba8a60caa73bd08526b2c17d525519b999de506f4c1e5b81d244",
+      "line_count": 12,
+      "folder": "src/speech",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PhraseFormat"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/speech/phrase_format.h",
+      "sha256": "793335bff69957ca289e0614127bd0012004fa135ca5a3d157d6175a06408642",
+      "line_count": 24,
+      "folder": "src/speech",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PhraseFormat"
+      ],
+      "public_header_declaration_names": [
+        "Percent"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/speech/phrasebook.cpp",
+      "sha256": "90e362319b9df62aba7fbaa949114f205b8407a99f78d15447c1d1c2ea9a166a",
+      "line_count": 262,
+      "folder": "src/speech",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Phrase",
+        "const"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/speech/phrasebook.h",
+      "sha256": "9b9e53f93f3a787f8d0d4aea2d5600182793d5d447d2c2222a3f769697500161",
+      "line_count": 288,
+      "folder": "src/speech",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Phrase"
+      ],
+      "public_header_declaration_names": [
+        "Get",
+        "GetLocale",
+        "Id",
+        "SetLocale"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/speech/speech.cpp",
+      "sha256": "44562de6bd4bf62794556e6b890555fa43090e494db897b4f0674ad1dd4f13b4",
+      "line_count": 223,
+      "folder": "src/speech",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Speech"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/speech/speech.h",
+      "sha256": "7bc7327a9d18d1812584495ead2a0add726ace01307f6dfa2ab75109fb3f04e0",
+      "line_count": 57,
+      "folder": "src/speech",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "Speech"
+      ],
+      "public_header_declaration_names": [
+        "GetScreenReaderName",
+        "Init",
+        "IsAvailable",
+        "IsEnabled",
+        "Output",
+        "Raw",
+        "SetEnabled",
+        "Shutdown",
+        "Silence",
+        "Speak",
+        "SpeakQueued",
+        "ToggleEnabled",
+        "UtteranceCount"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/ability_entry.h",
+      "sha256": "62f2a73b8e500f1cbf0238bf95e1169ce639e4df2bc0bfc2130cdcd80f43c0f5",
+      "line_count": 84,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AbilityEntry"
+      ],
+      "public_header_declaration_names": [
+        "EmptySlotWord"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/ability_summary_reader.cpp",
+      "sha256": "cdb0efbd3baa3d9961e78ea1dda6d81ca0565622eecdb9939843267018ec7b85",
+      "line_count": 162,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AbilitySummaryReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/ability_summary_reader.h",
+      "sha256": "d3820ae8bf8910d7ed800f697371f8f3d987e08e52aa2295fe1a91580bfccc3e",
+      "line_count": 27,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AbilitySummaryReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/airship_reader.cpp",
+      "sha256": "4b11a4d35465fab86135265a98846628847fe946bae734cae98e6b6bc57c6140",
+      "line_count": 162,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AirshipReader",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/airship_reader.h",
+      "sha256": "703db9ad19f56b91172fa19d1cfe8dbdad974a38d3a2bb313baebdcd6fd0994a",
+      "line_count": 46,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "AirshipReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/battle_target_reader.cpp",
+      "sha256": "bb8016912aa4e29ea1d9d721416ee847a3764c811e86a0066d71b467c960ffe8",
+      "line_count": 862,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "BattleTargetReader",
+        "PhyreTypes",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/battle_target_reader.h",
+      "sha256": "a45b67f4268cc80b31319460c389d803ffdf7ae1abc72f4076ecca4fba91bba5",
+      "line_count": 87,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "BattleTargetReader"
+      ],
+      "public_header_declaration_names": [
+        "AllyHpClause",
+        "GetActiveTarget",
+        "Init",
+        "ReannounceQueued",
+        "Shutdown",
+        "SpeakTargetDetail",
+        "SpeakTargetStatus"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/char_select_reader.cpp",
+      "sha256": "27e50789aa7e4c3f16d7cc75640c412e16750c90c24917cd012329c21eae6b55",
+      "line_count": 360,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "CharSelectReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/char_select_reader.h",
+      "sha256": "f4326f31a7d0dc280d6de310153aa796aa062adb9fa8bc9b4c1770d989bf0e90",
+      "line_count": 22,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "CharSelectReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/choice_block.h",
+      "sha256": "35bd67c7d43bd29d8425527f647d36de25462c9a947db634a35866711ea4d141",
+      "line_count": 87,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ChoiceBlock"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/choice_reader.cpp",
+      "sha256": "0fb4c025b81b94def845a49bc609d6a048c77bc33861bbdd3f735eec9e33daea",
+      "line_count": 492,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ChoiceReader",
+        "void"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/choice_reader.h",
+      "sha256": "e4111e86ddf31461a04bbc1afca27c7325c893463ff67dd8f523a9d29ebf6d1b",
+      "line_count": 104,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ChoiceReader"
+      ],
+      "public_header_declaration_names": [
+        "ForgetLastCursor",
+        "Init",
+        "IsChoiceWindow",
+        "NotePage",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/config_reader.cpp",
+      "sha256": "1b1400d9fb51f934296955c2fbb8114a5298ffef7d06dda2fdaf7749ed059ec1",
+      "line_count": 317,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ConfigReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/config_reader.h",
+      "sha256": "1682f58b2f1df2c808f5f3c61dfeb76dcad65b4ca63184b9f285357a4ef512b3",
+      "line_count": 25,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ConfigReader"
+      ],
+      "public_header_declaration_names": [
+        "RowValue",
+        "RowValueAtNewValue"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/dialogue_reader.cpp",
+      "sha256": "94b9eba21d831ee583f01e0c60578d4b70d92c3fd5768d26c2afa993724913c3",
+      "line_count": 427,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "DialogueReader",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/dialogue_reader.h",
+      "sha256": "1f16cc7939677ba559942f7ef53ec2e76423d107efb33f76c2a751da9176447e",
+      "line_count": 72,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "DialogueReader"
+      ],
+      "public_header_declaration_names": [
+        "ForgetLivePages",
+        "Init",
+        "IsBoxLive",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/equip_compare.cpp",
+      "sha256": "9603ed1d09b3c72080a186602babd26cc3a58eadea90dca30de7ad56e692f272",
+      "line_count": 470,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EquipCompare",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/equip_compare.h",
+      "sha256": "9c0c29acea134f6d8fda67aabb9f269c68458c3b6a883ae8b130e08e135386d6",
+      "line_count": 61,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EquipCompare"
+      ],
+      "public_header_declaration_names": [
+        "ColumnCount",
+        "Init",
+        "IsLive",
+        "LineFor",
+        "LineForMember",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/equip_detail.cpp",
+      "sha256": "d86b532e1f3575c9f403c66a114501c89b45008f04bb62cff4d405e20c7228c6",
+      "line_count": 166,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EquipDetail",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/equip_detail.h",
+      "sha256": "667ddf9e6ea4d5b7460f90698ee8014825177730f6004f1c6b370363f47ef898",
+      "line_count": 22,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EquipDetail"
+      ],
+      "public_header_declaration_names": [
+        "ExpandCollapsedStatuses"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/equip_target_reader.cpp",
+      "sha256": "0b5d3f0323cd3464c2e94dbf1409582e004239a2877ccda04ddc4db5bb36a0de",
+      "line_count": 167,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EquipTargetReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/equip_target_reader.h",
+      "sha256": "c78a6c88e752fff2e89d28c2497d65a90425fdfb778e6d082b37d58279fac030",
+      "line_count": 22,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "EquipTargetReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "IsActive",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/gambit_picker_reader.cpp",
+      "sha256": "c201c18441ea5c3a0f27d52e3ff0ccc68713619b68a43399821bc91c0b28ce34",
+      "line_count": 177,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GambitPickerReader",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/gambit_picker_reader.h",
+      "sha256": "8f574397d8ac95378be91f6f1c12ba0123c381847ed8d0b4524a602aba416b36",
+      "line_count": 51,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GambitPickerReader"
+      ],
+      "public_header_declaration_names": [
+        "IsLive",
+        "IsPicker",
+        "NotePanelFocus",
+        "OnFocus"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/gambit_reader.cpp",
+      "sha256": "e0e0ab97715071a5a8cdd71bb657020bf5349dcb1517342edbc1a24fb02ca975",
+      "line_count": 298,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GambitReader",
+        "bool"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/gambit_reader.h",
+      "sha256": "8f200c25f2d1ec81b0431a6995c09ec951e3038869547e963037b64f3193bd95",
+      "line_count": 41,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GambitReader"
+      ],
+      "public_header_declaration_names": [
+        "IsGambitPanel",
+        "OnFocus"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/gil_reader.cpp",
+      "sha256": "fbab7dae50d10781f798b24a8bd8b4894b7ad5597c623d25c12437f8939ff9d3",
+      "line_count": 45,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GilReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/gil_reader.h",
+      "sha256": "d6df26cb5771314a0d2e5ed37e65a95c913dbee940dc162b82d3cacd87cbe276",
+      "line_count": 14,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "GilReader"
+      ],
+      "public_header_declaration_names": [
+        "Announce",
+        "Init",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/ingame_menu_reader.cpp",
+      "sha256": "a0ac952dc4654c4817b8b0ce959b264297a05adc0b3f479c7d70cce219b80f40",
+      "line_count": 844,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "IngameMenuReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/ingame_menu_reader.h",
+      "sha256": "664801ba9a2adbbb87ca42e106b160f81c58604431116dc742c8261df1e54f7a",
+      "line_count": 71,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "IngameMenuReader"
+      ],
+      "public_header_declaration_names": [
+        "ArmPaneEntry",
+        "BattleCommandActive",
+        "BattleListDrawCallback",
+        "ClearBattleCommandActive",
+        "Init",
+        "IsBattleCommandOwner",
+        "IsFieldPaneOwner",
+        "OnBattleCommandFocus",
+        "OnRowChainFocus",
+        "RowChainOff",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/inventory_reader.cpp",
+      "sha256": "389cd8bd2e8cd66c03604acc00937924e1b8909a2f5964dd26b779254d81f328",
+      "line_count": 433,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "InventoryReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/inventory_reader.h",
+      "sha256": "373747c05d1c9dadae2d4607406b5464451d73be43fc2979b42da4c7084b9aa6",
+      "line_count": 84,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "InventoryReader"
+      ],
+      "public_header_declaration_names": [
+        "ConsumeCategoryAnnounce",
+        "Init",
+        "IsCandidateList",
+        "IsCursorHost",
+        "Shutdown",
+        "TryFocus"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/license_reader.cpp",
+      "sha256": "b24f22841fd065878c43c21150d98af7844595c0751a727e6491ca421610420c",
+      "line_count": 541,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "LicenseReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/license_reader.h",
+      "sha256": "5f643538261772586bd188b5addb5b6c63805d487e7fa084e91e03e698668347",
+      "line_count": 41,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "LicenseReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "OnDispatchFocus",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/menu_reader.cpp",
+      "sha256": "cc0c2a658558a18bbd95755955b1a28f5f59d36bee265b1fbe41017bee66dbed",
+      "line_count": 972,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MenuReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/menu_reader.h",
+      "sha256": "d4c263888ae33d4f62522621c220ec852ab73abeecdaf4e44e7f970a866ab01a",
+      "line_count": 27,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MenuReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Shutdown",
+        "VolunteerDetail"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/menu_state.cpp",
+      "sha256": "dc1f50817c083ac7060a2bbbf3f13c6b87482788abeb8937d2a85583fd62bf1a",
+      "line_count": 144,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MenuState",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/menu_state.h",
+      "sha256": "da505550b70416a01bf25c4f6cdcf3a47a352d97d2839764d103b70ac47c26f3",
+      "line_count": 74,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MenuState"
+      ],
+      "public_header_declaration_names": [
+        "ChoicePopup",
+        "ClassifyValueRow",
+        "ConfigRowWidget",
+        "FocusedOwner",
+        "IsActiveConfig",
+        "IsAnyMenuOpen",
+        "IsChoicePopup",
+        "IsConfigController",
+        "IsConfirmWindow",
+        "IsFocusedPane",
+        "IsGraphicsConfig",
+        "IsJobSelectRing",
+        "IsLicenseBoard",
+        "IsTitleMenu",
+        "ValueRow"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/message_reader.cpp",
+      "sha256": "7476c358042ef50273cd59890e74bf9868651f521c81e7ab623fd0f9c1996e5e",
+      "line_count": 351,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MessageReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/message_reader.h",
+      "sha256": "49e0961d1e621f3652c6af941536f424f8fe0a243e046a8c2559f20543cf0fca",
+      "line_count": 54,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "MessageReader"
+      ],
+      "public_header_declaration_names": [
+        "ForgetLastLine",
+        "Init",
+        "NoteSpoken",
+        "Shutdown",
+        "TakeConfirmPrompt"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/mod_menu.cpp",
+      "sha256": "6c9f1cee436c1c3cef4be91e03a3a252895bc07a47c75cfdd5f0532d1da5ec44",
+      "line_count": 675,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ModMenu"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/mod_menu.h",
+      "sha256": "ad08b7c38a0435d25a664ef0018dea186acfaaf56aca8aacd1e89fa1950fec70",
+      "line_count": 232,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ModMenu"
+      ],
+      "public_header_declaration_names": [
+        "Adjust",
+        "AudioBeaconOn",
+        "AutoDetailOn",
+        "AutoWalkOn",
+        "Beacon",
+        "BeaconVolume",
+        "CombatVerbosity",
+        "CycleSetting",
+        "Init",
+        "IsOpen",
+        "PuzzleGuideOn",
+        "PuzzleSkipOn",
+        "SettingId",
+        "SettingOn",
+        "SettingVolume",
+        "Shutdown",
+        "SochenPuzzlesOn",
+        "SoundscapeOn",
+        "SoundscapeVolume",
+        "TargetBeaconOn",
+        "TargetVolume",
+        "Toggle",
+        "UnreachableFilterOn",
+        "Verbosity"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/popup_reader.cpp",
+      "sha256": "39613f34dbc92b7df62026f3199accede1050f450961dd11a2d238aa43087d95",
+      "line_count": 135,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PopupReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/popup_reader.h",
+      "sha256": "e0557960bacd2eff3d2295cbbd4ab315c5b4a88f1d6cab69eb285afeee292834",
+      "line_count": 33,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PopupReader"
+      ],
+      "public_header_declaration_names": [
+        "BodyText",
+        "ButtonText",
+        "Init",
+        "Shutdown",
+        "SpeakBody"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/primer_reader.cpp",
+      "sha256": "34cea4754b8031e56ceb3579d07213a3c89e2643b8e1aec371366c081a45e437",
+      "line_count": 583,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PrimerReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/primer_reader.h",
+      "sha256": "330ffb1077aab382c4bd83143afca6169e8da0cb915732c175745913c82ae6f9",
+      "line_count": 64,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "PrimerReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "OnHuntFocus",
+        "OnMenuNavKey",
+        "OwnsSurface",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/reward_panel_reader.cpp",
+      "sha256": "e839ae730c2a06de0ca92b5ec43284028dddbf48c736cbca36da8200ca3eb1c4",
+      "line_count": 165,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "RewardPanelReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/reward_panel_reader.h",
+      "sha256": "02362198cb241bdfe54de2e4002487f3430b1eceeca4d86eff72b6e964e064f9",
+      "line_count": 18,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "RewardPanelReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "IsLive",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/save_reader.cpp",
+      "sha256": "9a1e9fa6d24e7d4db4c1b6c93917a07c62b8a1a1730e15c62147918be83f1374",
+      "line_count": 253,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "SaveReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/save_reader.h",
+      "sha256": "dcdf7f02d28d248d18d8b710800086801944627f1f47db81992a8482eb87a12d",
+      "line_count": 75,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "SaveReader"
+      ],
+      "public_header_declaration_names": [
+        "OwnsSurface",
+        "PartyMemberKey",
+        "TryFocus"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/shop_reader.cpp",
+      "sha256": "53f1b4abd7eeb9e9783bd20e6ebe86a99d6b2eeb8f2095e4a4b3e3edf75e1cb3",
+      "line_count": 265,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShopReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/shop_reader.h",
+      "sha256": "26322af5afb31dd3786d909fbd12ff53a33d0c7cfcdde1ed7404783167cb8942",
+      "line_count": 58,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "ShopReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "OnListRefreshed",
+        "OwnsSurface",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/status_reader.cpp",
+      "sha256": "dc530b3d936a857a06d968bf256f72b15e8a2038a0a8955ab563c40dd85be99a",
+      "line_count": 407,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "StatusReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/status_reader.h",
+      "sha256": "68f1b3991ca7a637f2bff8547f9620a9559dedb3983aa1a0c2e8d6afd6a503d7",
+      "line_count": 70,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "StatusReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "OnMenuNavKey",
+        "Shutdown",
+        "TryFocus"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/target_group_reader.cpp",
+      "sha256": "817c94e00db2b74793f01302138842b4819499e562749ffd39044b13b74057e3",
+      "line_count": 267,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TargetGroupReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/target_group_reader.h",
+      "sha256": "54b49b8fcd602a16cde37df1e9eb9ef8faa5b5daaa69349b439f0cb1ff826c7d",
+      "line_count": 37,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TargetGroupReader"
+      ],
+      "public_header_declaration_names": [
+        "AfterCtrlMessage",
+        "BeforeCtrlMessage",
+        "Init",
+        "OnPanelFocus",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/text_capture.cpp",
+      "sha256": "3be1c827dba2396d72ac2f9425167385f2f402d9862fb0db01ea3e2cd20c7202",
+      "line_count": 599,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TextCapture",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/text_capture.h",
+      "sha256": "8dedb809c867594cf0721a171bd88b4fc82ef5cc3fe8efb8aa0f26e8221e79fb",
+      "line_count": 99,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TextCapture"
+      ],
+      "public_header_declaration_names": [
+        "CurrentHelpText",
+        "DumpRingToLog",
+        "FocusedItemText",
+        "Init",
+        "NotifyFocusChanged",
+        "ProvideHelpText",
+        "ResolveStringById",
+        "SetMenuPaintedCallback",
+        "Shutdown",
+        "StringById",
+        "TakeFocusDetail",
+        "void"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/text_prompt.cpp",
+      "sha256": "8337a8d7ed0a37ea359ad85e184d46f8a3ecc15708f086807206dea60f2c72b8",
+      "line_count": 259,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TextPrompt",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/text_prompt.h",
+      "sha256": "930ca1502dde91c95c250b7513386f439b4166b7b452e3a133abb23acad7a97d",
+      "line_count": 56,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TextPrompt"
+      ],
+      "public_header_declaration_names": [
+        "AskText",
+        "AskYesNo",
+        "Busy",
+        "Result",
+        "Shutdown",
+        "void"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/title_reader.cpp",
+      "sha256": "e44a4b74695bcfbcb94df8c2767f8c31aa9eef635e9ed4652e096e9627471c41",
+      "line_count": 200,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TitleReader",
+        "namespace"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/title_reader.h",
+      "sha256": "2ebbaf831518609a26e274e3ed3659c8006347072523c6dfe3a58d8b3d5e482e",
+      "line_count": 18,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "TitleReader"
+      ],
+      "public_header_declaration_names": [
+        "Init",
+        "Shutdown"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/virtual_buffer.cpp",
+      "sha256": "b0d1ba8ae8d6b85c717ba18b7c30834c47ffda776102aea214febc63b2efdb77",
+      "line_count": 102,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "VB"
+      ],
+      "public_header_declaration_names": [],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    },
+    {
+      "path": "src/ui/virtual_buffer.h",
+      "sha256": "748ce8656612712de73c210c1e31275e0bdd2d6638adfe3a4484067c589936bc",
+      "line_count": 63,
+      "folder": "src/ui",
+      "purpose_comment_prose": null,
+      "namespace_identifiers": [
+        "VB"
+      ],
+      "public_header_declaration_names": [
+        "Current",
+        "CurrentGroupPosition",
+        "Entry",
+        "JumpBottom",
+        "JumpTop",
+        "Next",
+        "NextGroup",
+        "Previous",
+        "PreviousGroup",
+        "VirtualBuffer",
+        "withGroup"
+      ],
+      "install_typed_source_locators": [],
+      "over_1000_lines": false,
+      "missing_leading_purpose_comment": true
+    }
+  ],
+  "cmake_build_source_registration": {
+    "path": "CMakeLists.txt",
+    "sha256": "35a4d9cd62ac559fd600b55b1e969daa02be9ff422365f7a74a445962e52f80e",
+    "line_count": 257,
+    "registered_source_paths": [
+      "src/proxy/dllmain.cpp",
+      "src/proxy/dinput8_proxy.cpp",
+      "src/core/logger.cpp",
+      "src/core/stall_probe.cpp",
+      "src/core/tkmalloc_fix.cpp",
+      "src/core/frame_probe.cpp",
+      "src/core/hooks.cpp",
+      "src/core/game_text.cpp",
+      "src/core/game_text_ex.cpp",
+      "src/core/message_macro.cpp",
+      "src/core/item_names.cpp",
+      "src/speech/speech.cpp",
+      "src/speech/phrasebook.cpp",
+      "src/speech/phrase_format.cpp",
+      "src/audio/audio_clips.cpp",
+      "src/audio/audio_engine.cpp",
+      "src/audio/beacon_assets.rc",
+      "src/input/input_tracker.cpp",
+      "src/input/gamepad_sdl.cpp",
+      "src/input/pad_hook.cpp",
+      "src/input/pad_router.cpp",
+      "src/input/pad_normal.cpp",
+      "src/input/pad_survey.cpp",
+      "src/ui/text_capture.cpp",
+      "src/ui/menu_state.cpp",
+      "src/ui/config_reader.cpp",
+      "src/ui/menu_reader.cpp",
+      "src/ui/choice_reader.cpp",
+      "src/ui/airship_reader.cpp",
+      "src/ui/gambit_reader.cpp",
+      "src/ui/gambit_picker_reader.cpp",
+      "src/ui/ingame_menu_reader.cpp",
+      "src/ui/char_select_reader.cpp",
+      "src/ui/license_reader.cpp",
+      "src/ui/ability_summary_reader.cpp",
+      "src/ui/shop_reader.cpp",
+      "src/ui/equip_compare.cpp",
+      "src/ui/equip_detail.cpp",
+      "src/ui/equip_target_reader.cpp",
+      "src/ui/inventory_reader.cpp",
+      "src/ui/save_reader.cpp",
+      "src/ui/primer_reader.cpp",
+      "src/ui/gil_reader.cpp",
+      "src/ui/virtual_buffer.cpp",
+      "src/ui/status_reader.cpp",
+      "src/ui/popup_reader.cpp",
+      "src/ui/battle_target_reader.cpp",
+      "src/ui/target_group_reader.cpp",
+      "src/ui/title_reader.cpp",
+      "src/ui/message_reader.cpp",
+      "src/ui/reward_panel_reader.cpp",
+      "src/ui/dialogue_reader.cpp",
+      "src/ui/mod_menu.cpp",
+      "src/ui/text_prompt.cpp",
+      "src/battle/battle_state.cpp",
+      "src/battle/battle_state_diag.cpp",
+      "src/battle/battle_state_names.cpp",
+      "src/battle/party_status.cpp",
+      "src/battle/combat_log.cpp",
+      "src/battle/combat_events.cpp",
+      "src/battle/combat_format.cpp",
+      "src/navigation/navigation.cpp",
+      "src/navigation/player_state.cpp",
+      "src/navigation/bullet_query.cpp",
+      "src/navigation/map_query.cpp",
+      "src/navigation/map_seams.cpp",
+      "src/navigation/map_names.cpp",
+      "src/navigation/map_exits.cpp",
+      "src/navigation/map_script.cpp",
+      "src/navigation/map_script_diag.cpp",
+      "src/navigation/map_script_census.cpp",
+      "src/navigation/map_script_routines.cpp",
+      "src/navigation/door_binding.cpp",
+      "src/navigation/reach_gate.cpp",
+      "src/navigation/route_query.cpp",
+      "src/navigation/route_keep.cpp",
+      "src/navigation/map_route_rules.cpp",
+      "src/navigation/sigil_colours.cpp",
+      "src/navigation/nav_hooks.cpp",
+      "src/navigation/nav_common.cpp",
+      "src/navigation/entity_list.cpp",
+      "src/navigation/entity_commands.cpp",
+      "src/navigation/entity_scan.cpp",
+      "src/navigation/entity_postscan.cpp",
+      "src/navigation/exit_scan.cpp",
+      "src/navigation/exit_event_bind.cpp",
+      "src/navigation/item_scan.cpp",
+      "src/navigation/treasure_state.cpp",
+      "src/navigation/entity_classify.cpp",
+      "src/navigation/entity_labels.cpp",
+      "src/navigation/entity_diag.cpp",
+      "src/navigation/interact_target.cpp",
+      "src/navigation/exit_diag.cpp",
+      "src/navigation/nav_commands.cpp",
+      "src/navigation/path_directions.cpp",
+      "src/navigation/nav_mesh.cpp",
+      "src/navigation/nav_footprint.cpp",
+      "src/navigation/nav_probe.cpp",
+      "src/navigation/nav_reach.cpp",
+      "src/navigation/nav_trace.cpp",
+      "src/navigation/path_search.cpp",
+      "src/navigation/path_funnel.cpp",
+      "src/navigation/path_validate.cpp",
+      "src/navigation/path_march.cpp",
+      "src/navigation/path_corridor.cpp",
+      "src/navigation/path_surface_goal.cpp",
+      "src/navigation/path_repair.cpp",
+      "src/navigation/nav_blocked.cpp",
+      "src/navigation/path_danger.cpp",
+      "src/navigation/sneak_assist.cpp",
+      "src/navigation/shout_table.cpp",
+      "src/navigation/shout_gauge.cpp",
+      "src/navigation/shout_diag.cpp",
+      "src/navigation/shout_script.cpp",
+      "src/navigation/shout_fill.cpp",
+      "src/navigation/shout_meter.cpp",
+      "src/navigation/statue_diag.cpp",
+      "src/navigation/statue_table.cpp",
+      "src/navigation/statue_guide.cpp",
+      "src/navigation/sochen_doors.cpp",
+      "src/navigation/sochen_guide.cpp",
+      "src/navigation/path_planner.cpp",
+      "src/navigation/audio_beacon.cpp",
+      "src/navigation/soundscape.cpp",
+      "src/navigation/auto_walk.cpp",
+      "src/proxy/dinput8.def"
+    ],
+    "registered_source_count": 126,
+    "tracked_compilation_inputs_not_registered": [],
+    "registered_paths_not_tracked": []
+  }
+}

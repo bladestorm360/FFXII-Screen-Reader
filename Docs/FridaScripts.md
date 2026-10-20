@@ -11,13 +11,7 @@ the script ready.
 
 ## 1. Module base address — canonical pattern
 
-```javascript
-// CORRECT — works in injected scripts:
-const base = Process.enumerateModules()[0].base;
-
-// WRONG — does NOT exist in Frida's QuickJS injected runtime:
-// const base = Module.findBaseAddress("FFXII_TZA.exe");  // throws
-```
+Injected-script module lookup uses the first entry returned by `Process.enumerateModules`, then its base address. The historical `Module.findBaseAddress` shortcut was absent from the project's injected QuickJS runtime. Reference: the registered probe scripts and the runtime notes below; no probe is executed by reading this guide.
 
 Every script in this project uses `Process.enumerateModules()[0].base`. The first
 enumerated module is always the main executable.
@@ -26,24 +20,7 @@ enumerated module is always the main executable.
 
 ## 2. RVA + read helpers
 
-```javascript
-function rva(offset) { return Process.enumerateModules()[0].base.add(offset); }
-
-function safeReadPtr(addr) {
-    try { return addr.readPointer(); }
-    catch (e) { return ptr(0); }
-}
-
-function safeReadU32(addr) {
-    try { return addr.readU32(); }
-    catch (e) { return 0; }
-}
-
-function safeReadFloat(addr) {
-    try { return addr.readFloat(); }
-    catch (e) { return 0.0; }
-}
-```
+Resolve an RVA relative to that verified module base. The documented `safeReadPtr`, `safeReadU32` and `safeReadFloat` helpers catch unreadable-memory exceptions and return null/zero; consumers must distinguish that fallback from a valid observed value. Reference: the registered scripts' RVA/read-helper layer; this section describes a pattern, not a standalone helper implementation.
 
 ---
 
@@ -60,45 +37,13 @@ function safeReadFloat(addr) {
 
 ## 4. Hooking a function (Interceptor.attach)
 
-```javascript
-const targetRva = 0x12345; // discovered via Ghidra
-const target = rva(targetRva);
-
-const handle = Interceptor.attach(target, {
-    onEnter(args) {
-        // args[0..3] are RCX/RDX/R8/R9 on x64 Windows
-        const arg0 = args[0];
-        try {
-            send({ type: 'hit', rva: targetRva.toString(16), arg0: arg0.toString() });
-        } catch (e) {}
-    },
-    onLeave(retval) {
-        // retval can be modified
-    }
-});
-
-// Detach when done:
-// handle.detach();
-```
+A registered probe resolves its known target RVA and attaches through `Interceptor.attach`. On Windows x64, the first four integer/pointer arguments are in RCX, RDX, R8 and R9. Entry reporting copies only the required bounded facts; leave reporting observes the return without changing it. Retain the interception handle and detach when complete. The former example RVA was illustrative, not a discovered target. Reference: the target-specific registered script and section 9 lifecycle.
 
 ---
 
 ## 5. Watching a memory location for writes
 
-```javascript
-const addr = rva(0x12345);
-
-MemoryAccessMonitor.enable({ base: addr, size: 8 }, {
-    onAccess(details) {
-        send({
-            type: 'mem-access',
-            operation: details.operation, // 'read' / 'write' / 'execute'
-            from: details.from,
-            address: details.address,
-        });
-    }
-});
-```
+`MemoryAccessMonitor.enable` watches a specified known address range and reports operation, originating instruction and accessed address through `onAccess`. The former eight-byte example used an illustrative RVA; choose the actual bounded range from target evidence and register the probe before user execution. Reference: section 9 and the script registry.
 
 Use this to find write-sites for known fields (HP, MP, time scale, etc.) without
 reading the whole binary.
@@ -107,22 +52,9 @@ reading the whole binary.
 
 ## 6. Reading wide strings
 
-```javascript
-function readWide(addr, maxLen = 256) {
-    try {
-        let out = '';
-        for (let i = 0; i < maxLen; i++) {
-            const c = addr.add(i * 2).readU16();
-            if (c === 0) break;
-            out += String.fromCharCode(c);
-        }
-        return out;
-    } catch (e) { return ''; }
-}
-```
+The described `readWide` helper reads UTF-16 code units two bytes apart, stops at a null terminator or a 256-unit default cap and returns an empty result on memory failure. Preserve the cap and distinguish empty text from failure in its consumer. Reference: registered wide-string probes; this is the helper contract, not a pasted function.
 
-For FFXII text — encoding is TBD. May not be UTF-16; could be a custom multi-byte
-scheme. Phase 1 task: find the byte→glyph decoder function.
+Current correction, 2026-10-20: ordinary FFXII text uses the game's custom codec; its separate ex00 strings use a wide format. [CoreServices.md](runtime/CoreServices.md) explains the implemented decoder and bounded reads. Do not treat an arbitrary text pointer as UTF-16 or restart the completed Phase 1 discovery.
 
 ---
 
@@ -130,25 +62,7 @@ scheme. Phase 1 task: find the byte→glyph decoder function.
 
 For periodic checks, keyboard input, or anything time-based, use a Python host:
 
-```python
-# host.py
-import frida, sys, time
-
-def on_message(msg, data):
-    if msg['type'] == 'send':
-        print(msg['payload'])
-
-session = frida.attach('FFXII_TZA.exe')
-with open('probe.js', 'r') as f:
-    script = session.create_script(f.read())
-script.on('message', on_message)
-script.load()
-
-# Drive the script from here — keyboard polling, timers, etc.
-while True:
-    time.sleep(0.5)
-    # script.post(...) to send commands into the injected script
-```
+A Python probe host attaches to `FFXII_TZA.exe`, reads the registered JavaScript probe, creates the script, installs a message handler and loads it. The host owns timers, keyboard polling and commands posted back to the injected script; injected QuickJS does not own those host facilities. The earlier host was illustrative, not a named production tool. Use the registered target-specific host/script pair and the lifecycle below; execution remains user-run.
 
 `@auto` tag on a probe script means run-once / no Python host required.
 
@@ -166,17 +80,7 @@ The user is blind and uses NVDA. Dumping hundreds of lines via `console.log` /
   O(unique_events), not O(N).
 - `logFile(msg)` helper writes to a file; `console.log()` is the budget channel.
 
-```javascript
-const LOG_PATH = "D:/Games/Dev/Custom/FFXII/FFXII-Decompile/notes/probe_<topic>.log";
-let logFileHandle = null;
-function logFile(msg) {
-    try {
-        if (!logFileHandle) logFileHandle = new File(LOG_PATH, "w");
-        logFileHandle.write(msg + "\n");
-        logFileHandle.flush();
-    } catch (e) {}
-}
-```
+The logging helper lazily opens the topic-specific archive log under `FFXII-Decompile/notes`, writes a line and flushes it while containing file errors. Keep verbose evidence in the file and reserve console output for the short budgeted progress channel. Reference: `logFile` in registered probes; the topic log path must identify the actual investigation.
 
 **NEVER write logs to the game's CWD.** Use the absolute path under `FFXII-Decompile\notes\`.
 
@@ -185,14 +89,10 @@ function logFile(msg) {
 ## 9. Probe lifecycle
 
 Every probe script starts with:
-```javascript
-console.log('[probe_<topic>] base=' + Process.enumerateModules()[0].base);
-```
+At startup, each registered probe prints its topic identity and the resolved main-module base. Reference: the probe lifecycle contract in this section.
 
 …and ends with:
-```javascript
-console.log('[probe_<topic>] hooks installed; waiting for events…');
-```
+After installing the known hooks, print one short topic-specific readiness message indicating that it is waiting for events. Reference: the registered probe's installation path; do not imply a hook succeeded before checking its result.
 
 These two lines are the user's signal that the probe is alive.
 
