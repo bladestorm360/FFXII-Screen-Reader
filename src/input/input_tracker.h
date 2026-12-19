@@ -93,6 +93,10 @@ void SetModMenuDescribeCallback(DescribeInterceptCallback cb);
 // dispatches describe/reread/nav on rising edges (game-foreground only).
 void FeedDInputKeyboard(const unsigned char* dikState);
 
+// Called once by the dinput8 proxy, on the input-poll thread, with the keyboard's DIPROP_SCANCODE
+// for each DIK slot (0 = not reported). FeedDInputKeyboard then reads keys by physical position.
+void SetDikScanCodes(const unsigned short (&scanCodes)[256]);
+
 // Clear EVERY key from the buffer the GAME is about to read while the mod menu is open (S194; S192
 // began it with Escape and Backspace so closing the menu did not also pause the game). User
 // instruction; the mod's one chartered key swallow (CLAUDE.md's input rule otherwise forbids it). Call on the game thread from the DirectInput keyboard poll, strictly
