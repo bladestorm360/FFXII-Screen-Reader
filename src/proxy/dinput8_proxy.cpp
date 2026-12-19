@@ -423,6 +423,24 @@ static void PollAndDriveGuarded(void* dev, int di, void* lpvData, DWORD cbData) 
     } __except (EXCEPTION_EXECUTE_HANDLER) {}
 }
 
+// DIPROP_SCANCODE is MAKEDIPROP(23) (dinput.h). GetProperty and the header are declared above.
+struct DIPropDword { DIPropHeader diph; DWORD dwData; };
+static const GUID* const kDIPropScanCode = reinterpret_cast<const GUID*>(static_cast<uintptr_t>(23));
+
+// Ask the keyboard which scan code each DIK slot is, so InputTracker can read keys by physical
+// position whichever DIK table Windows picked (see SetDikScanCodes). Needs the data format set,
+// which the game has done by its first successful poll.
+static void ReportKeyboardScanCodes(void* dev) {
+    auto getProp = reinterpret_cast<PFN_GetProperty>((*reinterpret_cast<void***>(dev))[5]);
+    unsigned short scan[256] = {};
+    for (DWORD i = 0; i < 256; ++i) {
+        DIPropDword p{ { sizeof(DIPropDword), sizeof(DIPropHeader), i, kDIPH_ByOffset }, 0 };
+        if (SUCCEEDED(getProp(dev, kDIPropScanCode, &p.diph)))
+            scan[i] = static_cast<unsigned short>(p.dwData);
+    }
+    InputTracker::SetDikScanCodes(scan);
+}
+
 // IDirectInputDevice8 vtable: GetDeviceState = index 9. Runs on the game's input
 // thread each frame; we read the freshly-filled DIK buffer and feed the mod's keys.
 static HRESULT STDMETHODCALLTYPE HookedGetDeviceState(void* self, DWORD cbData, void* lpvData) {
@@ -510,6 +528,11 @@ static HRESULT STDMETHODCALLTYPE HookedGetDeviceState(void* self, DWORD cbData, 
         if (ok && lpvData) {
             // A fault here must never propagate into the game's input thread.
             __try {
+                static bool s_scanCodesRead = false;   // input-poll thread only
+                if (!s_scanCodesRead) {
+                    s_scanCodesRead = true;
+                    ReportKeyboardScanCodes(self);
+                }
                 InputTracker::FeedDInputKeyboard(reinterpret_cast<const unsigned char*>(lpvData));
                 // S100, THE ONE SANCTIONED INPUT WRITE (user-authorized; see auto_walk.h and
                 // CLAUDE.md). Strictly AFTER the tracker was fed, so every mod-side observation

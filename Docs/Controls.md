@@ -404,7 +404,9 @@ features pick conflict-free keys and we swallow/rebind any collisions.
 2. **Esc = Pause Game** (not cancel/back, as an older note assumed). Combat-log close on
    Esc is still fine because the log's modal input intercept swallows Esc while open.
 3. `[ ] \ `` (non-shift): **no conflict — confirmed against the full list.** (`[` failing
-   in-game is a scan-code/read bug, not a binding clash — under diagnosis.)
+   in-game was a DirectInput key-table bug, not a binding clash: with a Japanese-type
+   keyboard on the system, `[` arrived as DIK_AT and `=` as DIK_CIRCUMFLEX. The mod now
+   reads keys by physical position; see `SetDikScanCodes` in `src/input/input_tracker.cpp`.)
 
 ## Note on input capture (important)
 FFXII acquires the keyboard via **DirectInput (exclusive)**, which starves OS-level

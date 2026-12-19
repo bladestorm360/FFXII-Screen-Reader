@@ -12,6 +12,7 @@
 #include <atomic>
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
 
 namespace {
 
@@ -89,6 +90,14 @@ bool GameIsForeground() {
 // Once the game's GetDeviceState feed is active, it OWNS key dispatch; the LL hook
 // (which the game starves anyway) drops to diagnostics only, so keys never double-fire.
 std::atomic<bool> g_dinputActive{false};
+
+// PHYSICAL-KEY NORMALISATION. DirectInput numbers keys by the system's keyboard TYPE, not by the
+// active layout: one Japanese-type keyboard on the system (an eHome IR receiver is enough) switches
+// the whole table, and the US `[` key then arrives as DIK_AT, `]` as DIK_LBRACKET and `=` as
+// DIK_CIRCUMFLEX. SetDikScanCodes maps each slot to the US-table DIK of its physical key, once;
+// FeedDInputKeyboard reads through it. Input-poll thread only. Identity when the tables agree.
+unsigned char g_dikToUs[256];
+bool          g_dikRemap = false;
 
 // DIK scan codes (dinput.h) for the mod's keys.
 constexpr int DIK_O = 0x18, DIK_T = 0x14, DIK_LBRACKET = 0x1A, DIK_RBRACKET = 0x1B,
@@ -477,6 +486,29 @@ void DispatchToggleSetting(int settingId) {
     PostThreadMessageW(g_threadId, WM_PADSET, static_cast<WPARAM>(settingId), 0);
 }
 
+void SetDikScanCodes(const unsigned short (&scanCodes)[256]) {
+    int moved = 0;
+    char list[512] = {};
+    for (int i = 0; i < 256; ++i) {
+        const unsigned short scan = scanCodes[i];
+        // Plain set-1 scan codes only: on the US table they equal the DIK. Extended keys and
+        // slots the device does not report keep their own number, and so does a slot already
+        // numbered scan | 0x80 (Pause reports 0x45 but is DIK_PAUSE, not DIK_NUMLOCK).
+        const bool remap = scan > 0 && scan < 0x80 && scan != i && (i & 0x7F) != scan;
+        g_dikToUs[i] = static_cast<unsigned char>(remap ? scan : i);
+        if (remap) {
+            ++moved;
+            const size_t len = std::strlen(list);
+            snprintf(list + len, sizeof(list) - len, " %02X->%02X", i, scan);
+        }
+    }
+    g_dikRemap = moved > 0;
+    char msg[600];
+    snprintf(msg, sizeof(msg), "DirectInput key table: %d key(s) read by physical position%s",
+             moved, list);
+    Log::Write("INPUT", msg);
+}
+
 void FeedDInputKeyboard(const unsigned char* dik) {
     if (!dik || !g_threadId) return;
 
@@ -487,6 +519,14 @@ void FeedDInputKeyboard(const unsigned char* dik) {
     // closed. Zeros release every edge cleanly and dispatch nothing.
     static const unsigned char kNoKeys[256] = {};
     if (TextPrompt::Busy()) dik = kNoKeys;
+
+    // Read every key by its physical position (see g_dikToUs).
+    unsigned char physical[256];
+    if (g_dikRemap) {
+        std::memset(physical, 0, sizeof(physical));
+        for (int i = 0; i < 256; ++i) physical[g_dikToUs[i]] |= dik[i];
+        dik = physical;
+    }
     if (!g_dinputActive.exchange(true)) {
         Log::Write("INPUT", "DirectInput keyboard feed active — hotkeys via the game's own poll");
         // DInput now owns dispatch — retire the redundant global WH_KEYBOARD_LL hook
